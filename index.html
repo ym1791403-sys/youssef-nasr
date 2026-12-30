@@ -329,6 +329,21 @@ html[dir=ltr] .photo{margin-inline-start:0}
 .dgal .dphone img{aspect-ratio:9/16;max-height:560px}
 .dgal figcaption{color:var(--muted);font-weight:700;text-align:center;padding-top:10px;font-size:14px}
 @media(max-width:820px){.dgrid{grid-template-columns:1fr;padding:20px}.dgal{grid-template-columns:1fr}.pdetail{padding-top:104px}}
+
+.ccard{position:relative;border-radius:20px;padding:18px 20px;gap:16px;background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.ccard::after{content:"↗";flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);font-size:17px;transition:.3s;background:rgba(255,255,255,.03)}
+html[dir=rtl] .ccard::after{transform:scaleX(-1)}
+.ccard:hover::after{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101f;border-color:transparent}
+html[dir=rtl] .ccard:hover::after{transform:scaleX(-1) translate(2px,-2px)}
+.ccard:hover::after{transform:translate(2px,-2px)}
+.cicon{width:52px;height:52px}
+.cicon svg{width:26px;height:26px}
+.ccard:nth-child(1) .cicon{background:rgba(37,211,102,.1);border-color:rgba(37,211,102,.35)}
+.ccard:nth-child(2) .cicon{background:rgba(10,102,194,.14);border-color:rgba(10,102,194,.45)}
+.ccard:nth-child(3) .cicon{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
+.ccard b{font-size:16px}
+.ccard>span:last-child>span{font-size:14px}
+@media(max-width:820px){.ccard{padding:15px 16px}.cicon{width:46px;height:46px}.ccard::after{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -464,15 +479,15 @@ html[dir=ltr] .photo{margin-inline-start:0}
 <div class="ccards">
 <a class="ccard" href="https://wa.me/201095046646" target="_blank" rel="noopener">
 <span class="cicon"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-<span><b>واتساب</b><span dir="ltr">+20 109 504 6646</span></span>
+<span><b>واتساب</b></span>
 </a>
 <a class="ccard" href="https://www.linkedin.com/in/youssef-nasr-a09212442/" target="_blank" rel="noopener">
 <span class="cicon"><svg viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></span>
-<span><b>لينكدإن</b><span dir="ltr">youssef-nasr</span></span>
+<span><b>لينكدإن</b></span>
 </a>
 <a class="ccard" href="https://github.com/ym1791403-sys" target="_blank" rel="noopener">
 <span class="cicon"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
-<span><b>GitHub</b><span dir="ltr">ym1791403-sys</span></span>
+<span><b>GitHub</b></span>
 </a>
 </div>
 </div>
@@ -719,12 +734,12 @@ document.getElementById('sendBtn').onclick=()=>{
 </script>
 <script>
 const LEGAL={
-privacy:{t:'سياسة الخصوصية',h:`<p>الموقع ده بورتفوليو شخصي لعرض شغلي ومشاريعي، ومبيجمعش أي بيانات عن الزوار: مفيش حسابات، ومفيش كوكيز تتبع، ومفيش أدوات تحليلات بتخزن بياناتك عندي.</p><ul><li>نموذج التواصل مبيبعتش حاجة لسيرفر؛ هو بيجهز رسالتك وبيفتح واتساب عشان تبعتها بنفسك.</li><li>أي بيانات تبعتها لي على واتساب أو لينكدإن بتستخدم بس للرد عليك ومناقشة مشروعك.</li><li>مش ببيع ولا بشارك بيانات أي عميل مع أي طرف تالت.</li></ul><p>لو عندك سؤال عن خصوصيتك كلمني واتساب على <span dir="ltr">+20 109 504 6646</span>.</p>`},
+privacy:{t:'سياسة الخصوصية',h:`<p>الموقع ده بورتفوليو شخصي لعرض شغلي ومشاريعي، ومبيجمعش أي بيانات عن الزوار: مفيش حسابات، ومفيش كوكيز تتبع، ومفيش أدوات تحليلات بتخزن بياناتك عندي.</p><ul><li>نموذج التواصل مبيبعتش حاجة لسيرفر؛ هو بيجهز رسالتك وبيفتح واتساب عشان تبعتها بنفسك.</li><li>أي بيانات تبعتها لي على واتساب أو لينكدإن بتستخدم بس للرد عليك ومناقشة مشروعك.</li><li>مش ببيع ولا بشارك بيانات أي عميل مع أي طرف تالت.</li></ul><p>لو عندك سؤال عن خصوصيتك كلمني واتساب على .</p>`},
 terms:{t:'شروط الاستخدام',h:`<p>باستخدامك الموقع ده انت موافق على الشروط البسيطة دي:</p><ul><li>محتوى الموقع وصور المشاريع معروضة للتعريف بشغلي، ومينفعش نسخها أو إعادة نشرها من غير إذن.</li><li>المشاريع المعروضة أمثلة من شغل منشور فعليًا، وكل مشروع ملك لأصحابه.</li><li>التواصل عن طريق الموقع مش اتفاق شغل؛ أي اتفاق بيتم مباشرة بيني وبين العميل قبل البدء.</li><li>الأسعار والمواعيد بتتحدد حسب كل مشروع بعد مناقشة تفاصيله.</li></ul>`},
 aboutSite:{t:'عن الموقع',h:`<p>ده البورتفوليو الشخصي ليوسف نصر، مطور فول ستاك (Full Stack Developer) ويب وبوتات تيليجرام من الفيوم، مصر. الموقع بيعرض مشاريعي المنشورة وخدماتي وطريقة التواصل معايا.</p><p>بشتغل من خلال شركتي <a href="https://opsyqcod.online" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">OPSYQCOD</a>، ومتاح للعمل الحر والمشاريع عن بعد، كامل أو جزئي.</p>`}
 };
 const LEGAL_EN={
-privacy:{t:'Privacy Policy',h:`<p>This site is a personal portfolio showing my work and projects, and it collects no visitor data: no accounts, no tracking cookies, and no analytics storing your data with me.</p><ul><li>The contact form sends nothing to a server; it prepares your message and opens WhatsApp so you send it yourself.</li><li>Any details you send me on WhatsApp or LinkedIn are used only to reply and discuss your project.</li><li>I never sell or share any client's data with third parties.</li></ul><p>Questions about your privacy? Message me on WhatsApp at <span dir="ltr">+20 109 504 6646</span>.</p>`},
+privacy:{t:'Privacy Policy',h:`<p>This site is a personal portfolio showing my work and projects, and it collects no visitor data: no accounts, no tracking cookies, and no analytics storing your data with me.</p><ul><li>The contact form sends nothing to a server; it prepares your message and opens WhatsApp so you send it yourself.</li><li>Any details you send me on WhatsApp or LinkedIn are used only to reply and discuss your project.</li><li>I never sell or share any client's data with third parties.</li></ul><p>Questions about your privacy? Message me on WhatsApp at .</p>`},
 terms:{t:'Terms of Use',h:`<p>By using this site you agree to these simple terms:</p><ul><li>The site content and project images are shown to present my work and may not be copied or republished without permission.</li><li>The projects shown are examples of actually published work, and each project belongs to its owners.</li><li>Contacting me through the site is not a work agreement; any agreement is made directly between me and the client before starting.</li><li>Prices and timelines are set per project after discussing its details.</li></ul>`},
 aboutSite:{t:'About this site',h:`<p>This is the personal portfolio of Youssef Nasr, a Full Stack Developer (web and Telegram bots) from Fayoum, Egypt, Faculty of Computers and Information at Nile Valley University. The site shows my published projects, services and how to contact me.</p><p>I work through my company <a href="https://opsyqcod.online" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">OPSYQCOD</a>, and I am available for freelance and remote projects, full-time or part-time.</p>`}
 };
