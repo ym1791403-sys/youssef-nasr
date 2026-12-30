@@ -52,13 +52,27 @@ module.exports = async (req, res) => {
   }
   contents.push({ role: 'user', parts: [{ text: message }] });
 
-  const models = process.env.GEMINI_MODEL
+  let models = process.env.GEMINI_MODEL
     ? [process.env.GEMINI_MODEL]
-    : ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-1.5-flash'];
+    : ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
+  // Ask Gemini which models this key can actually use, prefer a flash model.
+  try {
+    const lr = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
+      { headers: { 'x-goog-api-key': key } });
+    if (lr.ok) {
+      const lj = await lr.json();
+      const avail = (lj.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => String(m.name || '').replace(/^models\//, ''));
+      const flash = avail.filter(n => /flash/.test(n) && !/image|tts|audio|live/.test(n));
+      if (flash.length) models = [...new Set([...flash.slice(0, 3), ...models])];
+      else if (avail.length) models = [...new Set([...avail.slice(0, 3), ...models])];
+    }
+  } catch { /* fall through to defaults */ }
   let lastStatus = 0, lastModel = '';
   for (const model of models) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 20000);
+    const timer = setTimeout(() => ctrl.abort(), 12000);
     try {
       const r = await fetch(
         'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
