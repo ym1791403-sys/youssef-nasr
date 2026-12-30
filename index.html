@@ -370,9 +370,28 @@ h2 span{color:var(--cyan)}
 .socials a:hover{border-color:var(--accent-line);box-shadow:0 0 18px rgba(47,155,255,.28)}
 .btn.ghost,.badge,.backbtn{background:var(--card);border-color:var(--line)}
 .btn.ghost:hover,.backbtn:hover,.topbtn:hover{border-color:var(--accent-line);box-shadow:0 0 20px rgba(47,155,255,.25)}
+
+/* reading progress + numbered sections + journey + proof stats */
+#readProgress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:200;border-radius:3px;transition:width .12s linear}
+.eyebrow{font-family:'Sora','IBM Plex Sans Arabic',monospace;letter-spacing:.03em}
+.proofstats{display:flex;gap:14px 34px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.proofstats b{display:block;font-size:28px;line-height:1.2;color:var(--cyan)}
+.proofstats span{color:var(--muted);font-size:14.5px}
+.journey{position:relative;margin-top:32px;display:grid;gap:16px}
+.journey::before{content:"";position:absolute;top:10px;bottom:10px;inset-inline-start:19px;width:2px;background:linear-gradient(180deg,var(--blue),var(--cyan));opacity:.45;border-radius:2px}
+.jitem{position:relative;margin-inline-start:52px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;transition:.3s}
+.jitem:hover{border-color:var(--accent-line);transform:translateY(-3px)}
+.jitem::before{content:"";position:absolute;top:24px;inset-inline-start:-41px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.55)}
+.jitem .jwhen{color:var(--cyan);font-weight:700;font-size:14px}
+.jitem h3{font-size:18px;margin:2px 0 4px}
+.jitem p{color:var(--muted);font-size:15px}
+.jitem.next{border-color:var(--accent-line);background:linear-gradient(135deg,rgba(47,155,255,.1),rgba(34,211,238,.05))}
+.jitem .btn{margin-top:12px;padding:9px 22px;font-size:15px}
+@media(max-width:820px){.jitem{margin-inline-start:44px;padding:16px 18px}.jitem::before{inset-inline-start:-33px}.journey::before{inset-inline-start:15px}}
 </style>
 </head>
 <body>
+<div id="readProgress"></div>
 <header><nav>
 <a class="logo" href="#top" aria-label="YN - Youssef Nasr"><svg viewBox="0 0 64 64" role="img" aria-label="YN"><defs><linearGradient id="yng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="rgba(47,155,255,.08)" stroke="rgba(47,155,255,.45)"/><path d="M12 16l10 14 10-14M22 30v18" fill="none" stroke="url(#yng)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 48V16l14 32V16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="links" id="navLinks"><i id="navPill"></i>
@@ -406,13 +425,18 @@ h2 span{color:var(--cyan)}
 <div class="marquee"><div class="mtrack" id="mtrack"></div></div>
 
 <section id="about" class="reveal">
-<div class="eyebrow">نبذة عني</div>
+<div class="eyebrow">// 01 — نبذة عني</div>
 <h2>شغف بالبرمجة والتطوير،<br><span>وحلول رقمية تصنع الفرق</span></h2>
 <div class="aboutgrid">
 <div class="abouttext">
-<p>أنا <b>يوسف نصر</b>، مطور فول ستاك (Full Stack Developer) ويب وبوتات تيليجرام من الفيوم، من كلية حاسبات ومعلومات بجامعة وادي النيل، وبشتغل من خلال شركتي <b>OPSYQCOD</b>. بحب أحوّل الأفكار لمنتجات حقيقية شغالة على الإنترنت، من أول التخطيط والتصميم لحد النشر والمتابعة بعد الإطلاق.</p>
+<p>أنا <b>يوسف نصر</b>، مطور فول ستاك (Full Stack Developer) ويب وبوتات تيليجرام من الفيوم، من كلية حاسبات ومعلومات بجامعة وادي النيل، وبشتغل من خلال شركتي <b>OPSYQCOD</b>. بحب البرمجة من تانية ثانوي، وبحب أحوّل الأفكار لمنتجات حقيقية شغالة على الإنترنت، من أول التخطيط والتصميم لحد النشر والمتابعة بعد الإطلاق.</p>
 <p>شغلي الأساسي تطوير المواقع والمتاجر والأنظمة وبوتات تيليجرام، وبقدمه من خلال شركتي <a href="https://opsyqcod.online" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">OPSYQCOD</a>. اهتمامي دايمًا إن الكود يبقى نضيف وسريع، والواجهة سهلة على المستخدم، والحل يخدم هدف المشروع فعلًا مش مجرد شكل حلو.</p>
 <p><span class="badge" style="margin:0"><i class="dot"></i>متاح للعمل الحر واستقبال المشاريع عن بعد</span></p>
+<div class="proofstats">
+<div><b>11</b><span>مشروع منشور</span></div>
+<div><b>5</b><span>خدمات بقدمها</span></div>
+<div><b>عن بعد</b><span>كامل أو جزئي</span></div>
+</div>
 </div>
 <div class="aboutfacts">
 <div class="fact"><span>الجامعة والكلية</span><b>كلية حاسبات ومعلومات — جامعة وادي النيل</b></div>
@@ -425,7 +449,23 @@ h2 span{color:var(--cyan)}
 </div>
 </section>
 
+
+<section id="journey" class="reveal">
+<div class="eyebrow">// 02 — رحلة شغلي</div>
+<h2>من أول سطر كود <span>لشغل منشور</span></h2>
+<p class="sub">خطوات قصيرة من بداية البرمجة لحد شغل العملاء المنشور على الإنترنت.</p>
+<div class="journey">
+<div class="jitem reveal"><div class="jwhen">01</div><h3>بداية البرمجة</h3><p>بحب البرمجة من تانية ثانوي، وبدأت أتعلمها وأبني أول صفحات ومواقع، وكل خطوة كانت بتقربني من شغل حقيقي.</p></div>
+<div class="jitem reveal"><div class="jwhen">02</div><h3>أول مشاريع منشورة</h3><p>حولت التعلم لمشاريع حقيقية منشورة على الإنترنت: مواقع ومتاجر شغالة وبيستخدمها ناس فعلًا.</p></div>
+<div class="jitem reveal"><div class="jwhen">03</div><h3>OPSYQCOD</h3><p>أسست شركتي OPSYQCOD وبدير من خلالها شغلي في تطوير الويب وبوتات تيليجرام.</p></div>
+<div class="jitem reveal"><div class="jwhen">04</div><h3>ByteForce والهاكاثون</h3><p>بنيت منصة ByteForce لتشخيص أعطال الأجهزة وحجز الصيانة، وشاركت بيها في هاكاثون «صنّاع المستقبل الرقمي».</p></div>
+<div class="jitem reveal"><div class="jwhen">05</div><h3>شغل عملاء</h3><p>مشاريع منشورة لعملاء وأعمال مختلفة: متاجر، موقع عقارات بلوحة إدارة، منصة أكل، ومواقع أكاديمية ومكتب محاماة.</p></div>
+<div class="jitem next reveal"><div class="jwhen">06</div><h3>الخطوة الجاية</h3><p>مشروعك ممكن يكون الخطوة الجاية في الرحلة دي.</p><a class="btn" href="#contact">ابدأ مشروعك</a></div>
+</div>
+</section>
+
 <section id="services" class="reveal">
+<div class="eyebrow">// 03 — خدماتي</div>
 <h2>خدماتي <span>البرمجية</span></h2>
 <p class="glowtext" id="glow">ببني موقعك أو متجرك أو نظامك من أول الفكرة لحد النشر والمتابعة، بتصميم عربي سريع يشتغل على الموبايل والكمبيوتر، ولوحة تحكم تدير بيها شغلك بنفسك، وبوت تيليجرام يخدم عملاءك طول اليوم.</p>
 <div class="grid" style="margin-top:34px">
@@ -438,6 +478,7 @@ h2 span{color:var(--cyan)}
 </section>
 
 <section id="projects" class="reveal">
+<div class="eyebrow">// 04 — مشاريعي</div>
 <h2>أحدث <span>المشاريع المنجزة</span></h2>
 <p class="sub">شغل حقيقي منشور ومتاح أونلاين. دوس على أي مشروع وشوف صوره وتفاصيله، ولسه في شغل تاني شغال عليه ومكملش، هينزل هنا أول ما يخلص.</p>
 <input class="psearch" id="pSearch" type="search" placeholder="ابحث في المشاريع..." aria-label="ابحث في المشاريع">
@@ -447,6 +488,7 @@ h2 span{color:var(--cyan)}
 </section>
 
 <section id="experience" class="reveal">
+<div class="eyebrow">// 05 — خبرتي</div>
 <h2>خبرتي</h2>
 <p class="sub" style="font-size:16px;max-width:780px">بنيت ونشرت مشاريع حقيقية لعملاء وأعمال مختلفة: متاجر، منصة صيانة، موقع عقارات بلوحة إدارة، منصة أكل، ومواقع أكاديمية ومكتب محاماة.</p>
 <div class="expgrid">
@@ -458,6 +500,7 @@ h2 span{color:var(--cyan)}
 </section>
 
 <section id="steps" class="reveal">
+<div class="eyebrow">// 06 — آلية العمل</div>
 <h2>آلية <span>العمل</span></h2>
 <p class="sub">خطوات واضحة من الفكرة للتسليم.</p>
 <div class="steps">
@@ -469,7 +512,7 @@ h2 span{color:var(--cyan)}
 </section>
 
 <section id="faq" class="reveal">
-<div class="eyebrow">أسئلة شائعة</div>
+<div class="eyebrow">// 07 — أسئلة شائعة</div>
 <h2>قبل ما <span>نبدأ</span></h2>
 <div class="faqitem"><button type="button">بتشتغل عن بعد ولا لازم أقابلك؟<span class="plus">+</span></button><div class="ans">بشتغل عن بعد بالكامل، وبنتابع الشغل خطوة بخطوة على واتساب لحد النشر والتسليم.</div></div>
 <div class="faqitem"><button type="button">المشروع بياخد وقت قد ايه؟<span class="plus">+</span></button><div class="ans">حسب حجم المشروع وصفحاته ومميزاته. بعد ما نتكلم في التفاصيل بقولك مدة واضحة قبل ما نبدأ.</div></div>
@@ -481,7 +524,7 @@ h2 span{color:var(--cyan)}
 <section id="contact" class="reveal">
 <div class="contact-grid">
 <div>
-<div class="eyebrow">تواصل معي</div>
+<div class="eyebrow">// 08 — تواصل معي</div>
 <h2>لنعمل معاً على<br>مشروعك القادم</h2>
 <p class="contact-lead">عندك فكرة موقع أو متجر أو بوت تيليجرام؟ كلمني وننفذها وننشرها على الإنترنت.</p>
 <div class="ccards">
@@ -768,7 +811,7 @@ const T={
 "نبذة عني":"About me","شغف بالبرمجة والتطوير،":"Passion for programming and development,","وحلول رقمية تصنع الفرق":"and digital solutions that make a difference",
 "أنا":"I'm","يوسف نصر":"Youssef Nasr",
 "، مطور فول ستاك (Full Stack Developer) ويب وبوتات تيليجرام من الفيوم، من كلية حاسبات ومعلومات بجامعة وادي النيل، وبشتغل من خلال شركتي":", a Full Stack Developer (web and Telegram bots) from Fayoum, Faculty of Computers and Information at Nile Valley University, working through my company",
-". بحب أحوّل الأفكار لمنتجات حقيقية شغالة على الإنترنت، من أول التخطيط والتصميم لحد النشر والمتابعة بعد الإطلاق.":". I love turning ideas into real products running online, from planning and design all the way to publishing and follow-up after launch.",
+". بحب البرمجة من تانية ثانوي، وبحب أحوّل الأفكار لمنتجات حقيقية شغالة على الإنترنت، من أول التخطيط والتصميم لحد النشر والمتابعة بعد الإطلاق.":". I have loved programming since my second year of secondary school, and I love turning ideas into real products running online, from planning and design all the way to publishing and follow-up after launch.",
 "شغلي الأساسي تطوير المواقع والمتاجر والأنظمة وبوتات تيليجرام، وبقدمه من خلال شركتي":"My core work is developing websites, stores, systems and Telegram bots, delivered through my company",
 ". اهتمامي دايمًا إن الكود يبقى نضيف وسريع، والواجهة سهلة على المستخدم، والحل يخدم هدف المشروع فعلًا مش مجرد شكل حلو.":". My focus is always clean, fast code, an interface that feels easy to use, and a solution that truly serves the project's goal — not just a nice look.",
 "متاح للعمل الحر واستقبال المشاريع عن بعد":"Available for freelance work and remote projects",
@@ -834,7 +877,16 @@ const T={
 "أيوه، بعمل متاجر إلكترونية بلوحة إدارة وطلبات وكوبونات، وبوتات تيليجرام لخدمة العملاء والطلبات والإشعارات.":"Yes, I build online stores with admin panels, orders and coupons, and Telegram bots for customer service, orders and notifications.",
 "بعد التسليم في متابعة؟":"Is there follow-up after delivery?",
 "أيوه، بننشر الموقع ونتأكد إنه شغال على الموبايل والكمبيوتر، وبنتابع الإصلاحات والتحسينات بعد الإطلاق.":"Yes, we publish the site, make sure it works on mobile and computer, and follow up fixes and improvements after launch.",
-"اسمك":"Your name","احكيلي عن مشروعك وايه اللي محتاجه...":"Tell me about your project and what you need..."};
+"اسمك":"Your name","احكيلي عن مشروعك وايه اللي محتاجه...":"Tell me about your project and what you need...",
+"// 01 — نبذة عني":"// 01 — ABOUT","// 02 — رحلة شغلي":"// 02 — JOURNEY","// 03 — خدماتي":"// 03 — SERVICES","// 04 — مشاريعي":"// 04 — PROJECTS","// 05 — خبرتي":"// 05 — EXPERIENCE","// 06 — آلية العمل":"// 06 — PROCESS","// 07 — أسئلة شائعة":"// 07 — FAQ","// 08 — تواصل معي":"// 08 — CONTACT",
+"من أول سطر كود":"From the first line of code","لشغل منشور":"to published work",
+"خطوات قصيرة من بداية البرمجة لحد شغل العملاء المنشور على الإنترنت.":"Short steps from starting to code to client work published online.",
+"بداية البرمجة":"Starting to code","بحب البرمجة من تانية ثانوي، وبدأت أتعلمها وأبني أول صفحات ومواقع، وكل خطوة كانت بتقربني من شغل حقيقي.":"I have loved programming since my second year of secondary school; I started learning it and building my first pages and websites, each step bringing me closer to real work.",
+"أول مشاريع منشورة":"First published projects","حولت التعلم لمشاريع حقيقية منشورة على الإنترنت: مواقع ومتاجر شغالة وبيستخدمها ناس فعلًا.":"I turned learning into real projects published online: websites and stores that work and people actually use.",
+"أسست شركتي OPSYQCOD وبدير من خلالها شغلي في تطوير الويب وبوتات تيليجرام.":"I founded my company OPSYQCOD and run my web development and Telegram bot work through it.",
+"ByteForce والهاكاثون":"ByteForce & the hackathon","بنيت منصة ByteForce لتشخيص أعطال الأجهزة وحجز الصيانة، وشاركت بيها في هاكاثون «صنّاع المستقبل الرقمي».":"I built the ByteForce platform for device fault diagnosis and repair booking, and entered it in the Digital Future Makers hackathon.",
+"شغل عملاء":"Client work","مشاريع منشورة لعملاء وأعمال مختلفة: متاجر، موقع عقارات بلوحة إدارة، منصة أكل، ومواقع أكاديمية ومكتب محاماة.":"Published projects for different clients and businesses: stores, a real-estate site with an admin panel, a food platform, and academy and law-firm websites.",
+"الخطوة الجاية":"What's next","مشروعك ممكن يكون الخطوة الجاية في الرحلة دي.":"Your project could be the next step in this journey.","ابدأ مشروعك":"Start your project"};
 const textNodes=[];
 (function walk(n){n.childNodes.forEach(c=>{
  if(c.nodeType==3){const t=c.nodeValue.trim();if(t&&T[t]!==undefined&&!c.parentElement.closest('#glow'))textNodes.push({n:c,ar:c.nodeValue,en:c.nodeValue.replace(t,T[t])});}
@@ -862,6 +914,12 @@ function setLang(l){
 document.getElementById('langBtn').onclick=()=>setLang(LANG=='en'?'ar':'en');
 try{if(localStorage.getItem('yn-lang')=='en')setLang('en')}catch(e){}
 routeProject();
+</script>
+<script>
+(function(){var bar=document.getElementById('readProgress');if(!bar)return;
+function upd(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+bar.style.width=(max>0?Math.min(100,Math.max(0,h.scrollTop/max*100)):0)+'%';}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
