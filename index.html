@@ -413,7 +413,7 @@ h2 span{color:var(--cyan)}
 <div class="hero">
 <div>
 <span class="badge rise d1"><i class="dot"></i>متاح للعمل الحر والمشاريع عن بعد</span>
-<h1 class="rise d2"><span id="heroFirst" style="background:none;-webkit-text-fill-color:currentColor;color:inherit">يوسف</span><br><span id="heroLast">نصر</span></h1>
+<h1 class="rise d2" style="font-family:'Sora',sans-serif;letter-spacing:.5px;line-height:1.12"><span id="heroFirst" style="background:none;-webkit-text-fill-color:currentColor;color:inherit">YOUSSEF</span><br><span id="heroLast">NASR</span></h1>
 <p class="herosub rise d2"><span>Full Stack Developer</span> | مبرمج مواقع وبوتات تيليجرام</p>
 <p class="lead rise d3">من الفيوم، ببني مواقع ومتاجر إلكترونية ولوحات تحكم وبوتات تيليجرام عملية، وأهتم إن الشغل يطلع سريع وسهل على اللي بيستخدمه من أول يوم.</p>
 <div class="stats rise d4">
@@ -921,8 +921,8 @@ function setLang(l){
  document.documentElement.dir=en?'ltr':'rtl';
  document.title=en?'Youssef Nasr | Full Stack Developer':'يوسف نصر | مطور فول ستاك — ويب وبوتات تيليجرام';
  if(metaDesc)metaDesc.content=en?'Youssef Nasr, Full Stack Developer (web and Telegram bots) from Fayoum, Faculty of Computers and Information, Nile Valley University. Websites, online stores, dashboards and bots, available for freelance and remote projects.':'يوسف نصر، مطور فول ستاك (Full Stack Developer) ويب وبوتات تيليجرام من الفيوم، كلية حاسبات ومعلومات بجامعة وادي النيل. مواقع ومتاجر إلكترونية ولوحات تحكم وبوتات، ومتاح للعمل الحر والمشاريع عن بعد.';
- document.getElementById('heroFirst').textContent=en?'YOUSSEF':'يوسف';
- document.getElementById('heroLast').textContent=en?'NASR':'نصر';
+ document.getElementById('heroFirst').textContent='YOUSSEF';
+ document.getElementById('heroLast').textContent='NASR';
  textNodes.forEach(x=>x.n.nodeValue=en?x.en:x.ar);
  attrNodes.forEach(x=>x.el.setAttribute(x.a,en?x.en:x.ar));
  const btn=document.getElementById('langBtn');
@@ -1073,7 +1073,7 @@ resize();start();
 })();
 </script>
 <style>
-/* YN AI chat agent — rule-based, no API keys */
+/* YN AI chat assistant — rule-based, no API keys */
 #ynChatBtn{position:fixed;bottom:20px;inset-inline-start:20px;z-index:95;width:58px;height:58px;display:grid;place-items:center;font-family:inherit;cursor:pointer;border:1px solid rgba(34,211,238,.55);background:linear-gradient(135deg,rgba(47,155,255,.92),rgba(34,211,238,.85));color:#04101f;padding:0;border-radius:50%;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px rgba(34,211,238,.35);transition:transform .3s,box-shadow .3s}
 #ynChatBtn:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 30px rgba(34,211,238,.55)}
 #ynChatBtn svg{width:27px;height:27px;flex:none}
@@ -1147,10 +1147,10 @@ var PROJECTS=[
 ['Ali Deab Law','https://ali-deab.vercel.app','موقع مكتب محاماة','Law firm website']];
 var UI={
 ar:{btn:'اسأل عن يوسف',title:'اسأل عن يوسف',sub:'متصل',ph:'اكتب سؤالك هنا...',send:'إرسال',close:'إغلاق',
-hello:'أهلًا بيك 👋 أنا أجنت يوسف الذكي، اسألني عنه وعن شغله وخدماته ومشاريعه، أو ازاي تطلب مشروع.',
+hello:'أهلًا بيك 👋 أنا مساعد يوسف، اسألني عنه وعن شغله وخدماته ومشاريعه، أو ازاي تطلب مشروع.',
 chips:['مين يوسف؟','ايه خدماته؟','وريني مشاريعه','ازاي أطلب مشروع؟','كام السعر؟','ازاي أكلمه؟']},
 en:{btn:'Ask about Youssef',title:'Ask about Youssef',sub:'Online',ph:'Type your question...',send:'Send',close:'Close',
-hello:"Hi 👋 I'm Youssef's AI agent. Ask me about him, his services and projects, or how to order a project.",
+hello:"Hi 👋 I'm Youssef's AI assistant. Ask me about him, his services and projects, or how to order a project.",
 chips:['Who is Youssef?','What are his services?','Show me his projects','How do I order a project?','How much does it cost?','How can I contact him?']}};
 var btn=document.getElementById('ynChatBtn'),box=document.getElementById('ynChat'),
 msgs=document.getElementById('ynMsgs'),chips=document.getElementById('ynChips'),
@@ -1259,8 +1259,8 @@ if(has('مين','من هو','عرفني','نبذة','نبذه','يوسف','who',
 if(has('شكرا','تسلم','thank'))
  return en?"You're welcome! If you have a project idea, message Youssef on "+wa+"."
  :"العفو! لو عندك فكرة مشروع، كلم يوسف على "+waAr+".";
-return en?"Ha! Good one. I'm Youssef's agent, so everything I say comes back to him and his work — ask me about his services, his 11 projects, or how to order yours, and if you want the man himself he's on "+wa+"."
-:"هههه حلوة دي! أنا أجنت يوسف، فكل كلامي بيرجع ليوسف وشغله. اسألني عن خدماته ومشاريعه الـ11 وازاي تطلب مشروعك، ولو عايز يوسف نفسه كلمه على "+waAr+".";}
+return en?"Ha! Good one. I'm Youssef's assistant, so everything I say comes back to him and his work — ask me about his services, his 11 projects, or how to order yours, and if you want the man himself he's on "+wa+"."
+:"هههه حلوة دي! أنا مساعد يوسف، فكل كلامي بيرجع ليوسف وشغله. اسألني عن خدماته ومشاريعه الـ11 وازاي تطلب مشروعك، ولو عايز يوسف نفسه كلمه على "+waAr+".";}
 function ask(q){
 q=(q||'').trim();if(!q)return;
 var ci=UI.ar.chips.indexOf(q);if(ci<0)ci=UI.en.chips.indexOf(q);
