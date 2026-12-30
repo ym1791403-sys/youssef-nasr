@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://youssef-nasrr.vercel.app/sitemap.xml
+Sitemap: https://youssefnasr.vercel.app/sitemap.xml

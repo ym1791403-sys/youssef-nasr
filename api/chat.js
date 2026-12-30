@@ -74,7 +74,7 @@ module.exports = async (req, res) => {
               ? '\nReply in English.'
               : '\nReply in simple Egyptian Arabic (عامية مصرية بسيطة).') }] },
             contents,
-            generationConfig: { temperature: 0.85, maxOutputTokens: 700 }
+            generationConfig: { temperature: 0.55, maxOutputTokens: 700 }
           })
         }
       );
