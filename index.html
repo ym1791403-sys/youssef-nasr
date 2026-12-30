@@ -75,6 +75,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-backgr
  mask-composite:intersect}
 html[dir=ltr] .photo img{-webkit-mask-image:linear-gradient(to left,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);
  mask-image:linear-gradient(to left,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent)}
+@media(min-width:1600px){.photo img{object-position:65% center}}
 .photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:
  linear-gradient(90deg,var(--bg) 0%,transparent 22%),
  linear-gradient(270deg,var(--bg) 0%,transparent 30%),
@@ -203,8 +204,9 @@ footer.in .bigfoot{transform:none;opacity:1}
 footer.in .footline,footer.in .socials,footer.in .topbtn{animation:footup .9s cubic-bezier(.16,.8,.24,1) both}
 footer.in .socials{animation-delay:.15s}footer.in .topbtn{animation-delay:.3s}
 @keyframes footup{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
-.bigfoot{background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(47,155,255,.55),rgba(34,211,238,.65),rgba(255,255,255,.10));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:footshine 7s linear infinite}
-@keyframes footshine{to{background-position:-200% 0}}
+.bigfoot{background:linear-gradient(90deg,#fff,#2f9bff,#22d3ee,#fff,#2f9bff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px rgba(34,211,238,.45);animation:footshine 5s linear infinite,footglow 3.2s ease-in-out infinite}
+@keyframes footshine{to{background-position:-220% 0}}
+@keyframes footglow{0%,100%{filter:drop-shadow(0 0 6px rgba(47,155,255,.35))}50%{filter:drop-shadow(0 0 22px rgba(34,211,238,.75))}}
 .socials a:hover svg{transform:scale(1.15)}
 .socials svg{transition:.3s}
 @media(prefers-reduced-motion:reduce){.ccard,.formcard,.bigfoot{opacity:1;transform:none;transition:none;animation:none}}
@@ -1112,14 +1114,14 @@ html[dir=rtl] #ynSend svg{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){#ynChat,#ynChatBtn,.ynmsg{transition:none;animation:none}}
 </style>
 
-<button id="ynChatBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="اسأل عن يوسف" title="اسأل عن يوسف">
+<button id="ynChatBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="اسأل عن Youssef" title="اسأل عن Youssef">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
 </button>
 
 <div id="ynChat" role="dialog" aria-modal="false" aria-label="YN AI chat" hidden>
 <div class="ynchead">
 <div class="yncavatar"><img src="data:image/jpeg;base64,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" alt="يوسف نصر"></div>
-<div><b id="ynChatTitle">اسأل عن يوسف</b><small><i></i><span id="ynChatSub">متصل</span></small></div>
+<div><b id="ynChatTitle">اسأل عن Youssef</b><small><i></i><span id="ynChatSub">متصل</span></small></div>
 <button id="ynChatClose" type="button" aria-label="Close">✕</button>
 </div>
 <div id="ynMsgs" aria-live="polite"></div>
@@ -1146,7 +1148,7 @@ var PROJECTS=[
 ['Ahlam Store','https://ahlam-store.vercel.app','متجر إلكتروني','Online store'],
 ['Ali Deab Law','https://ali-deab.vercel.app','موقع مكتب محاماة','Law firm website']];
 var UI={
-ar:{btn:'اسأل عن يوسف',title:'اسأل عن يوسف',sub:'متصل',ph:'اكتب سؤالك هنا...',send:'إرسال',close:'إغلاق',
+ar:{btn:'اسأل عن Youssef',title:'اسأل عن Youssef',sub:'متصل',ph:'اكتب سؤالك هنا...',send:'إرسال',close:'إغلاق',
 hello:'أهلًا بيك 👋 أنا مساعد يوسف، اسألني عنه وعن شغله وخدماته ومشاريعه، أو ازاي تطلب مشروع.',
 chips:['مين يوسف؟','ايه خدماته؟','وريني مشاريعه','ازاي أطلب مشروع؟','كام السعر؟','ازاي أكلمه؟']},
 en:{btn:'Ask about Youssef',title:'Ask about Youssef',sub:'Online',ph:'Type your question...',send:'Send',close:'Close',
