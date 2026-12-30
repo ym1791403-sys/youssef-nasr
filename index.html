@@ -1137,35 +1137,65 @@ var PROJECTS=[
 ['Ahlam Store','https://ahlam-store.vercel.app','متجر إلكتروني','Online store'],
 ['Ali Deab Law','https://ali-deab.vercel.app','موقع مكتب محاماة','Law firm website']];
 var UI={
-ar:{btn:'اسأل عن يوسف',title:'اسأل عن يوسف',sub:'متصل',ph:'اكتب سؤالك هنا...',
+ar:{btn:'اسأل عن يوسف',title:'اسأل عن يوسف',sub:'متصل',ph:'اكتب سؤالك هنا...',send:'إرسال',close:'إغلاق',
 hello:'أهلًا بيك 👋 أنا أجنت يوسف الذكي، اسألني عنه وعن شغله وخدماته ومشاريعه، أو ازاي تطلب مشروع.',
 chips:['مين يوسف؟','ايه خدماته؟','وريني مشاريعه','ازاي أطلب مشروع؟','كام السعر؟','ازاي أكلمه؟']},
-en:{btn:'Ask about Youssef',title:'Ask about Youssef',sub:'Online',ph:'Type your question...',
+en:{btn:'Ask about Youssef',title:'Ask about Youssef',sub:'Online',ph:'Type your question...',send:'Send',close:'Close',
 hello:"Hi 👋 I'm Youssef's AI agent. Ask me about him, his services and projects, or how to order a project.",
 chips:['Who is Youssef?','What are his services?','Show me his projects','How do I order a project?','How much does it cost?','How can I contact him?']}};
 var btn=document.getElementById('ynChatBtn'),box=document.getElementById('ynChat'),
 msgs=document.getElementById('ynMsgs'),chips=document.getElementById('ynChips'),
 form=document.getElementById('ynForm'),input=document.getElementById('ynInput'),
-closeBtn=document.getElementById('ynChatClose'),greeted=false;
+closeBtn=document.getElementById('ynChatClose'),sendBtn=document.getElementById('ynSend'),greeted=false,history=[];
 function siteLang(){return document.documentElement.lang==='en'?'en':'ar';}
-function applyUI(){var u=UI[siteLang()];
+function fmtAi(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>');}
+function renderEntry(e,lang){var u=UI[lang];
+if(e.kind==='hello')return u.hello;
+if(e.kind==='me')return esc(e.chip!=null?u.chips[e.chip]:e.q);
+if(e.kind==='ai'){if(e.replies[lang])return fmtAi(e.replies[lang]);
+fetchAi(e,lang);return answer(e.q,lang==='en');}
+return answer(e.q,lang==='en');}
+function plainText(e,lang){var d=document.createElement('div');d.innerHTML=renderEntry(e,lang);return d.textContent;}
+function fetchAi(e,lang){
+e.pending=e.pending||{};if(e.pending[lang])return;e.pending[lang]=true;
+var hist=[];
+history.forEach(function(h){if(h===e||h.kind==='hello')return;
+if(h.kind==='me')hist.push({role:'user',text:h.chip!=null?UI[lang].chips[h.chip]:h.q});
+else if(h.kind==='ai'&&h.replies[lang])hist.push({role:'model',text:h.replies[lang]});
+else if(h.kind==='bot')hist.push({role:'model',text:plainText(h,lang)});});
+if(hist.length&&hist[hist.length-1].role==='user'&&(hist[hist.length-1].text===e.q||UI.ar.chips.indexOf(hist[hist.length-1].text)>=0&&UI.ar.chips.indexOf(hist[hist.length-1].text)===UI.ar.chips.indexOf(e.q)||UI.en.chips.indexOf(hist[hist.length-1].text)>=0&&UI.en.chips.indexOf(hist[hist.length-1].text)===UI.en.chips.indexOf(e.q)))hist.pop();
+fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({message:e.q,lang:lang,history:hist.slice(-6)})})
+.then(function(r){if(!r.ok)throw 0;return r.json();})
+.then(function(d){if(!d||!d.reply)throw 0;
+e.kind='ai';e.replies=e.replies||{};e.replies[lang]=d.reply;
+if(siteLang()===lang){e.el.innerHTML=renderEntry(e,lang);msgs.scrollTop=msgs.scrollHeight;}})
+.catch(function(){/* no key / API down: rule-based reply already shown */})
+.then(function(){e.pending[lang]=false;});}
+function applyUI(){var lang=siteLang(),u=UI[lang];
 btn.setAttribute('aria-label',u.btn);btn.title=u.btn;
+box.setAttribute('aria-label',u.title);
 document.getElementById('ynChatTitle').textContent=u.title;
 document.getElementById('ynChatSub').textContent=u.sub;
 input.placeholder=u.ph;
+sendBtn.setAttribute('aria-label',u.send);
+closeBtn.setAttribute('aria-label',u.close);
+history.forEach(function(e){e.el.innerHTML=renderEntry(e,lang);});
 chips.innerHTML='';
 u.chips.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;
 b.onclick=function(){ask(c);};chips.appendChild(b);});}
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function add(html,who){var d=document.createElement('div');d.className='ynmsg '+who;d.innerHTML=html;
-msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function add(html,who,entry){var d=document.createElement('div');d.className='ynmsg '+who;d.innerHTML=html;
+msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+if(entry){entry.el=d;history.push(entry);}
+return d;}
 function link(url,txt){return '<a href="'+url+'" target="_blank" rel="noopener">'+txt+'</a>';}
 function projectList(en){
 return (en?'Youssef has <b>11 published projects</b>:<br>':'يوسف عنده <b>11 مشروع منشور</b>:<br>')+
 PROJECTS.map(function(p,i){return (i+1)+'. '+link(p[1],p[0])+' — '+(en?p[3]:p[2]);}).join('<br>')+
 (en?'<br>You can also browse them in the Projects section on this page.':'<br>وتقدر تشوفهم بصورهم وتفاصيلهم في قسم المشاريع هنا في الصفحة.');}
-function answer(q){
-var en=!/[\u0600-\u06FF]/.test(q);
+function answer(q,forceEn){
+var en=typeof forceEn==='boolean'?forceEn:siteLang()==='en';
 var s=' '+q.toLowerCase()+' ';
 function has(){for(var i=0;i<arguments.length;i++)if(s.indexOf(arguments[i])>-1)return true;return false;}
 var wa=link(WA,'WhatsApp'),waAr=link(WA,'واتساب');
@@ -1223,13 +1253,16 @@ return en?"I can only answer about Youssef and his work — his services, projec
 :"أنا بجاوب عن يوسف وشغله بس — خدماته ومشاريعه والأسعار والمدة وازاي تطلب مشروع. لأي حاجة تانية، كلمه بنفسه على "+waAr+" وهيرد عليك.";}
 function ask(q){
 q=(q||'').trim();if(!q)return;
-add(esc(q),'me');input.value='';
+var ci=UI.ar.chips.indexOf(q);if(ci<0)ci=UI.en.chips.indexOf(q);
+add(esc(q),'me',{kind:'me',q:q,chip:ci>=0?ci:null});input.value='';
 var t=add('<span class="yntyping"><i></i><i></i><i></i></span>','bot');
-setTimeout(function(){t.innerHTML=answer(q);msgs.scrollTop=msgs.scrollHeight;},650+Math.random()*450);}
+var entry={kind:'ai',q:q,el:t,replies:{}};history.push(entry);
+fetchAi(entry,siteLang());
+setTimeout(function(){if(!entry.replies[siteLang()]){t.innerHTML=answer(q,siteLang()==='en');msgs.scrollTop=msgs.scrollHeight;}},1400);}
 function toggle(open){
 if(open){box.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add('open');});});
 btn.setAttribute('aria-expanded','true');
-if(!greeted){greeted=true;add(UI[siteLang()].hello,'bot');}
+if(!greeted){greeted=true;add(UI[siteLang()].hello,'bot',{kind:'hello'});}
 setTimeout(function(){input.focus();},380);}
 else{box.classList.remove('open');btn.setAttribute('aria-expanded','false');
 setTimeout(function(){if(!box.classList.contains('open'))box.hidden=true;},360);}}
