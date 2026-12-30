@@ -52,24 +52,13 @@ module.exports = async (req, res) => {
   }
   contents.push({ role: 'user', parts: [{ text: message }] });
 
+  // gemini-flash-lite-latest is verified working with this key; try it first.
+  // If every default fails, ask Gemini which models the key can use and retry.
   let models = process.env.GEMINI_MODEL
     ? [process.env.GEMINI_MODEL]
-    : ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
-  // Ask Gemini which models this key can actually use, prefer a flash model.
-  try {
-    const lr = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
-      { headers: { 'x-goog-api-key': key } });
-    if (lr.ok) {
-      const lj = await lr.json();
-      const avail = (lj.models || [])
-        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
-        .map(m => String(m.name || '').replace(/^models\//, ''));
-      const flash = avail.filter(n => /flash/.test(n) && !/image|tts|audio|live/.test(n));
-      if (flash.length) models = [...new Set([...flash.slice(0, 3), ...models])];
-      else if (avail.length) models = [...new Set([...avail.slice(0, 3), ...models])];
-    }
-  } catch { /* fall through to defaults */ }
-  let lastStatus = 0, lastModel = '';
+    : ['gemini-flash-lite-latest', 'gemini-2.5-flash-lite', 'gemini-flash-latest'];
+  let lastStatus = 0, lastModel = '', listed = false;
+  for (let round = 0; round < 2; round++) {
   for (const model of models) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 12000);
@@ -100,6 +89,21 @@ module.exports = async (req, res) => {
     } finally {
       clearTimeout(timer);
     }
+  }
+  if (listed) break;
+  listed = true;
+  try {
+    const lr = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
+      { headers: { 'x-goog-api-key': key } });
+    if (!lr.ok) break;
+    const lj = await lr.json();
+    const avail = (lj.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => String(m.name || '').replace(/^models\//, ''));
+    const flash = avail.filter(n => /flash/.test(n) && !/image|tts|audio|live/.test(n) && !models.includes(n));
+    models = (flash.length ? flash : avail.filter(n => !models.includes(n))).slice(0, 3);
+    if (!models.length) break;
+  } catch { break; }
   }
   return res.status(502).json({ error: 'upstream', status: lastStatus, model: lastModel });
 };
