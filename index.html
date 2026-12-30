@@ -69,12 +69,12 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-backgr
 .btn.ghost:hover{border-color:var(--blue);box-shadow:0 0 24px rgba(47,155,255,.35)}
 .photo{position:relative;align-self:stretch;pointer-events:none;margin:-130px 0 -10px;margin-inline-end:min(-20px,calc((1120px - 100vw)/2 - 20px))}
 .photo img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:58% center;
- -webkit-mask-image:linear-gradient(to right,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 55%,transparent 99%);
+ -webkit-mask-image:linear-gradient(to right,#000 76%,transparent 99%),linear-gradient(to bottom,#000 0,#000 55%,transparent 99%);
  -webkit-mask-composite:source-in;
- mask-image:linear-gradient(to right,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 55%,transparent 99%);
+ mask-image:linear-gradient(to right,#000 76%,transparent 99%),linear-gradient(to bottom,#000 0,#000 55%,transparent 99%);
  mask-composite:intersect}
-html[dir=ltr] .photo img{-webkit-mask-image:linear-gradient(to left,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 55%,transparent 99%);
- mask-image:linear-gradient(to left,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 55%,transparent 99%)}
+html[dir=ltr] .photo img{-webkit-mask-image:linear-gradient(to left,#000 76%,transparent 99%),linear-gradient(to bottom,#000 0,#000 55%,transparent 99%);
+ mask-image:linear-gradient(to left,#000 76%,transparent 99%),linear-gradient(to bottom,#000 0,#000 55%,transparent 99%)}
 @media(min-width:1600px){.photo img{object-position:65% center}}
 .rise{opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -410,7 +410,7 @@ h2 span{color:var(--cyan)}
 <div class="hero">
 <div>
 <span class="badge rise d1"><i class="dot"></i>متاح للعمل الحر والمشاريع عن بعد</span>
-<h1 class="rise d2" style="font-family:'Sora',sans-serif;letter-spacing:.5px;line-height:1.12"><span id="heroFirst" style="background:none;-webkit-text-fill-color:currentColor;color:inherit">YOUSSEF</span><br><span id="heroLast">NASR</span></h1>
+<h1 class="rise d2"><span id="heroFirst" style="background:none;-webkit-text-fill-color:currentColor;color:inherit">يوسف</span><br><span id="heroLast">نصر</span></h1>
 <p class="herosub rise d2"><span>Full Stack Developer</span> | مبرمج مواقع وبوتات تيليجرام</p>
 <p class="lead rise d3">من الفيوم، ببني مواقع ومتاجر إلكترونية ولوحات تحكم وبوتات تيليجرام عملية، وأهتم إن الشغل يطلع سريع وسهل على اللي بيستخدمه من أول يوم.</p>
 <div class="stats rise d4">
@@ -918,8 +918,8 @@ function setLang(l){
  document.documentElement.dir=en?'ltr':'rtl';
  document.title=en?'Youssef Nasr | Full Stack Developer':'يوسف نصر | مطور فول ستاك — ويب وبوتات تيليجرام';
  if(metaDesc)metaDesc.content=en?'Youssef Nasr, Full Stack Developer (web and Telegram bots) from Fayoum, Faculty of Computers and Information, Nile Valley University. Websites, online stores, dashboards and bots, available for freelance and remote projects.':'يوسف نصر، مطور فول ستاك (Full Stack Developer) ويب وبوتات تيليجرام من الفيوم، كلية حاسبات ومعلومات بجامعة وادي النيل. مواقع ومتاجر إلكترونية ولوحات تحكم وبوتات، ومتاح للعمل الحر والمشاريع عن بعد.';
- document.getElementById('heroFirst').textContent='YOUSSEF';
- document.getElementById('heroLast').textContent='NASR';
+ document.getElementById('heroFirst').textContent=en?'YOUSSEF':'يوسف';
+ document.getElementById('heroLast').textContent=en?'NASR':'نصر';
  textNodes.forEach(x=>x.n.nodeValue=en?x.en:x.ar);
  attrNodes.forEach(x=>x.el.setAttribute(x.a,en?x.en:x.ar));
  const btn=document.getElementById('langBtn');
@@ -1033,7 +1033,7 @@ html{scrollbar-width:thin;scrollbar-color:#22d3ee #060708}
 <script>
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var c=document.getElementById('ynBg'),x=c.getContext('2d'),W,H,pts=[],raf=null;
+var c=document.getElementById('ynBg'),x=c.getContext('2d'),W,H,pts=[],raf=null,photoEl=document.querySelector('.photo');
 function resize(){
  var dpr=Math.min(devicePixelRatio||1,1.25);
  W=innerWidth;H=innerHeight;
@@ -1050,6 +1050,10 @@ function frame(ts){
  raf=requestAnimationFrame(frame);
  if(ts-last<33)return;last=ts;
  x.clearRect(0,0,W,H);
+ x.save();x.beginPath();x.rect(0,0,W,H);
+ if(photoEl){var pr=photoEl.getBoundingClientRect();
+  x.ellipse(pr.left+pr.width*.32,pr.top+pr.height*.24,pr.width*.30,pr.height*.30,0,0,6.283);}
+ x.clip('evenodd');
  for(var i=0;i<pts.length;i++){var p=pts[i];
   p.x+=p.vx;p.y+=p.vy;
   if(p.x<0||p.x>W)p.vx*=-1;
@@ -1061,6 +1065,7 @@ function frame(ts){
    if(d<19600){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);
     x.strokeStyle='rgba(56,189,248,'+(0.55*(1-d/19600)).toFixed(3)+')';
     x.lineWidth=1.2;x.stroke();}}}
+ x.restore();
 }
 function start(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame);}
 function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}}
