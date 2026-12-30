@@ -67,9 +67,19 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-backgr
 .btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(47,155,255,.5)}
 .btn.ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--blue);box-shadow:0 0 24px rgba(47,155,255,.35)}
-.photo{position:relative;align-self:center;height:min(66vh,580px);min-height:460px;border-radius:28px;overflow:hidden;background:#0a0d0f;border:1px solid rgba(34,211,238,.28);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04) inset;isolation:isolate;z-index:1}
-.photo img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:42% 28%;filter:saturate(1.05) contrast(1.03)}
-.photo::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,transparent 62%,rgba(4,7,10,.38));box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.photo{position:relative;align-self:stretch;margin:-130px 0 -10px;margin-inline-end:min(-20px,calc((1120px - 100vw)/2 - 20px))}
+.photo img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:58% center;
+ -webkit-mask-image:linear-gradient(to right,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);
+ mask-composite:intersect}
+html[dir=ltr] .photo img{-webkit-mask-image:linear-gradient(to left,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);
+ mask-image:linear-gradient(to left,#000 76%,transparent 99%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(90deg,var(--bg) 0%,transparent 22%),
+ linear-gradient(270deg,var(--bg) 0%,transparent 30%),
+ linear-gradient(180deg,var(--bg) 0%,transparent 16%),
+ linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
 .rise{opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .d1{animation-delay:.08s}.d2{animation-delay:.2s}.d3{animation-delay:.34s}.d4{animation-delay:.48s}.d5{animation-delay:.62s}
@@ -198,7 +208,7 @@ footer.in .socials{animation-delay:.15s}footer.in .topbtn{animation-delay:.3s}
 .socials a:hover svg{transform:scale(1.15)}
 .socials svg{transition:.3s}
 @media(prefers-reduced-motion:reduce){.ccard,.formcard,.bigfoot{opacity:1;transform:none;transition:none;animation:none}}
-@media(max-width:820px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:112px;min-height:0}h1{font-size:42px}.photo{margin:14px 0 4px;height:min(58vh,460px);min-height:350px;border-radius:24px}.photo img{min-height:0;object-position:42% 24%}.contact-grid{grid-template-columns:1fr;gap:30px}.contact-grid h2{font-size:34px}#contact{padding:70px 0 60px}.formcard{padding:28px 22px}.ccard{padding:20px}.cicon{width:58px;height:58px}.bigfoot{font-family:'Sora',sans-serif;font-size:11vw;letter-spacing:0}.frow{grid-template-columns:1fr}.formcard{padding:24px 20px}.pgrid{grid-template-columns:1fr}.status{font-size:13px;padding:3px 11px}.glowtext{font-size:19px}}
+@media(max-width:820px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:112px;min-height:0}h1{font-size:42px}.photo{margin:6px -20px 0;height:min(72vh,520px);min-height:420px}.photo img{min-height:0;object-position:58% center;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent)}.contact-grid{grid-template-columns:1fr;gap:30px}.contact-grid h2{font-size:34px}#contact{padding:70px 0 60px}.formcard{padding:28px 22px}.ccard{padding:20px}.cicon{width:58px;height:58px}.bigfoot{font-family:'Sora',sans-serif;font-size:11vw;letter-spacing:0}.frow{grid-template-columns:1fr}.formcard{padding:24px 20px}.pgrid{grid-template-columns:1fr}.status{font-size:13px;padding:3px 11px}.glowtext{font-size:19px}}
 
 .techhead{text-align:center;margin-top:54px}
 .techhead .eyebrow::before{content:"";height:2px;width:56px;background:linear-gradient(270deg,var(--blue),transparent);border-radius:2px}
@@ -403,7 +413,7 @@ h2 span{color:var(--cyan)}
 <div class="hero">
 <div>
 <span class="badge rise d1"><i class="dot"></i>متاح للعمل الحر والمشاريع عن بعد</span>
-<h1 class="rise d2"><span id="heroFirst" style="background:none;-webkit-text-fill-color:currentColor;color:inherit">يوسف</span><br><span id="heroLast">نصر</span></h1>
+<h1 class="rise d2" style="font-family:'Sora',sans-serif;letter-spacing:.5px;line-height:1.12"><span id="heroFirst" style="background:none;-webkit-text-fill-color:currentColor;color:inherit">YOUSSEF</span><br><span id="heroLast">NASR</span></h1>
 <p class="herosub rise d2"><span>Full Stack Developer</span> | مبرمج مواقع وبوتات تيليجرام</p>
 <p class="lead rise d3">من الفيوم، ببني مواقع ومتاجر إلكترونية ولوحات تحكم وبوتات تيليجرام عملية، وأهتم إن الشغل يطلع سريع وسهل على اللي بيستخدمه من أول يوم.</p>
 <div class="stats rise d4">
@@ -911,8 +921,8 @@ function setLang(l){
  document.documentElement.dir=en?'ltr':'rtl';
  document.title=en?'Youssef Nasr | Full Stack Developer':'يوسف نصر | مطور فول ستاك — ويب وبوتات تيليجرام';
  if(metaDesc)metaDesc.content=en?'Youssef Nasr, Full Stack Developer (web and Telegram bots) from Fayoum, Faculty of Computers and Information, Nile Valley University. Websites, online stores, dashboards and bots, available for freelance and remote projects.':'يوسف نصر، مطور فول ستاك (Full Stack Developer) ويب وبوتات تيليجرام من الفيوم، كلية حاسبات ومعلومات بجامعة وادي النيل. مواقع ومتاجر إلكترونية ولوحات تحكم وبوتات، ومتاح للعمل الحر والمشاريع عن بعد.';
- document.getElementById('heroFirst').textContent=en?'YOUSSEF':'يوسف';
- document.getElementById('heroLast').textContent=en?'NASR':'نصر';
+ document.getElementById('heroFirst').textContent='YOUSSEF';
+ document.getElementById('heroLast').textContent='NASR';
  textNodes.forEach(x=>x.n.nodeValue=en?x.en:x.ar);
  attrNodes.forEach(x=>x.el.setAttribute(x.a,en?x.en:x.ar));
  const btn=document.getElementById('langBtn');
