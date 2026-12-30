@@ -281,13 +281,34 @@ html[dir=ltr] .photo{margin-inline-end:0;margin-inline-start:-40px}
 .socials a{width:48px;height:48px}
 .socials svg{width:23px;height:23px}
 @media(max-width:820px){.cicon{width:40px;height:40px}.cicon svg{width:20px;height:20px}.socials a{width:46px;height:46px}.socials svg{width:22px;height:22px}}
+
+.flagship{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.flagship img{width:100%;border-radius:18px;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.flagship ul{margin:14px 0;padding-inline-start:20px;color:var(--muted)}
+.flagship li{margin:6px 0}
+.expgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.expcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;transition:.3s}
+.expcard:hover{border-color:rgba(47,155,255,.55);transform:translateY(-3px)}
+.expcard .when{color:var(--cyan);font-weight:700;font-size:14px}
+.faqitem{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden}
+.faqitem button{width:100%;font-family:inherit;cursor:pointer;background:none;border:0;color:var(--ink);text-align:start;padding:18px 22px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:14px}
+.faqitem .ans{display:none;padding:0 22px 18px;color:var(--muted)}
+.faqitem.open .ans{display:block}
+.faqitem .plus{color:var(--cyan);font-size:20px}
+.psearch{width:100%;max-width:460px;font-family:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:12px 22px;outline:none;margin:0 0 20px}
+.psearch:focus{border-color:var(--blue)}
+.wafloat{position:fixed;bottom:20px;inset-inline-end:20px;z-index:90;width:54px;height:54px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.3s}
+.wafloat:hover{transform:translateY(-3px) scale(1.05)}
+.wafloat svg{width:28px;height:28px}
+.noresult{display:none;color:var(--muted);padding:20px 0}
+@media(max-width:820px){.flagship{grid-template-columns:1fr;padding:20px}.wafloat{bottom:16px;inset-inline-end:16px}}
 </style>
 </head>
 <body>
 <header><nav>
 <a class="logo" href="#top" aria-label="YN - Youssef Nasr"><svg viewBox="0 0 64 64" role="img" aria-label="YN"><defs><linearGradient id="yng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="rgba(47,155,255,.08)" stroke="rgba(47,155,255,.45)"/><path d="M12 16l10 14 10-14M22 30v18" fill="none" stroke="url(#yng)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 48V16l14 32V16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="links" id="navLinks"><i id="navPill"></i>
-<a href="#about">نبذة</a><a href="#services">خدماتي</a><a href="#projects">مشاريعي</a><a href="#steps">آلية العمل</a><a href="#contact">تواصل</a>
+<a href="#about">نبذة</a><a href="#services">خدماتي</a><a href="#projects">مشاريعي</a><a href="#steps">آلية العمل</a><a href="#faq">أسئلة شائعة</a><a href="#contact">تواصل</a>
 </div>
 <button class="langbtn" id="langBtn" type="button" aria-label="English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langLabel">English</span></button>
 <a class="order" href="https://wa.me/201095046646" target="_blank" rel="noopener">اطلب مشروعك</a>
@@ -301,8 +322,8 @@ html[dir=ltr] .photo{margin-inline-end:0;margin-inline-start:-40px}
 <p class="herosub rise d2">مطور <span>ويب وبوتات تيليجرام</span> من الفيوم</p>
 <p class="lead rise d3">أبني منصات ويب سريعة ومتاجر إلكترونية ولوحات تحكم وبوتات تيليجرام ذكية، حلول رقمية تجمع بين أداء قوي وتجربة استخدام سلسة على الموبايل والكمبيوتر.</p>
 <div class="stats rise d4">
-<div><b>11</b><br><span>مشروع منشور</span></div>
-<div><b>5</b><br><span>خدمات بقدمها</span></div>
+<div><b data-count="11">11</b><br><span>مشروع منشور</span></div>
+<div><b data-count="5">5</b><br><span>خدمات بقدمها</span></div>
 <div><b>عن بعد</b><br><span>كامل أو جزئي</span></div>
 </div>
 <div class="btns rise d5">
@@ -348,16 +369,42 @@ html[dir=ltr] .photo{margin-inline-end:0;margin-inline-start:-40px}
 </div>
 </section>
 
+<section id="flagship" class="reveal">
+<div class="eyebrow">مشروعي الرئيسي</div>
+<h2>ByteForce <span>منصة صيانة ذكية</span></h2>
+<div class="flagship">
+<div><img id="flagImg" alt="ByteForce" loading="lazy"></div>
+<div>
+<p class="sub" style="margin:0">منصة لتشخيص أعطال الأجهزة الإلكترونية وحجز الصيانة في مراكز معتمدة في الفيوم، واتقدم بيها في هاكاثون «صنّاع المستقبل الرقمي».</p>
+<ul>
+<li>تشخيص أعطال ومساعد ذكي بالعربي والإنجليزي</li>
+<li>حجز صيانة وتتبع حالة الطلب خطوة بخطوة</li>
+<li>أدلة إصلاح وشات مع المركز وتقييمات</li>
+<li>مراكز معتمدة في الفيوم وبيانات حية</li>
+</ul>
+<a class="btn" href="https://fixora-ai-omega.vercel.app" target="_blank" rel="noopener">زيارة ByteForce</a>
+</div>
+</div>
+</section>
+
 <section id="projects" class="reveal">
 <h2>أحدث <span>المشاريع المنجزة</span></h2>
 <p class="sub">شغل حقيقي منشور ومتاح أونلاين. دوس على أي مشروع وشوف صوره وتفاصيله، ولسه في شغل تاني شغال عليه ومكملش، هينزل هنا أول ما يخلص.</p>
+<input class="psearch" id="pSearch" type="search" placeholder="ابحث في المشاريع..." aria-label="ابحث في المشاريع">
 <div class="filters" id="filters"></div>
+<p class="noresult" id="noResult">مفيش مشروع بالاسم ده، جرب كلمة تانية.</p>
 <div class="pgrid" id="pgrid"></div>
 </section>
 
-<section class="reveal">
+<section id="experience" class="reveal">
 <h2>خبرتي</h2>
-<p class="sub" style="font-size:16px;max-width:780px">بنيت ونشرت مشاريع حقيقية لعملاء وأعمال مختلفة: متاجر، منصة صيانة، موقع عقارات بلوحة إدارة، منصة أكل، ومواقع أكاديمية ومكتب محاماة. وبدير شغلي من خلال شركتي OPSYQCOD، وشاركت بمشروع ByteForce في هاكاثون «صنّاع المستقبل الرقمي»، واتدربت في مسابقة Huawei ICT مسار الشبكات.</p>
+<p class="sub" style="font-size:16px;max-width:780px">بنيت ونشرت مشاريع حقيقية لعملاء وأعمال مختلفة: متاجر، منصة صيانة، موقع عقارات بلوحة إدارة، منصة أكل، ومواقع أكاديمية ومكتب محاماة.</p>
+<div class="expgrid">
+<div class="expcard reveal"><div class="when">شغلي الحالي</div><h3>مؤسس OPSYQCOD</h3><p>بدير شغلي من خلال شركتي OPSYQCOD: مواقع ومتاجر وأنظمة وبوتات تيليجرام منشورة فعليًا.</p></div>
+<div class="expcard reveal"><div class="when">هاكاثون</div><h3>ByteForce — صنّاع المستقبل الرقمي</h3><p>شاركت بمنصة ByteForce لتشخيص الأعطال وحجز الصيانة في هاكاثون «صنّاع المستقبل الرقمي».</p></div>
+<div class="expcard reveal"><div class="when">مسابقة</div><h3>Huawei ICT — مسار الشبكات</h3><p>اتدربت في مسابقة Huawei ICT في مسار الشبكات.</p></div>
+<div class="expcard reveal"><div class="when">دراسة</div><h3>كلية حاسبات ومعلومات</h3><p>جامعة وادي النيل، وبطبق اللي بتعلمه في مشاريع حقيقية منشورة على الإنترنت.</p></div>
+</div>
 </section>
 
 <section id="steps" class="reveal">
@@ -369,6 +416,16 @@ html[dir=ltr] .photo{margin-inline-end:0;margin-inline-start:-40px}
 <div class="step reveal"><b class="num">03</b><h3>البرمجة والتطوير</h3><p>ببني المشروع واوريك التقدم خطوة بخطوة.</p></div>
 <div class="step reveal"><b class="num">04</b><h3>النشر والتسليم</h3><p>بننشر الموقع ونتأكد إنه شغال على الموبايل والكمبيوتر.</p></div>
 </div>
+</section>
+
+<section id="faq" class="reveal">
+<div class="eyebrow">أسئلة شائعة</div>
+<h2>قبل ما <span>نبدأ</span></h2>
+<div class="faqitem"><button type="button">بتشتغل عن بعد ولا لازم أقابلك؟<span class="plus">+</span></button><div class="ans">بشتغل عن بعد بالكامل، وبنتابع الشغل خطوة بخطوة على واتساب لحد النشر والتسليم.</div></div>
+<div class="faqitem"><button type="button">المشروع بياخد وقت قد ايه؟<span class="plus">+</span></button><div class="ans">حسب حجم المشروع وصفحاته ومميزاته. بعد ما نتكلم في التفاصيل بقولك مدة واضحة قبل ما نبدأ.</div></div>
+<div class="faqitem"><button type="button">السعر بيتحدد ازاي؟<span class="plus">+</span></button><div class="ans">حسب نوع المشروع والمميزات المطلوبة، وبيتفق عليه بوضوح قبل البدء من غير مفاجآت.</div></div>
+<div class="faqitem"><button type="button">تقدر تعمل متجر أو بوت تيليجرام؟<span class="plus">+</span></button><div class="ans">أيوه، بعمل متاجر إلكترونية بلوحة إدارة وطلبات وكوبونات، وبوتات تيليجرام لخدمة العملاء والطلبات والإشعارات.</div></div>
+<div class="faqitem"><button type="button">بعد التسليم في متابعة؟<span class="plus">+</span></button><div class="ans">أيوه، بننشر الموقع ونتأكد إنه شغال على الموبايل والكمبيوتر، وبنتابع الإصلاحات والتحسينات بعد الإطلاق.</div></div>
 </section>
 
 <section id="contact" class="reveal">
@@ -425,6 +482,7 @@ html[dir=ltr] .photo{margin-inline-end:0;margin-inline-start:-40px}
 <div class="bigfoot">YOUSSEF NASR</div>
 </footer>
 
+<a class="wafloat" href="https://wa.me/201095046646" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <div class="modal" id="modal"><div class="mbox">
 <div class="gal">
 <button class="mclose" id="mClose">✕</button>
@@ -511,9 +569,16 @@ function renderProjects(){
 <div class="pfoot"><span>${LANG=='en'?'View details & photos →':'عرض التفاصيل والصور ←'}</span><span class="cnt">${imgs(p).length} ${LANG=='en'?'photos':'صور'}</span></div></div></article>`).join('');
  const cats=LANG=='en'?CATS_EN:CATS;
  filters.innerHTML=Object.entries(cats).map(([k,v])=>`<button data-f="${k}" class="${k==curFilter?'on':''}">${v}<b>${k=='all'?P.length:P.filter(p=>p.c==k).length}</b></button>`).join('');
- document.querySelectorAll('.pcard').forEach(c=>c.classList.toggle('hide',curFilter!='all'&&c.dataset.cat!=curFilter));
+ document.querySelectorAll('.pcard').forEach(c=>c.classList.toggle('hide',curFilter!='all'&&c.dataset.cat!=curFilter));if(typeof applyFilter=='function')applyFilter();
 }
 renderProjects();
+document.getElementById('flagImg').src=IMGS['byteforce-d'];
+window.curSearch='';
+function applyFilter(){let shown=0;document.querySelectorAll('.pcard').forEach(c=>{const p=P[c.dataset.i];const ok=(curFilter=='all'||c.dataset.cat==curFilter)&&(!window.curSearch||(p.n+' '+p.line+' '+PEN[p.n].line).toLowerCase().includes(window.curSearch));c.classList.toggle('hide',!ok);if(ok)shown++;});document.getElementById('noResult').style.display=shown?'none':'block';}
+document.getElementById('pSearch').addEventListener('input',e=>{window.curSearch=e.target.value.trim().toLowerCase();applyFilter();});
+document.querySelectorAll('.faqitem button').forEach(b=>b.onclick=()=>{const it=b.parentElement,was=it.classList.contains('open');document.querySelectorAll('.faqitem').forEach(x=>{x.classList.remove('open');x.querySelector('.plus').textContent='+';});if(!was){it.classList.add('open');b.querySelector('.plus').textContent='−';}});
+document.querySelectorAll('[data-count]').forEach(el=>{const target=+el.dataset.count;let n=0;const iv=setInterval(()=>{n++;el.textContent=n;if(n>=target)clearInterval(iv);},70);});
+
 filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;curFilter=b.dataset.f;renderProjects();};
 let cur=0,gal=[];
 const modal=document.getElementById('modal');
@@ -631,6 +696,35 @@ const T={
 "سياسة الخصوصية":"Privacy Policy","شروط الاستخدام":"Terms of Use","عن الموقع":"About this site",
 "© 2026 يوسف نصر | Youssef Nasr — جميع الحقوق محفوظة.":"© 2026 Youssef Nasr — All rights reserved.",
 "زيارة الموقع الرسمي ←":"Visit the official site →","تمام، فهمت":"OK, got it",
+
+"أسئلة شائعة":"FAQ","مشروعي الرئيسي":"My flagship project","منصة صيانة ذكية":"Smart repair platform",
+"منصة لتشخيص أعطال الأجهزة الإلكترونية وحجز الصيانة في مراكز معتمدة في الفيوم، واتقدم بيها في هاكاثون «صنّاع المستقبل الرقمي».":"A platform for diagnosing electronic device faults and booking repairs at approved centers in Fayoum, entered in the Digital Future Makers hackathon.",
+"تشخيص أعطال ومساعد ذكي بالعربي والإنجليزي":"Fault diagnosis and a smart assistant in Arabic and English",
+"حجز صيانة وتتبع حالة الطلب خطوة بخطوة":"Repair booking with step-by-step request tracking",
+"أدلة إصلاح وشات مع المركز وتقييمات":"Repair guides, center chat and ratings",
+"مراكز معتمدة في الفيوم وبيانات حية":"Approved centers in Fayoum with live data",
+"زيارة ByteForce":"Visit ByteForce",
+"ابحث في المشاريع...":"Search projects...","مفيش مشروع بالاسم ده، جرب كلمة تانية.":"No project with that name, try another word.",
+"شغلي الحالي":"Current work","مؤسس OPSYQCOD":"Founder of OPSYQCOD",
+"بدير شغلي من خلال شركتي OPSYQCOD: مواقع ومتاجر وأنظمة وبوتات تيليجرام منشورة فعليًا.":"I run my work through my company OPSYQCOD: websites, stores, systems and Telegram bots actually published online.",
+"هاكاثون":"Hackathon","ByteForce — صنّاع المستقبل الرقمي":"ByteForce — Digital Future Makers",
+"شاركت بمنصة ByteForce لتشخيص الأعطال وحجز الصيانة في هاكاثون «صنّاع المستقبل الرقمي».":"I entered the ByteForce fault-diagnosis and repair-booking platform in the Digital Future Makers hackathon.",
+"مسابقة":"Competition","Huawei ICT — مسار الشبكات":"Huawei ICT — Network track",
+"اتدربت في مسابقة Huawei ICT في مسار الشبكات.":"I trained in the Huawei ICT competition, Network track.",
+"دراسة":"Study","كلية حاسبات ومعلومات":"Faculty of Computers and Information",
+"جامعة وادي النيل، وبطبق اللي بتعلمه في مشاريع حقيقية منشورة على الإنترنت.":"Nile Valley University, applying what I learn in real projects published online.",
+"بنيت ونشرت مشاريع حقيقية لعملاء وأعمال مختلفة: متاجر، منصة صيانة، موقع عقارات بلوحة إدارة، منصة أكل، ومواقع أكاديمية ومكتب محاماة.":"I have built and published real projects for different clients and businesses: stores, a repair platform, a real-estate site with an admin panel, a food platform, and academy and law-firm websites.",
+"قبل ما":"Before we","نبدأ":"start",
+"بتشتغل عن بعد ولا لازم أقابلك؟":"Do you work remotely or do we need to meet?",
+"بشتغل عن بعد بالكامل، وبنتابع الشغل خطوة بخطوة على واتساب لحد النشر والتسليم.":"I work fully remotely, and we follow the work step by step on WhatsApp until publishing and delivery.",
+"المشروع بياخد وقت قد ايه؟":"How long does a project take?",
+"حسب حجم المشروع وصفحاته ومميزاته. بعد ما نتكلم في التفاصيل بقولك مدة واضحة قبل ما نبدأ.":"It depends on the project's size, pages and features. After discussing the details I give you a clear timeline before we start.",
+"السعر بيتحدد ازاي؟":"How is the price set?",
+"حسب نوع المشروع والمميزات المطلوبة، وبيتفق عليه بوضوح قبل البدء من غير مفاجآت.":"By project type and required features, agreed clearly before starting with no surprises.",
+"تقدر تعمل متجر أو بوت تيليجرام؟":"Can you build a store or a Telegram bot?",
+"أيوه، بعمل متاجر إلكترونية بلوحة إدارة وطلبات وكوبونات، وبوتات تيليجرام لخدمة العملاء والطلبات والإشعارات.":"Yes, I build online stores with admin panels, orders and coupons, and Telegram bots for customer service, orders and notifications.",
+"بعد التسليم في متابعة؟":"Is there follow-up after delivery?",
+"أيوه، بننشر الموقع ونتأكد إنه شغال على الموبايل والكمبيوتر، وبنتابع الإصلاحات والتحسينات بعد الإطلاق.":"Yes, we publish the site, make sure it works on mobile and computer, and follow up fixes and improvements after launch.",
 "اسمك":"Your name","احكيلي عن مشروعك وايه اللي محتاجه...":"Tell me about your project and what you need..."};
 const textNodes=[];
 (function walk(n){n.childNodes.forEach(c=>{
