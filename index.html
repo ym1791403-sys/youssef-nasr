@@ -437,24 +437,6 @@ h2 span{color:var(--cyan)}
 </div>
 </section>
 
-<section id="flagship" class="reveal">
-<div class="eyebrow">مشروعي الرئيسي</div>
-<h2>ByteForce <span>منصة صيانة ذكية</span></h2>
-<div class="flagship">
-<div><img id="flagImg" alt="ByteForce" loading="lazy"></div>
-<div>
-<p class="sub" style="margin:0">منصة لتشخيص أعطال الأجهزة الإلكترونية وحجز الصيانة في مراكز معتمدة في الفيوم، واتقدم بيها في هاكاثون «صنّاع المستقبل الرقمي».</p>
-<ul>
-<li>تشخيص أعطال ومساعد ذكي بالعربي والإنجليزي</li>
-<li>حجز صيانة وتتبع حالة الطلب خطوة بخطوة</li>
-<li>أدلة إصلاح وشات مع المركز وتقييمات</li>
-<li>مراكز معتمدة في الفيوم وبيانات حية</li>
-</ul>
-<a class="btn" href="https://fixora-ai-omega.vercel.app" target="_blank" rel="noopener">زيارة ByteForce</a>
-</div>
-</div>
-</section>
-
 <section id="projects" class="reveal">
 <h2>أحدث <span>المشاريع المنجزة</span></h2>
 <p class="sub">شغل حقيقي منشور ومتاح أونلاين. دوس على أي مشروع وشوف صوره وتفاصيله، ولسه في شغل تاني شغال عليه ومكملش، هينزل هنا أول ما يخلص.</p>
@@ -655,7 +637,6 @@ function renderProjects(){
  document.querySelectorAll('.pcard').forEach(c=>c.classList.toggle('hide',curFilter!='all'&&c.dataset.cat!=curFilter));if(typeof applyFilter=='function')applyFilter();
 }
 renderProjects();
-document.getElementById('flagImg').src=IMGS['byteforce-d'];
 window.curSearch='';
 function applyFilter(){let shown=0;document.querySelectorAll('.pcard').forEach(c=>{const p=P[c.dataset.i];const ok=(curFilter=='all'||c.dataset.cat==curFilter)&&(!window.curSearch||(p.n+' '+p.line+' '+PEN[p.n].line).toLowerCase().includes(window.curSearch));c.classList.toggle('hide',!ok);if(ok)shown++;});document.getElementById('noResult').style.display=shown?'none':'block';}
 document.getElementById('pSearch').addEventListener('input',e=>{window.curSearch=e.target.value.trim().toLowerCase();applyFilter();});
