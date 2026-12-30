@@ -204,8 +204,9 @@ footer.in .bigfoot{transform:none;opacity:1}
 footer.in .footline,footer.in .socials,footer.in .topbtn{animation:footup .9s cubic-bezier(.16,.8,.24,1) both}
 footer.in .socials{animation-delay:.15s}footer.in .topbtn{animation-delay:.3s}
 @keyframes footup{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
-.bigfoot{background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(47,155,255,.55),rgba(34,211,238,.65),rgba(255,255,255,.10));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:footshine 7s linear infinite}
-@keyframes footshine{to{background-position:-200% 0}}
+.bigfoot{background:linear-gradient(90deg,#fff,#2f9bff,#22d3ee,#fff,#2f9bff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px rgba(34,211,238,.45);animation:footshine 5s linear infinite,footglow 3.2s ease-in-out infinite}
+@keyframes footshine{to{background-position:-220% 0}}
+@keyframes footglow{0%,100%{filter:drop-shadow(0 0 6px rgba(47,155,255,.35))}50%{filter:drop-shadow(0 0 22px rgba(34,211,238,.75))}}
 .socials a:hover svg{transform:scale(1.15)}
 .socials svg{transition:.3s}
 @media(prefers-reduced-motion:reduce){.ccard,.formcard,.bigfoot{opacity:1;transform:none;transition:none;animation:none}}
