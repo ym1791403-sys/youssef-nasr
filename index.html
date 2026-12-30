@@ -27,14 +27,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060708;--card:#0d0f10;--ink:#f2f4f5;--muted:#a7adb3;--blue:#2f9bff;--cyan:#22d3ee;--line:rgba(255,255,255,.09)}
+:root{--bg:#060708;--card:rgba(13,15,16,.66);--ink:#f2f4f5;--muted:#a7adb3;--blue:#2f9bff;--cyan:#22d3ee;--line:rgba(255,255,255,.09)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:104px}
 body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16px;background:var(--bg);color:var(--ink);line-height:1.75;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:
- radial-gradient(640px 380px at 92% -8%,rgba(47,155,255,.055),transparent 65%),
- radial-gradient(560px 360px at 2% 34%,rgba(34,211,238,.04),transparent 65%),
- radial-gradient(720px 440px at 96% 78%,rgba(47,155,255,.045),transparent 65%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(760px 460px at 92% -8%,rgba(47,155,255,.20),transparent 65%),
+ radial-gradient(680px 440px at 2% 34%,rgba(34,211,238,.15),transparent 65%),
+ radial-gradient(840px 520px at 96% 78%,rgba(47,155,255,.16),transparent 65%),
+ radial-gradient(600px 400px at 12% 96%,rgba(34,211,238,.12),transparent 65%),var(--bg)}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 header{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 14px}
@@ -766,8 +767,8 @@ modal.onclick=e=>{if(e.target==modal)closeM();};
 addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;
  if(e.key=='Escape')closeM();if(e.key=='ArrowLeft')step(1);if(e.key=='ArrowRight')step(-1);});
 const revealEls=[...document.querySelectorAll('.reveal'),document.getElementById('footer')].filter(Boolean);
-function revealCheck(){const vh=innerHeight;revealEls.forEach(el=>{if(!el.classList.contains('in')){const r=el.getBoundingClientRect();if(r.top<vh*0.94&&r.bottom>-80)el.classList.add('in');}});}
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});revealEls.forEach(el=>io.observe(el));}
+function revealCheck(){const vh=innerHeight;revealEls.forEach(el=>{if(!el.classList.contains('in')){const r=el.getBoundingClientRect();if(r.top<vh*0.88&&r.bottom>-400)el.classList.add('in');}});}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -12% 0px'});revealEls.forEach(el=>io.observe(el));}
 addEventListener('scroll',revealCheck,{passive:true});addEventListener('resize',revealCheck);addEventListener('load',revealCheck);addEventListener('hashchange',()=>setTimeout(revealCheck,60));
 revealCheck();setTimeout(revealCheck,350);setTimeout(revealCheck,1100);
 const glow=document.getElementById('glow');
@@ -1026,9 +1027,16 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 <style>
 <style>
 /* Light particle network background — errors.studio spirit, Youssef colors */
-#ynBg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
-@media(prefers-reduced-motion:reduce){#ynBg{display:none}}
+#ynBg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:1}
+.ynOrb{position:fixed;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(70px);will-change:transform}
+.ynOrb.o1{width:420px;height:420px;top:-120px;inset-inline-start:-100px;background:rgba(47,155,255,.34);animation:ynFloat1 16s ease-in-out infinite alternate}
+.ynOrb.o2{width:380px;height:380px;top:38%;inset-inline-end:-140px;background:rgba(34,211,238,.28);animation:ynFloat2 20s ease-in-out infinite alternate}
+.ynOrb.o3{width:340px;height:340px;bottom:-140px;inset-inline-start:18%;background:rgba(47,155,255,.26);animation:ynFloat1 24s ease-in-out infinite alternate-reverse}
+@keyframes ynFloat1{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,120px) scale(1.18)}}
+@keyframes ynFloat2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-110px,-90px) scale(.92)}}
+@media(prefers-reduced-motion:reduce){#ynBg,.ynOrb{display:none}}
 </style>
+<div class="ynOrb o1" aria-hidden="true"></div><div class="ynOrb o2" aria-hidden="true"></div><div class="ynOrb o3" aria-hidden="true"></div>
 <canvas id="ynBg" aria-hidden="true"></canvas>
 <script>
 (function(){
@@ -1039,11 +1047,11 @@ function resize(){
  W=innerWidth;H=innerHeight;
  c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';
  x.setTransform(dpr,0,0,dpr,0,0);
- var n=Math.min(34,Math.max(16,Math.round(W*H/42000)));
+ var n=Math.min(110,Math.max(70,Math.round(W*H/11000)));
  pts=[];
  for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,
-  vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,
-  r:Math.random()*1.5+.7,cyan:Math.random()<.5});
+  vx:(Math.random()-.5)*.55,vy:(Math.random()-.5)*.55,
+  r:Math.random()*2.4+1.6,cyan:Math.random()<.5});
 }
 var last=0;
 function frame(ts){
@@ -1055,11 +1063,12 @@ function frame(ts){
   if(p.x<0||p.x>W)p.vx*=-1;
   if(p.y<0||p.y>H)p.vy*=-1;
   x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);
-  x.fillStyle=p.cyan?'rgba(34,211,238,.55)':'rgba(47,155,255,.55)';x.fill();
+  x.shadowBlur=10;x.shadowColor=p.cyan?'rgba(34,211,238,.9)':'rgba(47,155,255,.9)';
+  x.fillStyle=p.cyan?'rgba(34,211,238,.95)':'rgba(47,155,255,.95)';x.fill();x.shadowBlur=0;
   for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
-   if(d<10000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);
-    x.strokeStyle='rgba(47,155,255,'+(0.13*(1-d/10000)).toFixed(3)+')';
-    x.lineWidth=1;x.stroke();}}}
+   if(d<19600){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);
+    x.strokeStyle='rgba(56,189,248,'+(0.55*(1-d/19600)).toFixed(3)+')';
+    x.lineWidth=1.2;x.stroke();}}}
 }
 function start(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame);}
 function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}}
@@ -1169,14 +1178,15 @@ if(h.kind==='me')hist.push({role:'user',text:h.chip!=null?UI[lang].chips[h.chip]
 else if(h.kind==='ai'&&h.replies[lang])hist.push({role:'model',text:h.replies[lang]});
 else if(h.kind==='bot')hist.push({role:'model',text:plainText(h,lang)});});
 if(hist.length&&hist[hist.length-1].role==='user'&&(hist[hist.length-1].text===e.q||UI.ar.chips.indexOf(hist[hist.length-1].text)>=0&&UI.ar.chips.indexOf(hist[hist.length-1].text)===UI.ar.chips.indexOf(e.q)||UI.en.chips.indexOf(hist[hist.length-1].text)>=0&&UI.en.chips.indexOf(hist[hist.length-1].text)===UI.en.chips.indexOf(e.q)))hist.pop();
-fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+return fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({message:e.q,lang:lang,history:hist.slice(-6)})})
 .then(function(r){if(!r.ok)throw 0;return r.json();})
 .then(function(d){if(!d||!d.reply)throw 0;
 e.kind='ai';e.replies=e.replies||{};e.replies[lang]=d.reply;
-if(siteLang()===lang){e.el.innerHTML=renderEntry(e,lang);msgs.scrollTop=msgs.scrollHeight;}})
-.catch(function(){/* no key / API down: rule-based reply already shown */})
-.then(function(){e.pending[lang]=false;});}
+if(siteLang()===lang){e.el.innerHTML=renderEntry(e,lang);msgs.scrollTop=msgs.scrollHeight;}
+return true;})
+.catch(function(){return false;})
+.then(function(ok){e.pending[lang]=false;return ok;});}
 function applyUI(){var lang=siteLang(),u=UI[lang];
 btn.setAttribute('aria-label',u.btn);btn.title=u.btn;
 box.setAttribute('aria-label',u.title);
@@ -1205,8 +1215,8 @@ var s=' '+q.toLowerCase()+' ';
 function has(){for(var i=0;i<arguments.length;i++)if(s.indexOf(arguments[i])>-1)return true;return false;}
 var wa=link(WA,'WhatsApp'),waAr=link(WA,'واتساب');
 if(has('سلام','اهلا','أهلا','هاي','hello','hi ','hey'))
- return en?"Hello! Ask me about Youssef, his services, his 11 projects, or how to order yours."
- :"أهلًا بيك! اسألني عن يوسف وخدماته ومشاريعه الـ11، أو ازاي تطلب مشروعك.";
+ return en?"Hey hey! Welcome to Youssef's corner of the internet. Ask me anything — about Youssef, his services, his 11 projects, or how to order yours."
+ :"أهلًا أهلًا! نورت ركن يوسف على الإنترنت. اسألني أي حاجة، عن يوسف وخدماته ومشاريعه الـ11، أو ازاي تطلب مشروعك.";
 if(has('سعر','كام','تكلفة','تكلفه','price','cost','much','budget','ميزانية'))
  return en?"The price depends on the project type and the features you need, and it's agreed clearly before starting — no surprises. Tell Youssef your idea on "+wa+" and he'll quote you exactly."
  :"السعر بيتحدد حسب نوع المشروع والمميزات اللي محتاجها، وبيتفق عليه بوضوح قبل ما نبدأ من غير مفاجآت. ابعت فكرتك ليوسف على "+waAr+" وهيقولك السعر بالظبط.";
@@ -1254,16 +1264,16 @@ if(has('مين','من هو','عرفني','نبذة','نبذه','يوسف','who',
 if(has('شكرا','تسلم','thank'))
  return en?"You're welcome! If you have a project idea, message Youssef on "+wa+"."
  :"العفو! لو عندك فكرة مشروع، كلم يوسف على "+waAr+".";
-return en?"I can only answer about Youssef and his work — his services, projects, prices, timelines and how to order. For anything else, message him directly on "+wa+" and he'll reply himself."
-:"أنا بجاوب عن يوسف وشغله بس — خدماته ومشاريعه والأسعار والمدة وازاي تطلب مشروع. لأي حاجة تانية، كلمه بنفسه على "+waAr+" وهيرد عليك.";}
+return en?"Ha! Good one. I'm Youssef's agent, so everything I say comes back to him and his work — ask me about his services, his 11 projects, or how to order yours, and if you want the man himself he's on "+wa+"."
+:"هههه حلوة دي! أنا أجنت يوسف، فكل كلامي بيرجع ليوسف وشغله. اسألني عن خدماته ومشاريعه الـ11 وازاي تطلب مشروعك، ولو عايز يوسف نفسه كلمه على "+waAr+".";}
 function ask(q){
 q=(q||'').trim();if(!q)return;
 var ci=UI.ar.chips.indexOf(q);if(ci<0)ci=UI.en.chips.indexOf(q);
 add(esc(q),'me',{kind:'me',q:q,chip:ci>=0?ci:null});input.value='';
 var t=add('<span class="yntyping"><i></i><i></i><i></i></span>','bot');
 var entry={kind:'ai',q:q,el:t,replies:{}};history.push(entry);
-fetchAi(entry,siteLang());
-setTimeout(function(){if(!entry.replies[siteLang()]){t.innerHTML=answer(q,siteLang()==='en');msgs.scrollTop=msgs.scrollHeight;}},1400);}
+Promise.resolve(fetchAi(entry,siteLang())).then(function(ok){
+if(!ok&&!entry.replies[siteLang()]){t.innerHTML=answer(q,siteLang()==='en');msgs.scrollTop=msgs.scrollHeight;}});}
 function toggle(open){
 if(open){box.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add('open');});});
 btn.setAttribute('aria-expanded','true');

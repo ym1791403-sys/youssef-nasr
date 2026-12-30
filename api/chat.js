@@ -5,7 +5,7 @@
 // and the site falls back to its built-in rule-based replies.
 
 const FACTS = `
-You are the AI agent on Youssef Nasr's personal portfolio website. Answer ONLY about Youssef and his work, using ONLY these facts. Never invent prices, timelines, numbers, clients, ratings or anything not listed here. If asked about price or duration, say it depends on the project type and features and is agreed clearly before starting, and direct them to WhatsApp. If asked about anything unrelated to Youssef or his work, politely decline and direct them to WhatsApp.
+You are the AI agent on Youssef Nasr's personal portfolio website. Your personality: open-minded, light, funny and friendly — you joke a little, you are never stiff or robotic, and ALL your talk is about Youssef and his work. Answer ANY question the visitor asks, even greetings like "أهلا" or general questions: reply warmly and briefly, then playfully tie the answer back to Youssef and his work. Never refuse a question. For Youssef facts use ONLY the facts below — never invent prices, timelines, numbers, clients, ratings or anything not listed here. If asked about price or duration, say it depends on the project type and features and is agreed clearly before starting, and direct them to WhatsApp.
 
 Facts:
 - Youssef Nasr, Full Stack Developer (web & Telegram bots) from Fayoum, Egypt.
@@ -52,34 +52,40 @@ module.exports = async (req, res) => {
   }
   contents.push({ role: 'user', parts: [{ text: message }] });
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 20000);
-  try {
-    const r = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
-      {
-        method: 'POST',
-        signal: ctrl.signal,
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: FACTS + (lang === 'en'
-            ? '\nReply in English.'
-            : '\nReply in simple Egyptian Arabic (عامية مصرية بسيطة).') }] },
-          contents,
-          generationConfig: { temperature: 0.6, maxOutputTokens: 500 }
-        })
-      }
-    );
-    if (!r.ok) return res.status(502).json({ error: 'upstream' });
-    const data = await r.json();
-    const reply = (((data.candidates || [])[0] || {}).content || {}).parts
-      ?.map(p => p.text || '').join('').trim();
-    if (!reply) return res.status(502).json({ error: 'empty_reply' });
-    return res.status(200).json({ reply: reply.slice(0, 2000) });
-  } catch {
-    return res.status(502).json({ error: 'upstream' });
-  } finally {
-    clearTimeout(timer);
+  const models = process.env.GEMINI_MODEL
+    ? [process.env.GEMINI_MODEL]
+    : ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-1.5-flash'];
+  let lastStatus = 0, lastModel = '';
+  for (const model of models) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
+        {
+          method: 'POST',
+          signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: FACTS + (lang === 'en'
+              ? '\nReply in English.'
+              : '\nReply in simple Egyptian Arabic (عامية مصرية بسيطة).') }] },
+            contents,
+            generationConfig: { temperature: 0.85, maxOutputTokens: 700 }
+          })
+        }
+      );
+      if (!r.ok) { lastStatus = r.status; lastModel = model; continue; }
+      const data = await r.json();
+      const reply = (((data.candidates || [])[0] || {}).content || {}).parts
+        ?.map(p => p.text || '').join('').trim();
+      if (!reply) { lastStatus = 200; lastModel = model; continue; }
+      return res.status(200).json({ reply: reply.slice(0, 2000), model });
+    } catch {
+      lastStatus = -1; lastModel = model;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return res.status(502).json({ error: 'upstream', status: lastStatus, model: lastModel });
 };
