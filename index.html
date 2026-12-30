@@ -1052,7 +1052,7 @@ function frame(ts){
  x.clearRect(0,0,W,H);
  x.save();x.beginPath();x.rect(0,0,W,H);
  if(photoEl){var pr=photoEl.getBoundingClientRect();
-  x.ellipse(pr.left+pr.width*.32,pr.top+pr.height*.24,pr.width*.30,pr.height*.30,0,0,6.283);}
+  x.rect(pr.left-4,pr.top-4,pr.width+8,pr.height+8);}
  x.clip('evenodd');
  for(var i=0;i<pts.length;i++){var p=pts[i];
   p.x+=p.vx;p.y+=p.vy;
