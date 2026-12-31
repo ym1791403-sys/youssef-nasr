@@ -1,7 +1,10 @@
 // YN water-bubble voice — server-side only.
 // Natural Gemini TTS using the same GEMINI_API_KEY Vercel env var as /api/chat.
-// One fixed adult male voice (Charon) speaks every bubble line: tour steps,
-// the welcome, and AI replies, so the voice never changes.
+// ONE fixed adult male voice (Charon) on ONE fixed model speaks every
+// bubble line: tour steps, the welcome, and AI replies. No model switching
+// and no other voice anywhere, so the bubble never changes person. Step
+// audio is CDN-cached for a year, so each step is generated once ever and
+// then served from cache without touching the TTS quota again.
 
 const TEXTS = {
   ar: [
@@ -28,6 +31,9 @@ const TEXTS = {
   ]
 };
 
+const crypto = require('crypto');
+const VOICE_NAME = 'Charon';
+const TTS_MODEL = 'gemini-2.5-flash-preview-tts';
 const cache = new Map(); // step-lang -> {audio, mime}
 const hits = new Map();
 function rateLimited(ip) {
@@ -91,7 +97,7 @@ module.exports = async (req, res) => {
   if (!text) return res.status(400).json({ error: 'step' });
   if (freeText && rateLimited(ip + ':free')) return res.status(429).json({ error: 'rate' });
 
-  const cacheKey = 'charon-v5-' + (freeText ? lang + '-free-' + Buffer.from(freeText).toString('base64').slice(0, 80) : lang + '-' + step);
+  const cacheKey = 'charon-v6-' + (freeText ? lang + '-free-' + crypto.createHash('sha256').update(freeText).digest('hex') : lang + '-' + step);
   const send = payload => {
     if (req.method === 'GET' || freeText) {
       res.setHeader('Content-Type', payload.mime);
@@ -102,67 +108,49 @@ module.exports = async (req, res) => {
   };
   if (cache.has(cacheKey)) return send(cache.get(cacheKey));
 
-  let models = process.env.GEMINI_TTS_MODEL
-    ? [process.env.GEMINI_TTS_MODEL]
-    : ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
-  let lastStatus = 0, listed = false;
-
-  for (let round = 0; round < 2; round++) {
-    for (const model of models) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 25000);
-      try {
-        const r = await fetch(
-          'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
-          {
-            method: 'POST',
-            signal: ctrl.signal,
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text }] }],
-              generationConfig: {
-                responseModalities: ['AUDIO'],
-                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Charon' } } }
-              }
-            })
-          }
-        );
-        if (!r.ok) { lastStatus = r.status; continue; }
-        const data = await r.json();
-        const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
-        const inline = parts.map(p => p.inlineData).find(d => d && d.data);
-        if (!inline) { lastStatus = 200; continue; }
-        const mime = String(inline.mimeType || '');
-        let audio = inline.data, outMime = mime || 'audio/wav';
-        if (/pcm|L16/i.test(mime) || !/^audio\/(wav|mpeg|mp3|ogg)/i.test(mime)) {
-          const rateMatch = mime.match(/rate=(\d+)/);
-          const ds = downsample16k(Buffer.from(inline.data, 'base64'), rateMatch ? Number(rateMatch[1]) : 24000);
-          const wav = pcmToWav(ds.pcm, ds.sampleRate);
-          audio = wav.toString('base64');
-          outMime = 'audio/wav';
-        }
-        const payload = { audio, mime: outMime, model };
-        cache.set(cacheKey, payload);
-        return send(payload);
-      } catch {
-        lastStatus = -1;
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-    if (listed) break;
-    listed = true;
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await new Promise(r => setTimeout(r, 2000));
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25000);
     try {
-      const lr = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
-        { headers: { 'x-goog-api-key': key } });
-      if (!lr.ok) break;
-      const lj = await lr.json();
-      const avail = (lj.models || [])
-        .map(m => String(m.name || '').replace(/^models\//, ''))
-        .filter(n => /tts/i.test(n) && !models.includes(n));
-      models = avail.slice(0, 3);
-      if (!models.length) break;
-    } catch { break; }
+      const r = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/' + TTS_MODEL + ':generateContent',
+        {
+          method: 'POST',
+          signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE_NAME } } }
+            }
+          })
+        }
+      );
+      if (!r.ok) { lastStatus = r.status; continue; }
+      const data = await r.json();
+      const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+      const inline = parts.map(p => p.inlineData).find(d => d && d.data);
+      if (!inline) { lastStatus = 200; continue; }
+      const mime = String(inline.mimeType || '');
+      let audio = inline.data, outMime = mime || 'audio/wav';
+      if (/pcm|L16/i.test(mime) || !/^audio\/(wav|mpeg|mp3|ogg)/i.test(mime)) {
+        const rateMatch = mime.match(/rate=(\d+)/);
+        const ds = downsample16k(Buffer.from(inline.data, 'base64'), rateMatch ? Number(rateMatch[1]) : 24000);
+        const wav = pcmToWav(ds.pcm, ds.sampleRate);
+        audio = wav.toString('base64');
+        outMime = 'audio/wav';
+      }
+      const payload = { audio, mime: outMime, model: TTS_MODEL };
+      cache.set(cacheKey, payload);
+      return send(payload);
+    } catch {
+      lastStatus = -1;
+    } finally {
+      clearTimeout(timer);
+    }
   }
   return res.status(502).json({ error: 'upstream', status: lastStatus });
 };

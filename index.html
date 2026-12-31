@@ -1868,48 +1868,44 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   const p=fetch('/api/tts?step='+i+'&lang='+lang()+'&v=5')
    .then(r=>r.ok?r.blob():null)
    .then(b=>b?URL.createObjectURL(b):null)
-   .catch(()=>null);
+   .catch(()=>null)
+   .then(url=>{if(!url)cache.delete(k);return url;});
   cache.set(k,p);return p;
  }
- function bestVoice(){
-  if(!('speechSynthesis' in window))return null;
-  const vs=speechSynthesis.getVoices(),l=lang();
-  let best=null,score=-1;
-  vs.forEach(v=>{
-   const vl=(v.lang||'').toLowerCase(),name=(v.name||'').toLowerCase();let s=0;
-   if(l==='ar'){if(vl==='ar-eg')s+=60;else if(vl.startsWith('ar'))s+=35;else return;}
-   else{if(vl==='en-us')s+=50;else if(vl.startsWith('en'))s+=30;else return;}
-   if(/natural|neural|online|premium|enhanced/.test(name))s+=28;
-   if(/google|microsoft/.test(name))s+=14;
-   if(/shakir|hamed|maged|tarik|tarek|guy|christopher|eric|brian|david|male|naayf|fahd|salim/.test(name))s+=40;
-   if(/salma|zira|aria|jenny|samantha|female|amira|layla|hoda|zeina/.test(name))s-=40;
-   if(v.default)s+=3;
-   if(s>score){score=s;best=v;}
-  });
-  return best;
+ // ONE voice only: every line comes from the server voice (Charon, adult
+ // male). There is NO device-voice fallback anymore: that was the
+ // bug, because each device picks its own voice (woman on one, child on
+ // another) whenever the server voice was unavailable, so the bubble kept
+ // changing person. If the server voice cannot be fetched right now the
+ // bubble stays silent for that line and retries on the next step/loop.
+ const textVoiceCache=new Map();
+ async function fetchTextVoice(text){
+  const k=lang()+'|'+text;
+  if(textVoiceCache.has(k))return textVoiceCache.get(k);
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,420),lang:lang()})});
+    if(r.ok){
+     const url=URL.createObjectURL(await r.blob());
+     textVoiceCache.set(k,url);
+     return url;
+    }
+   }catch(e){}
+   if(attempt<2)await wait(attempt===0?2500:6000);
+  }
+  return null;
  }
- if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+ async function playVoiceUrl(url,my){
+  audio.src=url;
+  try{await audio.play();}catch(e){return 'blocked';}
+  await new Promise(resolve=>{const end=()=>{cleanup();resolve();};const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};audio.addEventListener('ended',end);audio.addEventListener('pause',end);setTimeout(end,45000);});
+  return my===token?'done':'paused';
+ }
  function fallbackSpeak(text,my){
-  // Emergency only, when the server voice is unavailable (e.g. TTS quota):
-  // always the same device voice, male-preferring and pitched down, so the
-  // bubble is never mute and never flips between people. The normal voice
-  // is the single server voice (Charon) for every line.
+  // Silent pace only (see ONE voice note above): never speak with a device
+  // voice. The tour keeps moving and the server voice is retried next step.
   return new Promise(resolve=>{
-   if(!('speechSynthesis' in window)){setTimeout(()=>resolve('done'),2600);return;}
-   speechSynthesis.cancel();
-   const chunks=text.match(/[^.!؟?]+[.!؟?]?/g)||[text];
-   let idx=0,done=false;
-   const finish=()=>{if(!done){done=true;resolve(my===token?'done':'paused');}};
-   const next=()=>{
-    if(my!==token||idx>=chunks.length){finish();return;}
-    const u=new SpeechSynthesisUtterance(chunks[idx++].trim());
-    u.lang=lang()==='en'?'en-US':'ar-EG';u.rate=.95;u.pitch=.82;u.volume=1;
-    const v=bestVoice();if(v)u.voice=v;
-    u.onend=()=>setTimeout(next,140);u.onerror=()=>setTimeout(next,140);
-    speechSynthesis.speak(u);
-   };
-   next();
-   setTimeout(finish,Math.max(5000,text.length*95));
+   setTimeout(()=>resolve(my===token?'done':'paused'),Math.min(9000,Math.max(2600,text.length*55)));
   });
  }
  function stepText(i){
@@ -1926,18 +1922,12 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  }
  async function speakText(text,my){
   bubble.classList.add('talking');
-  for(let attempt=0;attempt<2;attempt++){
-  try{
-   const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,420),lang:lang()})});
-   if(my!==token)return 'paused';
-   if(r.ok){
-    audio.src=URL.createObjectURL(await r.blob());
-    try{await audio.play();}catch(e){bubble.classList.remove('talking');return 'blocked';}
-    await new Promise(resolve=>{const end=()=>{cleanup();resolve();};const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};audio.addEventListener('ended',end);audio.addEventListener('pause',end);setTimeout(end,45000);});
-    bubble.classList.remove('talking');return my===token?'done':'paused';
-   }
-  }catch(e){}
-  if(my!==token)break;
+  const url=await fetchTextVoice(text);
+  if(my!==token){bubble.classList.remove('talking');return 'paused';}
+  if(url){
+   const r=await playVoiceUrl(url,my);
+   bubble.classList.remove('talking');
+   return r;
   }
   const r2=await fallbackSpeak(text,my);
   bubble.classList.remove('talking');return r2;
@@ -1990,7 +1980,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  }
  async function speakStep(i,my){
   const startedAt=Date.now();
-  if(visitorName){const rr=await speakText(stepText(i),my);const minMs2=Math.min(10000,Math.max(4200,stepText(i).length*52));const rem2=minMs2-(Date.now()-startedAt);if(rem2>0&&my===token)await wait(rem2);return rr;}
+  if(visitorName&&i===0){const rr=await speakText(stepText(i),my);const minMs2=Math.min(10000,Math.max(4200,stepText(i).length*52));const rem2=minMs2-(Date.now()-startedAt);if(rem2>0&&my===token)await wait(rem2);return rr;}
   bubble.classList.add('talking');
   const url=await fetchVoice(i);
   if(my!==token)return 'paused';
@@ -2006,8 +1996,16 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
      setTimeout(end,45000);
    });
   }else{
-   const r=await fallbackSpeak(steps[i][lang()],my);
-   if(r==='blocked'){bubble.classList.remove('talking');return 'blocked';}
+   await wait(3000);
+   const url2=my===token?await fetchVoice(i):null;
+   if(url2&&my===token){
+    audio.src=url2;
+    try{await audio.play();
+     await new Promise(resolve=>{const end=()=>{cleanup();resolve();};const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};audio.addEventListener('ended',end);audio.addEventListener('pause',end);setTimeout(end,45000);});
+    }catch(e){}
+   }else{
+    await fallbackSpeak(steps[i][lang()],my);
+   }
   }
   // Keep a calm tour pace even if voice playback ends early.
   const minMs=Math.min(10000,Math.max(4200,steps[i][lang()].length*52));
@@ -2046,7 +2044,6 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   if(!touring)return;
   token++;touring=false;wrap.classList.remove('touring');
   try{audio.pause();}catch(e){}
-  if('speechSynthesis' in window)speechSynthesis.cancel();
   bubble.classList.remove('talking');
  }
  document.getElementById('ynNameGo').addEventListener('click',e=>{e.stopPropagation();const v=document.getElementById('ynNameInput').value;if(boxMode==='command'){if(window.__ynCommand)window.__ynCommand(v);}else if(nameResolve)nameResolve(cleanName(v));});
@@ -2265,16 +2262,9 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  async function speakReply(text){
   if(!text)return;
   bubble.classList.add('talking');sparkles(6);
-  try{
-   const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,320),lang:lang()})});
-   if(r.ok){
-    const url=URL.createObjectURL(await r.blob());
-    audio.src=url;await audio.play();
-    await new Promise(resolve=>{const end=()=>{cleanup();resolve();};const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};audio.addEventListener('ended',end);audio.addEventListener('pause',end);setTimeout(end,45000);});
-    bubble.classList.remove('talking');return;
-   }
-  }catch(e){}
-  await fallbackSpeak(text,token);
+  const url=await fetchTextVoice(text.slice(0,320));
+  if(url)await playVoiceUrl(url,token);
+  else await fallbackSpeak(text,token);
   bubble.classList.remove('talking');
  }
  async function askBubble(words){
