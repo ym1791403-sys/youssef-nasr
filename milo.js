@@ -167,7 +167,12 @@
   function stopTour() { touring = false; clearTimeout(tourTimer); if ('speechSynthesis' in window) speechSynthesis.cancel(); bubble.classList.remove('talking'); }
 
   /* ---------- name extraction ---------- */
+  const NOT_NAME = /^(خدني|وريني|فرجني|عايز|عاوز|محتاج|ايوه|أيوه|ايوة|أيوة|لا|لأ|جولة|جوله|يلا|ابدأ|ابدا|مين|ايه|إيه|افتح|قولي|قولى|سلام|السلام|اهلا|أهلا|هاي|مرحبا|ازيك|إزيك|صباح|مساء|شكرا|تمام|ماشي|مش|اطلب|كلمني)$/;
   function extractName(t) {
+    const n = rawName(t);
+    return NOT_NAME.test(n) ? '' : n;
+  }
+  function rawName(t) {
     const m = t.match(/(?:اسمي|أنا|انا|معاك|معاكي)\s+([\u0600-\u06FF]{2,20})/);
     if (m && !/عايز|عاوز|محتاج|بدور|جاي|هنا/.test(m[1])) return m[1];
     const words = t.trim().split(/\s+/);
@@ -197,11 +202,15 @@
       listenSoon(); return true;
     }
     if (stage === 'leadConfirm') {
-      if (/لا|لأ|مش|استنى|عدل/.test(t) && !/ايوه|أيوه|ابعت|تمام/.test(t)) {
+      const words = t.replace(/[.,!?؟،]/g, ' ').trim().split(/\s+/);
+      const no = words.some(w => /^(لا|لأ|مش|متبعتش|ماتبعتش|استنى|عدل|الغي|إلغي)$/.test(w));
+      const yes = words.some(w => /^(ايوه|أيوه|ايوة|أيوة|اه|آه|ابعت|ابعتها|ابعته|موافق)$/.test(w));
+      if (no) {
         stage = 'chat';
-        await speak('تمام، ما بعتش حاجة. البيانات مكتوبة في الفورم قدامك، عدلها براحتك وقولي لما تحب تبعت.');
+        await speak('تمام، ما بعتش حاجة. البيانات مكتوبة في الفورم قدامك، عدلها براحتك.');
         return true;
       }
+      if (!yes) { await speak('محتاج موافقتك الأول. أبعت البيانات ليوسف؟ قول أيوه أو لا.'); listenSoon(); return true; }
       stage = 'chat';
       try {
         const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
@@ -220,9 +229,13 @@
   async function startLead(prefillRequest) {
     lead = { name: visitorName || '', contact: '', request: prefillRequest || '' };
     actions.fillContactForm(lead);
+    await continueLead();
+  }
+  async function continueLead() {
     if (!lead.name) { stage = 'leadName'; await speak('مليني بياناتك. اسمك ايه؟'); listenSoon(); }
     else if (!lead.contact) { stage = 'leadContact'; await speak('مليني بياناتك يا ' + lead.name + '. ايه رقم الواتساب أو الإيميل؟'); listenSoon(); }
     else if (!lead.request) { stage = 'leadRequest'; await speak('مليني بياناتك. قولي طلبك ايه؟'); listenSoon(); }
+    else { stage = 'leadConfirm'; await speak('راجع معايا: الاسم ' + lead.name + '، التواصل ' + lead.contact + '، والطلب: ' + lead.request + '. البيانات دي هتروح ليوسف. أبعتها؟ قول أيوه أو لا.'); listenSoon(); }
   }
 
   /* ---------- local fallback brain (knowledge only) ---------- */
@@ -256,10 +269,12 @@
       history.push({ role: 'user', text: t });
       if (stage === 'askName') {
         const n = extractName(t);
-        if (n) { visitorName = n; localStorage.setItem('miloVisitorName', n); }
-        stage = 'askWhere';
-        await speak((visitorName ? 'اتشرفت بيك يا ' + visitorName + '! ' : 'اتشرفت بيك! ') + 'تحب نبدأ منين؟ ولا تحب آخدك جولة في الموقع كله؟');
-        listenSoon(); return;
+        stage = n ? 'askWhere' : 'chat';
+        if (n) {
+          visitorName = n; localStorage.setItem('miloVisitorName', n);
+          await speak('اتشرفت بيك يا ' + n + '! تحب نبدأ منين؟ ولا تحب آخدك جولة في الموقع كله؟');
+          listenSoon(); return;
+        }
       }
       if (stage === 'askWhere') {
         stage = 'chat';
@@ -273,7 +288,7 @@
       try {
         const r = await fetch('/api/milo', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: t, visitorName, history: history.slice(-8) })
+          body: JSON.stringify({ message: t, visitorName, history: history.slice(-9, -1) })
         });
         if (r.ok) result = await r.json();
         else if (r.status === 429) { const j = await r.json().catch(() => ({})); if (j.reply) await speak(j.reply); }
@@ -282,6 +297,7 @@
 
       if (result.lead) { await startLead(t.length > 12 ? t : ''); return; }
       const spoken = execToolCalls(result.toolCalls);
+      if ((result.toolCalls || []).some(c => c.name === 'fillContactForm')) { await continueLead(); return; }
       const reply = result.reply || spoken;
       if (reply) await speak(reply);
       if (result.leadOffer) { /* visitor can say اطلب */ }
@@ -310,9 +326,9 @@
   syncMute();
   startBtn.addEventListener('click', begin);
   bubble.addEventListener('click', () => {
-    if (!started) { panel.classList.add('open'); return; }
-    panel.classList.toggle('open');
-    if (panel.classList.contains('open')) input.focus();
+    panel.classList.add('open');
+    if (!started) { begin(); return; }
+    stopTour(); listen();
   });
   micBtn.addEventListener('click', () => { if (!started) begin(); else listen(); });
   sendBtn.addEventListener('click', () => { const t = input.value.trim(); input.value = ''; if (!started) { begin(); } else handle(t); });
@@ -329,7 +345,10 @@
   restore.addEventListener('click', () => { wrap.hidden = false; restore.hidden = true; panel.classList.add('open'); });
 
   // First visit: show Milo + Start. Returning: bubble only, panel closed.
-  if (!localStorage.getItem('miloSeen')) panel.classList.add('open');
-  else { started = false; startBtn.hidden = false; }
+  // Voice-only: text shows only when the browser can't hear, has no Arabic voice, or is muted.
+  const needText = () => !SR || !voice || muted;
+  const syncText = () => { wrap.classList.toggle('need-text', needText()); wrap.classList.toggle('no-sr', !SR); };
+  syncText();
+  if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', syncText);
   window.Milo = { handle, startTour, stopTour, actions, begin };
 })();
