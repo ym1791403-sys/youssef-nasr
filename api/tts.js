@@ -5,26 +5,26 @@
 
 const TEXTS = {
   ar: [
-    'أهلًا بيك في موقع يوسف نصر! أنا فقاعة المية بتاعته، وهاخدك في جولة سريعة أوريك كل حاجة في الموقع. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم. يلا بينا نبدأ!',
+    'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فقاعة المية الفرفوشة بتاعته، وهاخدك في جولة حلوة أوريك كل حاجة هنا. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!',
     'ده يوسف. بيحب البرمجة من تانية ثانوي، ودلوقتي في أولى حاسبات ومعلومات بجامعة وادي النيل. هنا هتلاقي نبذة عنه، وأرقام سريعة عن شغله.',
     'دي رحلة يوسف، خطوة خطوة. من أول سطر كود كتبه، لأول مشاريع نشرها، لحد شركته أوبسيك كود، وشغل العملاء، والهاكثون.',
-    'دي خدمات يوسف. مواقع شركات، ومتاجر إلكترونية، ولوحات تحكم وأنظمة، وبوتات تيليجرام، وكمان نشر ومتابعة بعد التسليم.',
-    'وهنا المشاريع الحقيقية، حداشر مشروع منشور. تقدر تبحث وتفلتر حسب النوع، وتدوس على أي مشروع تشوف صوره وتفاصيله ولينكه.',
+    'دي خدمات يوسف، اختار اللي يناسبك! مواقع شركات، ومتاجر إلكترونية، ولوحات تحكم وأنظمة، وبوتات تيليجرام، وكمان نشر ومتابعة بعد التسليم. لو عندك فكرة مشروع، كمّل معايا للآخر وهوصّلك لطلب المشروع على طول.',
+    'وهنا الشغل الحقيقي، حداشر مشروع منشور! تقدر تبحث وتفلتر، وتدوس على أي مشروع تشوف صوره وتفاصيله ولينكه. ومشروعك إنت ممكن يكون المشروع اللي جاي هنا!',
     'الجزء ده عن خبرة يوسف. تأسيس أوبسيك كود، ومشروع بايت فورس في الهاكثون، وهواوي، ودراسته في حاسبات ومعلومات.',
     'دي طريقة الشغل مع يوسف. بنبدأ بالنقاش والتخطيط، وبعدين التصميم والبرمجة، لحد النشر والتسليم. كل خطوة واضحة من البداية.',
     'هنا إجابات سريعة على الأسئلة اللي بتتكرر قبل بداية أي مشروع، عشان تبقى عارف كل حاجة قبل ما تكلّم يوسف.',
-    'وصلنا لآخر الجولة! من هنا تقدر تتواصل مع يوسف، أو تبعت تفاصيل مشروعك في الفورم، وهو هيرد عليك. شكرًا إنك زرت الموقع!'
+    'وصلنا لآخر الجولة، ودي أهم خطوة! يلا املا فورم طلب المشروع اللي قدامك دي، اكتب اسمك وتفاصيل فكرتك، ودوس إرسال، ويوسف هيرد عليك على طول. مستنيك تبدأ مشروعك معاه!'
   ],
   en: [
-    "Welcome to Youssef Nasr's website! I am his water bubble, and I will take you on a quick tour of everything here. Youssef builds websites and Telegram bots, from Fayoum. Let's start!",
+    "Hello hello! Welcome to Youssef Nasr's website! I am his playful water bubble, and I will take you on a fun tour of everything here. Youssef builds websites and Telegram bots, from Fayoum, and you will love his work. Let's start!",
     'This is Youssef. He has loved programming since secondary school, and now studies Computers and Information at Nile Valley University. Here is a quick intro and numbers about his work.',
     "This is Youssef's journey, step by step: his first line of code, his first published projects, his company OPSYQCOD, client work, and the hackathon.",
-    "These are Youssef's services: business websites, online stores, dashboards and systems, Telegram bots, plus publishing and follow-up after delivery.",
-    'Here are the real projects: eleven published projects. You can search and filter them, and open any project to see its screenshots, details, and link.',
+    "These are Youssef's services, pick what fits you! Business websites, online stores, dashboards and systems, Telegram bots, plus publishing and follow-up after delivery. If you have a project idea, stay with me till the end and I will take you straight to the order form.",
+    'Here is the real work: eleven published projects! Search, filter, and open any project to see its screenshots, details, and link. And your project could be the next one here!',
     "This section is Youssef's experience: founding OPSYQCOD, the ByteForce hackathon project, Huawei ICT, and his Computer Science studies.",
     'This is how working with Youssef goes: discussion and planning, then design and development, then publishing and delivery. Every step is clear from the start.',
     'Here are quick answers to common questions before starting a project, so everything is clear before you contact Youssef.',
-    'We reached the end of the tour! From here you can contact Youssef, or send your project details in the form, and he will reply. Thanks for visiting!'
+    'We reached the end of the tour, and this is the most important step! Fill in the project form in front of you, write your name and your idea, hit send, and Youssef will reply right away. He is waiting to start your project with you!'
   ]
 };
 
