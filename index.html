@@ -1881,8 +1881,8 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
    else{if(vl==='en-us')s+=50;else if(vl.startsWith('en'))s+=30;else return;}
    if(/natural|neural|online|premium|enhanced/.test(name))s+=28;
    if(/google|microsoft/.test(name))s+=14;
-   if(/shakir|hamed|maged|tarik|tarek|guy|christopher|eric|brian|david|male/.test(name))s+=16;
-   if(/salma|zira|aria|jenny|samantha|female|zira/.test(name))s-=16;
+   if(/shakir|hamed|maged|tarik|tarek|guy|christopher|eric|brian|david|male|naayf|fahd|salim/.test(name))s+=40;
+   if(/salma|zira|aria|jenny|samantha|female|amira|layla|hoda|zeina/.test(name))s-=40;
    if(v.default)s+=3;
    if(s>score){score=s;best=v;}
   });
@@ -1890,10 +1890,26 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  }
  if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
  function fallbackSpeak(text,my){
-  // Silent wait only — one single voice (the server TTS) speaks for the
-  // bubble, never the browser voice, so it never changes person to person.
+  // Emergency only, when the server voice is unavailable (e.g. TTS quota):
+  // always the same device voice, male-preferring and pitched down, so the
+  // bubble is never mute and never flips between people. The normal voice
+  // is the single server voice (Charon) for every line.
   return new Promise(resolve=>{
-   setTimeout(()=>resolve(my===token?'done':'paused'),Math.min(9000,Math.max(2200,text.length*55)));
+   if(!('speechSynthesis' in window)){setTimeout(()=>resolve('done'),2600);return;}
+   speechSynthesis.cancel();
+   const chunks=text.match(/[^.!؟?]+[.!؟?]?/g)||[text];
+   let idx=0,done=false;
+   const finish=()=>{if(!done){done=true;resolve(my===token?'done':'paused');}};
+   const next=()=>{
+    if(my!==token||idx>=chunks.length){finish();return;}
+    const u=new SpeechSynthesisUtterance(chunks[idx++].trim());
+    u.lang=lang()==='en'?'en-US':'ar-EG';u.rate=.95;u.pitch=.82;u.volume=1;
+    const v=bestVoice();if(v)u.voice=v;
+    u.onend=()=>setTimeout(next,140);u.onerror=()=>setTimeout(next,140);
+    speechSynthesis.speak(u);
+   };
+   next();
+   setTimeout(finish,Math.max(5000,text.length*95));
   });
  }
  function stepText(i){
