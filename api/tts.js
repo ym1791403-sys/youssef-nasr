@@ -1,0 +1,143 @@
+// YN water-bubble voice — server-side only.
+// Natural Gemini TTS using the same GEMINI_API_KEY Vercel env var as /api/chat.
+// Only the fixed tour lines below can be spoken (step index + lang), so the
+// endpoint cannot be used as a general text-to-speech service.
+
+const TEXTS = {
+  ar: [
+    'أهلًا بيك في موقع يوسف نصر! أنا فقاعة المية بتاعته، وهاخدك في جولة سريعة أوريك كل حاجة في الموقع. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم. يلا بينا نبدأ!',
+    'ده يوسف. بيحب البرمجة من تانية ثانوي، ودلوقتي في أولى حاسبات ومعلومات بجامعة وادي النيل. هنا هتلاقي نبذة عنه، وأرقام سريعة عن شغله.',
+    'دي رحلة يوسف، خطوة خطوة. من أول سطر كود كتبه، لأول مشاريع نشرها، لحد شركته أوبسيك كود، وشغل العملاء، والهاكثون.',
+    'دي خدمات يوسف. مواقع شركات، ومتاجر إلكترونية، ولوحات تحكم وأنظمة، وبوتات تيليجرام، وكمان نشر ومتابعة بعد التسليم.',
+    'وهنا المشاريع الحقيقية، حداشر مشروع منشور. تقدر تبحث وتفلتر حسب النوع، وتدوس على أي مشروع تشوف صوره وتفاصيله ولينكه.',
+    'الجزء ده عن خبرة يوسف. تأسيس أوبسيك كود، ومشروع بايت فورس في الهاكثون، وهواوي، ودراسته في حاسبات ومعلومات.',
+    'دي طريقة الشغل مع يوسف. بنبدأ بالنقاش والتخطيط، وبعدين التصميم والبرمجة، لحد النشر والتسليم. كل خطوة واضحة من البداية.',
+    'هنا إجابات سريعة على الأسئلة اللي بتتكرر قبل بداية أي مشروع، عشان تبقى عارف كل حاجة قبل ما تكلّم يوسف.',
+    'وصلنا لآخر الجولة! من هنا تقدر تتواصل مع يوسف، أو تبعت تفاصيل مشروعك في الفورم، وهو هيرد عليك. شكرًا إنك زرت الموقع!'
+  ],
+  en: [
+    "Welcome to Youssef Nasr's website! I am his water bubble, and I will take you on a quick tour of everything here. Youssef builds websites and Telegram bots, from Fayoum. Let's start!",
+    'This is Youssef. He has loved programming since secondary school, and now studies Computers and Information at Nile Valley University. Here is a quick intro and numbers about his work.',
+    "This is Youssef's journey, step by step: his first line of code, his first published projects, his company OPSYQCOD, client work, and the hackathon.",
+    "These are Youssef's services: business websites, online stores, dashboards and systems, Telegram bots, plus publishing and follow-up after delivery.",
+    'Here are the real projects: eleven published projects. You can search and filter them, and open any project to see its screenshots, details, and link.',
+    "This section is Youssef's experience: founding OPSYQCOD, the ByteForce hackathon project, Huawei ICT, and his Computer Science studies.",
+    'This is how working with Youssef goes: discussion and planning, then design and development, then publishing and delivery. Every step is clear from the start.',
+    'Here are quick answers to common questions before starting a project, so everything is clear before you contact Youssef.',
+    'We reached the end of the tour! From here you can contact Youssef, or send your project details in the form, and he will reply. Thanks for visiting!'
+  ]
+};
+
+const cache = new Map(); // step-lang -> {audio, mime}
+const hits = new Map();
+function rateLimited(ip) {
+  const now = Date.now();
+  const arr = (hits.get(ip) || []).filter(t => now - t < 60000);
+  arr.push(now);
+  hits.set(ip, arr);
+  return arr.length > 40;
+}
+
+function pcmToWav(pcm, sampleRate) {
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + pcm.length, 4);
+  header.write('WAVE', 8);
+  header.write('fmt ', 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20); // PCM
+  header.writeUInt16LE(1, 22); // mono
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(sampleRate * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([header, pcm]);
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return res.status(503).json({ error: 'no_key' });
+
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  if (rateLimited(ip)) return res.status(429).json({ error: 'rate' });
+
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
+  const lang = body && body.lang === 'en' ? 'en' : 'ar';
+  const step = body && Number.isInteger(body.step) ? body.step : -1;
+  const text = TEXTS[lang][step];
+  if (!text) return res.status(400).json({ error: 'step' });
+
+  const cacheKey = lang + '-' + step;
+  if (cache.has(cacheKey)) return res.status(200).json(cache.get(cacheKey));
+
+  const style = lang === 'en'
+    ? 'Say this in a warm, cheerful, friendly young voice, natural pace, like a cute tour guide: '
+    : 'قول الكلام ده بصوت شاب لطيف وودود ومرح، بلهجة مصرية طبيعية وسرعة هادية، زي مرشد سياحي صغير بيشرح لزائر: ';
+
+  let models = process.env.GEMINI_TTS_MODEL
+    ? [process.env.GEMINI_TTS_MODEL]
+    : ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
+  let lastStatus = 0, listed = false;
+
+  for (let round = 0; round < 2; round++) {
+    for (const model of models) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 25000);
+      try {
+        const r = await fetch(
+          'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
+          {
+            method: 'POST',
+            signal: ctrl.signal,
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: style + text }] }],
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Leda' } } }
+              }
+            })
+          }
+        );
+        if (!r.ok) { lastStatus = r.status; continue; }
+        const data = await r.json();
+        const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+        const inline = parts.map(p => p.inlineData).find(d => d && d.data);
+        if (!inline) { lastStatus = 200; continue; }
+        const mime = String(inline.mimeType || '');
+        let audio = inline.data, outMime = mime || 'audio/wav';
+        if (/pcm|L16/i.test(mime) || !/^audio\/(wav|mpeg|mp3|ogg)/i.test(mime)) {
+          const rateMatch = mime.match(/rate=(\d+)/);
+          const wav = pcmToWav(Buffer.from(inline.data, 'base64'), rateMatch ? Number(rateMatch[1]) : 24000);
+          audio = wav.toString('base64');
+          outMime = 'audio/wav';
+        }
+        const payload = { audio, mime: outMime, model };
+        cache.set(cacheKey, payload);
+        return res.status(200).json(payload);
+      } catch {
+        lastStatus = -1;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    if (listed) break;
+    listed = true;
+    try {
+      const lr = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
+        { headers: { 'x-goog-api-key': key } });
+      if (!lr.ok) break;
+      const lj = await lr.json();
+      const avail = (lj.models || [])
+        .map(m => String(m.name || '').replace(/^models\//, ''))
+        .filter(n => /tts/i.test(n) && !models.includes(n));
+      models = avail.slice(0, 3);
+      if (!models.length) break;
+    } catch { break; }
+  }
+  return res.status(502).json({ error: 'upstream', status: lastStatus });
+};
