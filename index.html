@@ -1758,16 +1758,16 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 #ynBubbleWrap.side-c{transform:translateY(-34vh)}
 #ynBubbleWrap.side-d{transform:translate(calc(-100vw + 128px),-34vh)}
 [dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 128px),-34vh)}
-#ynBubble{pointer-events:auto;position:relative;width:98px;height:78px;border:2px solid rgba(224,242,254,.9);border-radius:58% 42% 46% 54%/52% 58% 42% 48%;cursor:pointer;background:radial-gradient(circle at 30% 20%,#fff 0 6%,#bae6fd 16%,#7dd3fc 38%,#38bdf8 62%,#0284c7 100%);box-shadow:inset -14px -16px 28px rgba(3,105,161,.45),inset 10px 12px 22px rgba(255,255,255,.55),inset 0 -6px 14px rgba(125,211,252,.8),0 18px 40px rgba(14,165,233,.55),0 0 26px rgba(56,189,248,.35);animation:ynFloat 2.6s ease-in-out infinite}
+#ynBubble{pointer-events:auto;position:relative;width:92px;height:92px;border:2px solid rgba(224,242,254,.9);border-radius:50%;cursor:pointer;background:radial-gradient(circle at 30% 20%,#fff 0 6%,#bae6fd 16%,#7dd3fc 38%,#38bdf8 62%,#0284c7 100%);box-shadow:inset -14px -16px 28px rgba(3,105,161,.45),inset 10px 12px 22px rgba(255,255,255,.55),inset 0 -6px 14px rgba(125,211,252,.8),0 18px 40px rgba(14,165,233,.55),0 0 26px rgba(56,189,248,.35);animation:ynFloat 2.6s ease-in-out infinite}
 #ynBubble.hop{animation:ynHop .78s cubic-bezier(.2,.8,.3,1.2)}
 #ynBubble:before{content:"";position:absolute;left:16px;top:11px;width:24px;height:14px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.15));transform:rotate(-30deg);filter:blur(.3px);z-index:2}
 #ynBubble:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(125,211,252,.0);pointer-events:none}
 #ynBubble.talking:after{border-color:rgba(125,211,252,.55);animation:ynRing 1.15s ease-out infinite}
 @keyframes ynRing{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.28);opacity:0}}
-.ynEye{position:absolute;top:32px;width:11px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 22%,#0c4a6e 26%,#082f49 100%);box-shadow:0 1px 3px rgba(8,47,73,.45);z-index:3}
-.ynEye.a{right:24px}.ynEye.b{display:none}
-#ynMouth{position:absolute;right:9px;top:42px;width:13px;height:9px;transform:none;border-bottom:4px solid #075985;border-radius:0 0 20px 20px;transition:.12s;z-index:3}
-#ynBubble.talking #ynMouth{height:13px;width:11px;background:#075985;border:0;border-radius:50%;animation:ynTalk .24s ease-in-out infinite alternate}
+.ynEye{position:absolute;top:36px;width:11px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 22%,#0c4a6e 26%,#082f49 100%);box-shadow:0 1px 3px rgba(8,47,73,.45);z-index:3}
+.ynEye.a{right:28px}.ynEye.b{left:28px}
+#ynMouth{position:absolute;left:50%;margin-left:-8px;top:52px;width:16px;height:10px;transform:none;border-bottom:4px solid #075985;border-radius:0 0 20px 20px;transition:.12s;z-index:3}
+#ynBubble.talking #ynMouth{height:14px;width:12px;margin-left:-6px;background:#075985;border:0;border-radius:50%;animation:ynTalk .24s ease-in-out infinite alternate}
 #ynBadge{position:absolute;inset-inline-end:-3px;top:-3px;width:23px;height:23px;border-radius:50%;background:#0284c7;border:2px solid rgba(224,242,254,.9);box-shadow:0 5px 14px rgba(2,132,199,.5);display:grid;place-items:center}
 #ynBadge i{display:block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-inline-start:8px solid #fff;margin-inline-start:2px}
 #ynBubbleWrap.touring #ynBadge i{width:9px;height:10px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 3px,transparent 3px 6px,#fff 6px 9px)}
@@ -1790,8 +1790,8 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 #ynBubbleWrap.listening #ynBubble{animation:ynWiggle .8s ease-in-out infinite}
 #ynBubbleWrap.thinking #ynBubble{animation:ynDance 1s ease-in-out infinite}
 @keyframes ynMicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-.ynCheek{position:absolute;top:48px;width:14px;height:9px;border-radius:50%;background:radial-gradient(ellipse,rgba(251,113,133,.75),rgba(251,113,133,0) 72%);z-index:2}
-.ynCheek.a{right:30px;top:46px}.ynCheek.b{display:none}
+.ynCheek{position:absolute;top:54px;width:14px;height:9px;border-radius:50%;background:radial-gradient(ellipse,rgba(251,113,133,.75),rgba(251,113,133,0) 72%);z-index:2}
+.ynCheek.a{right:14px}.ynCheek.b{left:14px}
 .ynDrop{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(186,230,253,.25) 62%,rgba(125,211,252,.05));border:1px solid rgba(255,255,255,.55);z-index:1;animation:ynRise 3.2s ease-in-out infinite}
 .ynDrop.d1{width:11px;height:11px;left:15px;bottom:16px}
 .ynDrop.d2{width:7px;height:7px;right:17px;bottom:24px;animation-delay:1.1s}
@@ -1802,10 +1802,6 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 #ynBubbleWrap.invite #ynBadge{animation:ynMicPulse .75s ease-in-out infinite}
 #ynBubbleWrap.invite #ynBubble{box-shadow:inset -14px -16px 28px rgba(3,105,161,.45),inset 10px 12px 22px rgba(255,255,255,.55),0 18px 44px rgba(14,165,233,.7),0 0 0 0 rgba(56,189,248,.65);animation:ynInvite 1.15s ease-in-out infinite}
 @keyframes ynInvite{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-11px) scale(1.06)}}
-.ynTail{position:absolute;left:-24px;top:50%;width:34px;height:46px;transform:translateY(-50%);background:linear-gradient(135deg,#7dd3fc,#0284c7);clip-path:polygon(100% 50%,0 0,18% 50%,0 100%);z-index:-1;transform-origin:right center;animation:ynWag .55s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(14,165,233,.45))}
-@keyframes ynWag{from{transform:translateY(-50%) rotate(-13deg)}to{transform:translateY(-50%) rotate(13deg)}}
-.ynFin{position:absolute;top:-13px;left:38px;width:30px;height:20px;background:linear-gradient(160deg,#bae6fd,#0ea5e9);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:50%;z-index:-1;transform:rotate(-8deg)}
-.ynGill{position:absolute;right:44px;top:20px;width:16px;height:38px;border-right:3px solid rgba(224,242,254,.75);border-radius:50%;z-index:2}
 .ynTrail{position:fixed;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(125,211,252,.28) 60%,rgba(56,189,248,.08));border:1.5px solid rgba(186,230,253,.8);z-index:9997;animation:ynTrailUp 1.7s ease-out forwards}
 @keyframes ynTrailUp{0%{opacity:.95;transform:translate(0,0) scale(.6)}50%{opacity:.75;transform:translate(-14px,-46px) scale(1)}100%{opacity:0;transform:translate(8px,-96px) scale(1.25)}}
 #ynNameBox{pointer-events:auto;position:absolute;bottom:96px;inset-inline-start:0;width:218px;display:none;gap:6px;background:rgba(8,47,73,.88);border:1.5px solid rgba(125,211,252,.75);border-radius:18px;padding:9px;box-shadow:0 16px 38px rgba(2,132,199,.45);backdrop-filter:blur(8px);z-index:5}
@@ -1814,12 +1810,12 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 #ynNameGo,#ynNameSkip{border:0;cursor:pointer;border-radius:12px;padding:0 12px;font:inherit;font-weight:700}
 #ynNameGo{background:linear-gradient(145deg,#38bdf8,#2563eb);color:#fff}
 #ynNameSkip{background:transparent;color:#bae6fd;padding:0 4px}
-@media(max-width:640px){#ynNameBox{bottom:84px;width:205px}#ynBubbleWrap{inset-inline-start:12px;bottom:max(86px,calc(76px + env(safe-area-inset-bottom)));width:80px;height:80px}#ynBubble{width:86px;height:68px}.ynEye{top:26px}.ynEye.a{right:20px}#ynMouth{top:37px;right:7px}.ynCheek{top:40px}.ynCheek.a{right:25px}.ynTail{left:-20px;width:28px;height:38px}.ynFin{left:32px}.ynGill{right:38px;top:16px;height:32px}#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 104px))}[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 104px))}#ynBubbleWrap.side-c{transform:translateY(-28vh)}#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 104px),-28vh)}[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 104px),-28vh)}}
+@media(max-width:640px){#ynNameBox{bottom:84px;width:205px}#ynBubbleWrap{inset-inline-start:12px;bottom:max(86px,calc(76px + env(safe-area-inset-bottom)));width:80px;height:80px}#ynBubble{width:80px;height:80px}.ynEye{top:31px}.ynEye.a{right:24px}.ynEye.b{left:24px}#ynMouth{top:45px}.ynCheek{top:47px}.ynCheek.a{right:11px}.ynCheek.b{left:11px}#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 104px))}[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 104px))}#ynBubbleWrap.side-c{transform:translateY(-28vh)}#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 104px),-28vh)}[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 104px),-28vh)}}
 @media(prefers-reduced-motion:reduce){#ynBubble,#ynBubble.talking #ynMouth,#ynBubble.talking:after{animation:none}#ynBubbleWrap{transition:none}}
 </style>
 <div id="ynBubbleWrap">
  <button id="ynBubble" type="button" aria-label="فقاعة المية: دوس عشان تبدأ أو توقف الجولة الصوتية">
-  <span class="ynTail"></span><span class="ynFin"></span><span class="ynGill"></span><span class="ynDrop d1"></span><span class="ynDrop d2"></span><span class="ynDrop d3"></span><span class="ynCheek a"></span><span class="ynCheek b"></span><span class="ynEye a"></span><span class="ynEye b"></span><span id="ynMouth"></span>
+  <span class="ynDrop d1"></span><span class="ynDrop d2"></span><span class="ynDrop d3"></span><span class="ynCheek a"></span><span class="ynCheek b"></span><span class="ynEye a"></span><span class="ynEye b"></span><span id="ynMouth"></span>
   <span id="ynBadge" aria-hidden="true"><i></i></span>
  </button>
  <div id="ynNameBox"><input id="ynNameInput" type="text" placeholder="اسمك ايه؟" autocomplete="name" maxlength="30"><button id="ynNameGo" type="button">يلا</button><button id="ynNameSkip" type="button">تخطي</button></div>
@@ -1869,7 +1865,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  function fetchVoice(i){
   const k=lang()+'-'+i;
   if(cache.has(k))return cache.get(k);
-  const p=fetch('/api/tts?step='+i+'&lang='+lang()+'&v=2')
+  const p=fetch('/api/tts?step='+i+'&lang='+lang()+'&v=3')
    .then(r=>r.ok?r.blob():null)
    .then(b=>b?URL.createObjectURL(b):null)
    .catch(()=>null);
@@ -1885,7 +1881,8 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
    else{if(vl==='en-us')s+=50;else if(vl.startsWith('en'))s+=30;else return;}
    if(/natural|neural|online|premium|enhanced/.test(name))s+=28;
    if(/google|microsoft/.test(name))s+=14;
-   if(/salma|shakir|hamed|zira|aria|jenny|samantha/.test(name))s+=10;
+   if(/shakir|hamed|maged|tarik|tarek|guy|christopher|eric|brian|david|male/.test(name))s+=16;
+   if(/salma|zira|aria|jenny|samantha|female|zira/.test(name))s-=16;
    if(v.default)s+=3;
    if(s>score){score=s;best=v;}
   });
@@ -1902,7 +1899,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
    const next=()=>{
     if(my!==token||idx>=chunks.length){finish();return;}
     const u=new SpeechSynthesisUtterance(chunks[idx++].trim());
-    u.lang=lang()==='en'?'en-US':'ar-EG';u.rate=.92;u.pitch=1.02;u.volume=1;
+    u.lang=lang()==='en'?'en-US':'ar-EG';u.rate=.94;u.pitch=.92;u.volume=1;
     const v=bestVoice();if(v)u.voice=v;
     u.onend=()=>setTimeout(next,140);u.onerror=()=>setTimeout(next,140);
     speechSynthesis.speak(u);
@@ -1915,11 +1912,11 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   const base=steps[i][lang()];
   if(!visitorName)return base;
   if(lang()==='en'){
-   if(i===0)return 'Nice to meet you, '+visitorName+'! Welcome to Youssef Nasr\'s website. I am his playful fish bubble, and I will show you everything here, '+visitorName+'. Youssef builds websites and Telegram bots, from Fayoum. Let\'s start!';
+   if(i===0)return 'Nice to meet you, '+visitorName+'! Welcome to Youssef Nasr\'s website. I am his playful water bubble, and I will show you everything here, '+visitorName+'. Youssef builds websites and Telegram bots, from Fayoum. Let\'s start!';
    const pre=['Look, '+visitorName+', ','Now, '+visitorName+', ','And here, '+visitorName+', '];
    return pre[i%pre.length]+base.charAt(0).toLowerCase()+base.slice(1);
   }
-  if(i===0)return 'اتشرفت بيك يا '+visitorName+'! نورت موقع يوسف نصر. أنا سمكة المية الفرفوشة بتاعته، وهوريك كل حاجة هنا يا '+visitorName+'. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!';
+  if(i===0)return 'اتشرفت بيك يا '+visitorName+'! نورت موقع يوسف نصر. أنا فقاعة المية الفرفوشة بتاعته، وهوريك كل حاجة هنا يا '+visitorName+'. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!';
   const pre=['بص يا '+visitorName+'، ','ودلوقتي يا '+visitorName+'، ','وهنا يا '+visitorName+'، '];
   return pre[i%pre.length]+base;
  }
@@ -1953,23 +1950,25 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
    rec.onresult=ev=>fin(cleanName(ev.results[0][0].transcript));
    rec.onerror=()=>fin('');rec.onend=()=>fin('');
    try{rec.start();}catch(e){fin('');}
-   setTimeout(()=>{try{rec.stop();}catch(e){}fin('');},12000);
+   setTimeout(()=>{try{rec.stop();}catch(e){}fin('');},7000);
   });
  }
  function typeName(){
   return new Promise(resolve=>{
    const box=document.getElementById('ynNameBox'),inp=document.getElementById('ynNameInput');
-   box.classList.add('show');nameResolve=v=>{box.classList.remove('show');resolve(v);};
+   box.classList.add('show');let done=false;nameResolve=v=>{if(done)return;done=true;box.classList.remove('show');resolve(v);};
    setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},250);
+   // Never block the tour waiting for a tap: auto-continue on its own.
+   setTimeout(()=>{if(nameResolve)nameResolve(cleanName(inp.value));},7000);
   });
  }
  async function askNameFlow(my){
   if(visitorName||nameAsked)return 'done';
   nameAsked=true;
-  const ask=lang()==='en'?"Hello hello! Welcome to Youssef Nasr's website! I am his playful fish bubble. Before we start, what is your name? Tell me, I am listening!":'أهلًا أهلًا! نورت موقع يوسف نصر! أنا سمكة المية الفرفوشة بتاعته. قبل ما نبدأ، اسمك ايه؟ قولي، أنا سامعاك!';
+  const ask=lang()==='en'?"Hello hello! Welcome to Youssef Nasr's website! I am his playful water bubble. Before we start, what is your name? Tell me, I am listening!":'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فقاعة المية الفرفوشة بتاعته. قبل ما نبدأ، اسمك ايه؟ قولي، أنا سامعك!';
   doFun(0);
   const r=await speakText(ask,my);
-  if(r==='blocked'){nameAsked=false;return 'blocked';}
+  if(r==='blocked'){nameAsked=false;return 'done';} // keep moving on its own; ask again next loop once sound is unlocked
   if(my!==token)return 'paused';
   let name=await listenName();
   if(my!==token)return 'paused';
@@ -1989,7 +1988,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   if(url){
    audio.src=url;
    try{await audio.play();}
-   catch(e){bubble.classList.remove('talking');return 'blocked';}
+   catch(e){const minMs0=Math.min(10000,Math.max(4200,steps[i][lang()].length*52));const rem0=minMs0-(Date.now()-startedAt);if(rem0>0&&my===token)await wait(rem0);bubble.classList.remove('talking');return 'done';}
    if(i+1<steps.length)fetchVoice(i+1);
    await new Promise(resolve=>{
      const end=()=>{cleanup();resolve();};
@@ -2013,8 +2012,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   touring=true;started=true;finished=false;wrap.classList.remove('invite');wrap.classList.add('touring');
   const my=++token;
   if(from===0){
-   const ar2=await askNameFlow(my);
-   if(ar2==='blocked'){touring=false;started=false;wrap.classList.remove('touring');wrap.className=' invite';current=0;sparkles(7);return;}
+   await askNameFlow(my);
    if(my!==token||!touring)return;
   }
   for(let i=from;i<steps.length;i++){
@@ -2026,16 +2024,14 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
    if(el&&i>0)el.scrollIntoView({behavior:'smooth',block:'start'});
    await wait(i===0?350:1050);
    if(my!==token||!touring)break;
-   const r=await speakStep(i,my);
-   if(r==='blocked'){
-     // Browser blocked sound before any interaction: stay ready,
-     // first tap/click anywhere starts the welcome + tour.
-     touring=false;started=false;wrap.classList.remove('touring');wrap.className=steps[i].side+' invite';current=i;sparkles(7);return;
-   }
+   // Fully automatic: even if the browser blocks sound before the first
+   // interaction, the bubble keeps moving and explaining step by step,
+   // retrying the voice at every step. No tap needed to continue.
+   await speakStep(i,my);
    if(my!==token||!touring)break;
    await wait(550);
   }
-  if(my===token){touring=false;finished=true;wrap.classList.remove('touring');wrap.className='';bubble.classList.remove('talking');loops++;if(loops===1)goApply();setTimeout(()=>{if(!touring&&started)tour(0);},7000);}
+  if(my===token){touring=false;finished=true;wrap.classList.remove('touring');wrap.className='';bubble.classList.remove('talking');loops++;if(loops===1)goApply();setTimeout(()=>{if(!touring&&started)tour(0);},4000);}
  }
  function pause(){
   if(!touring)return;
@@ -2057,6 +2053,8 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  // Welcome on entry: try right away; if the browser needs interaction,
  // the visitor's first tap/click/keypress anywhere starts it.
  const firstTouch=()=>{
+   // The tour already runs automatically; the visitor's first
+   // interaction anywhere also unlocks sound for the next steps.
    if(!started&&!touring)tour(current);
  };
  addEventListener('pointerdown',firstTouch);
