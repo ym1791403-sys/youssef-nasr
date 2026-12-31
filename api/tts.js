@@ -32,8 +32,8 @@ const TEXTS = {
 };
 
 const crypto = require('crypto');
-const VOICE_NAME = 'Charon';
-const TTS_MODEL = 'gemini-2.5-flash-preview-tts';
+const VOICE_NAME = 'Puck';
+const TTS_MODEL = process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-lite-tts';
 const cache = new Map(); // step-lang -> {audio, mime}
 const hits = new Map();
 function rateLimited(ip) {
@@ -97,7 +97,7 @@ module.exports = async (req, res) => {
   if (!text) return res.status(400).json({ error: 'step' });
   if (freeText && rateLimited(ip + ':free')) return res.status(429).json({ error: 'rate' });
 
-  const cacheKey = 'charon-v6-' + (freeText ? lang + '-free-' + crypto.createHash('sha256').update(freeText).digest('hex') : lang + '-' + step);
+  const cacheKey = 'puck-v1-' + (freeText ? lang + '-free-' + crypto.createHash('sha256').update(freeText).digest('hex') : lang + '-' + step);
   const send = payload => {
     if (req.method === 'GET' || freeText) {
       res.setHeader('Content-Type', payload.mime);
@@ -121,7 +121,7 @@ module.exports = async (req, res) => {
           signal: ctrl.signal,
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify({
-            contents: [{ parts: [{ text }] }],
+            contents: [{ parts: [{ text, speechMetadata: { style: 'Young Egyptian man, playful, warm and casual, like chatting with a friend. Not formal.' } }] }],
             generationConfig: {
               responseModalities: ['AUDIO'],
               speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE_NAME } } }
