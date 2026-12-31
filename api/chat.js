@@ -42,6 +42,7 @@ module.exports = async (req, res) => {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
   const message = body && typeof body.message === 'string' ? body.message.trim().slice(0, 500) : '';
   const lang = body && body.lang === 'en' ? 'en' : 'ar';
+  const bubbleMode = !!(body && body.mode === 'bubble');
   if (!message) return res.status(400).json({ error: 'empty' });
 
   const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
@@ -72,9 +73,11 @@ module.exports = async (req, res) => {
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: FACTS + (lang === 'en'
               ? '\nReply in English.'
-              : '\nReply in simple Egyptian Arabic (عامية مصرية بسيطة).') }] },
+              : '\nReply in simple Egyptian Arabic (عامية مصرية بسيطة).') + (bubbleMode
+              ? '\nYou ARE the playful water bubble on the site, speaking out loud to a visitor. Be extra funny and cheerful, joke and laugh naturally (write a short هههه or haha sometimes), keep replies SHORT for speaking (1-3 sentences, no URLs, no lists), help the visitor, answer about Youssef, and warmly encourage them to order a project from Youssef and fill the project form when it fits. Never be pushy or rude.'
+              : '') }] },
             contents,
-            generationConfig: { temperature: 0.55, maxOutputTokens: 700 }
+            generationConfig: { temperature: 0.85, maxOutputTokens: 700 }
           })
         }
       );
