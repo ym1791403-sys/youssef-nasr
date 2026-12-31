@@ -102,10 +102,6 @@ module.exports = async (req, res) => {
   };
   if (cache.has(cacheKey)) return send(cache.get(cacheKey));
 
-  const style = lang === 'en'
-    ? 'Say this in the warm, kind, cheerful voice of a friendly young man in his twenties, natural pace, smiling and playful like a nice tour guide. Do not use a female or childlike voice: '
-    : 'قول الكلام ده بصوت شاب لطيف في العشرينات، ودود ومرح وبيبتسم وهو بيتكلم، بلهجة مصرية طبيعية وسرعة هادية، زي مرشد لطيف بيشرح لزائر. متستخدمش صوت بنت ولا صوت طفل: ';
-
   let models = process.env.GEMINI_TTS_MODEL
     ? [process.env.GEMINI_TTS_MODEL]
     : ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
@@ -123,7 +119,7 @@ module.exports = async (req, res) => {
             signal: ctrl.signal,
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: style + text }] }],
+              contents: [{ parts: [{ text }] }],
               generationConfig: {
                 responseModalities: ['AUDIO'],
                 speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Puck' } } }

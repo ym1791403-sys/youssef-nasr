@@ -1865,7 +1865,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  function fetchVoice(i){
   const k=lang()+'-'+i;
   if(cache.has(k))return cache.get(k);
-  const p=fetch('/api/tts?step='+i+'&lang='+lang()+'&v=3')
+  const p=fetch('/api/tts?step='+i+'&lang='+lang()+'&v=4')
    .then(r=>r.ok?r.blob():null)
    .then(b=>b?URL.createObjectURL(b):null)
    .catch(()=>null);
@@ -1965,7 +1965,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  async function askNameFlow(my){
   if(visitorName||nameAsked)return 'done';
   nameAsked=true;
-  const ask=lang()==='en'?"Hello hello! Welcome to Youssef Nasr's website! I am his playful water bubble. Before we start, what is your name? Tell me, I am listening!":'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فقاعة المية الفرفوشة بتاعته. قبل ما نبدأ، اسمك ايه؟ قولي، أنا سامعك!';
+  const ask=lang()==='en'?"Hello hello! Welcome to Youssef Nasr's website! I am his playful water bubble. Before we start, introduce yourself! What is your name? Tell me, I am listening!":'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فقاعة المية الفرفوشة بتاعته. قبل ما نبدأ، عرفني بنفسك! اسمك ايه؟ قولي، أنا سامعك!';
   doFun(0);
   const r=await speakText(ask,my);
   if(r==='blocked'){nameAsked=false;return 'done';} // keep moving on its own; ask again next loop once sound is unlocked
