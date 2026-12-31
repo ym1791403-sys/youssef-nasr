@@ -1824,7 +1824,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 (function(){
  const wrap=document.getElementById('ynBubbleWrap'),bubble=document.getElementById('ynBubble');
  const steps=[
-  {id:'hero',side:'',ar:'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فقاعة المية الفرفوشة بتاعته، وهاخدك في جولة حلوة أوريك كل حاجة هنا. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!',en:"Hello hello! Welcome to Youssef Nasr's website! I am his playful water bubble, and I will take you on a fun tour of everything here. Youssef builds websites and Telegram bots, from Fayoum, and you will love his work. Let's start!"},
+  {id:'hero',side:'',ar:'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فرفوش، فقاعة المية بتاعة يوسف، وهاخدك في جولة حلوة أوريك كل حاجة هنا. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!',en:"Hello hello! Welcome to Youssef Nasr's website! I am Farfosh, Youssef's water bubble, and I will take you on a fun tour of everything here. Youssef builds websites and Telegram bots, from Fayoum, and you will love his work. Let's start!"},
   {id:'about',side:'side-b',ar:'ده يوسف. بيحب البرمجة من تانية ثانوي، ودلوقتي في أولى حاسبات ومعلومات بجامعة وادي النيل. هنا هتلاقي نبذة عنه، وأرقام سريعة عن شغله.',en:'This is Youssef. He has loved programming since secondary school, and now studies Computers and Information at Nile Valley University. Here is a quick intro and numbers about his work.'},
   {id:'journey',side:'side-c',ar:'دي رحلة يوسف، خطوة خطوة. من أول سطر كود كتبه، لأول مشاريع نشرها، لحد شركته أوبسيك كود، وشغل العملاء، والهاكثون.',en:"This is Youssef's journey, step by step: his first line of code, his first published projects, his company OPSYQCOD, client work, and the hackathon."},
   {id:'services',side:'side-d',ar:'دي خدمات يوسف، اختار اللي يناسبك! مواقع شركات، ومتاجر إلكترونية، ولوحات تحكم وأنظمة، وبوتات تيليجرام، وكمان نشر ومتابعة بعد التسليم. لو عندك فكرة مشروع، كمّل معايا للآخر وهوصّلك لطلب المشروع على طول.',en:"These are Youssef's services, pick what fits you! Business websites, online stores, dashboards and systems, Telegram bots, plus publishing and follow-up after delivery. If you have a project idea, stay with me till the end and I will take you straight to the order form."},
@@ -1865,7 +1865,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  function fetchVoice(i){
   const k=lang()+'-'+i;
   if(cache.has(k))return cache.get(k);
-  const p=fetch('/api/tts?step='+i+'&lang='+lang()+'&v=4')
+  const p=fetch('/api/tts?step='+i+'&lang='+lang()+'&v=5')
    .then(r=>r.ok?r.blob():null)
    .then(b=>b?URL.createObjectURL(b):null)
    .catch(()=>null);
@@ -1890,38 +1890,27 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  }
  if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
  function fallbackSpeak(text,my){
+  // Silent wait only — one single voice (the server TTS) speaks for the
+  // bubble, never the browser voice, so it never changes person to person.
   return new Promise(resolve=>{
-   if(!('speechSynthesis' in window)){setTimeout(resolve,2600);return;}
-   speechSynthesis.cancel();
-   const chunks=text.match(/[^.!؟?]+[.!؟?]?/g)||[text];
-   let idx=0,done=false;
-   const finish=()=>{if(!done){done=true;resolve('done');}};
-   const next=()=>{
-    if(my!==token||idx>=chunks.length){finish();return;}
-    const u=new SpeechSynthesisUtterance(chunks[idx++].trim());
-    u.lang=lang()==='en'?'en-US':'ar-EG';u.rate=.94;u.pitch=.92;u.volume=1;
-    const v=bestVoice();if(v)u.voice=v;
-    u.onend=()=>setTimeout(next,140);u.onerror=()=>setTimeout(next,140);
-    speechSynthesis.speak(u);
-   };
-   next();
-   setTimeout(finish,Math.max(5000,text.length*95));
+   setTimeout(()=>resolve(my===token?'done':'paused'),Math.min(9000,Math.max(2200,text.length*55)));
   });
  }
  function stepText(i){
   const base=steps[i][lang()];
   if(!visitorName)return base;
   if(lang()==='en'){
-   if(i===0)return 'Nice to meet you, '+visitorName+'! Welcome to Youssef Nasr\'s website. I am his playful water bubble, and I will show you everything here, '+visitorName+'. Youssef builds websites and Telegram bots, from Fayoum. And if you want to see anything, tap me and tell me, and I will do it right away! Let\'s start!';
+   if(i===0)return 'Nice to meet you, '+visitorName+'! Welcome to Youssef Nasr\'s website. I am Farfosh, Youssef\'s water bubble, and I will show you everything here, '+visitorName+'. Youssef builds websites and Telegram bots, from Fayoum. And if you want to see anything, tap me and tell me, and I will do it right away! Let\'s start!';
    const pre=['Look, '+visitorName+', ','Now, '+visitorName+', ','And here, '+visitorName+', '];
    return pre[i%pre.length]+base.charAt(0).toLowerCase()+base.slice(1);
   }
-  if(i===0)return 'اتشرفت بيك يا '+visitorName+'! نورت موقع يوسف نصر. أنا فقاعة المية الفرفوشة بتاعته، وهوريك كل حاجة هنا يا '+visitorName+'. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. ولو عايز تشوف أي حاجة، دوس عليا وقولي، وأنا أنفذ على طول! يلا بينا نبدأ!';
+  if(i===0)return 'اتشرفت بيك يا '+visitorName+'! نورت موقع يوسف نصر. أنا فرفوش، فقاعة المية بتاعة يوسف، وهوريك كل حاجة هنا يا '+visitorName+'. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. ولو عايز تشوف أي حاجة، دوس عليا وقولي، وأنا أنفذ على طول! يلا بينا نبدأ!';
   const pre=['بص يا '+visitorName+'، ','ودلوقتي يا '+visitorName+'، ','وهنا يا '+visitorName+'، '];
   return pre[i%pre.length]+base;
  }
  async function speakText(text,my){
   bubble.classList.add('talking');
+  for(let attempt=0;attempt<2;attempt++){
   try{
    const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,420),lang:lang()})});
    if(my!==token)return 'paused';
@@ -1932,6 +1921,8 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
     bubble.classList.remove('talking');return my===token?'done':'paused';
    }
   }catch(e){}
+  if(my!==token)break;
+  }
   const r2=await fallbackSpeak(text,my);
   bubble.classList.remove('talking');return r2;
  }
@@ -1967,7 +1958,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  async function askNameFlow(my){
   if(visitorName||nameAsked)return 'done';
   nameAsked=true;
-  const ask=lang()==='en'?"Hello hello! Welcome to Youssef Nasr's website! I am his playful water bubble. Before we start, introduce yourself! What is your name? Tell me, I am listening!":'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فقاعة المية الفرفوشة بتاعته. قبل ما نبدأ، عرفني بنفسك! اسمك ايه؟ قولي، أنا سامعك!';
+  const ask=lang()==='en'?"Hello hello! Welcome to Youssef Nasr's website! I am Farfosh, Youssef's water bubble. Before we start, introduce yourself! What is your name? Tell me, I am listening!":'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فرفوش، فقاعة المية بتاعة يوسف. قبل ما نبدأ، عرفني بنفسك! اسمك ايه؟ قولي، أنا سامعك!';
   doFun(0);
   const r=await speakText(ask,my);
   if(r==='blocked'){nameAsked=false;return 'done';} // keep moving on its own; ask again next loop once sound is unlocked

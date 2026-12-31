@@ -1,11 +1,11 @@
 // YN water-bubble voice — server-side only.
 // Natural Gemini TTS using the same GEMINI_API_KEY Vercel env var as /api/chat.
-// Only the fixed tour lines below can be spoken (step index + lang), so the
-// endpoint cannot be used as a general text-to-speech service.
+// One fixed adult male voice (Charon) speaks every bubble line: tour steps,
+// the welcome, and AI replies, so the voice never changes.
 
 const TEXTS = {
   ar: [
-    'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فقاعة المية الفرفوشة بتاعته، وهاخدك في جولة حلوة أوريك كل حاجة هنا. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!',
+    'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فرفوش، فقاعة المية بتاعة يوسف، وهاخدك في جولة حلوة أوريك كل حاجة هنا. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!',
     'ده يوسف. بيحب البرمجة من تانية ثانوي، ودلوقتي في أولى حاسبات ومعلومات بجامعة وادي النيل. هنا هتلاقي نبذة عنه، وأرقام سريعة عن شغله.',
     'دي رحلة يوسف، خطوة خطوة. من أول سطر كود كتبه، لأول مشاريع نشرها، لحد شركته أوبسيك كود، وشغل العملاء، والهاكثون.',
     'دي خدمات يوسف، اختار اللي يناسبك! مواقع شركات، ومتاجر إلكترونية، ولوحات تحكم وأنظمة، وبوتات تيليجرام، وكمان نشر ومتابعة بعد التسليم. لو عندك فكرة مشروع، كمّل معايا للآخر وهوصّلك لطلب المشروع على طول.',
@@ -16,7 +16,7 @@ const TEXTS = {
     'وصلنا لآخر الجولة، ودي أهم خطوة! يلا املا فورم طلب المشروع اللي قدامك دي، اكتب اسمك وتفاصيل فكرتك، ودوس إرسال، ويوسف هيرد عليك على طول. مستنيك تبدأ مشروعك معاه!'
   ],
   en: [
-    "Hello hello! Welcome to Youssef Nasr's website! I am his playful water bubble, and I will take you on a fun tour of everything here. Youssef builds websites and Telegram bots, from Fayoum, and you will love his work. Let's start!",
+    "Hello hello! Welcome to Youssef Nasr's website! I am Farfosh, Youssef's water bubble, and I will take you on a fun tour of everything here. Youssef builds websites and Telegram bots, from Fayoum, and you will love his work. Let's start!",
     'This is Youssef. He has loved programming since secondary school, and now studies Computers and Information at Nile Valley University. Here is a quick intro and numbers about his work.',
     "This is Youssef's journey, step by step: his first line of code, his first published projects, his company OPSYQCOD, client work, and the hackathon.",
     "These are Youssef's services, pick what fits you! Business websites, online stores, dashboards and systems, Telegram bots, plus publishing and follow-up after delivery. If you have a project idea, stay with me till the end and I will take you straight to the order form.",
@@ -91,7 +91,7 @@ module.exports = async (req, res) => {
   if (!text) return res.status(400).json({ error: 'step' });
   if (freeText && rateLimited(ip + ':free')) return res.status(429).json({ error: 'rate' });
 
-  const cacheKey = freeText ? lang + '-free-' + Buffer.from(freeText).toString('base64').slice(0, 80) : lang + '-' + step;
+  const cacheKey = 'charon-v5-' + (freeText ? lang + '-free-' + Buffer.from(freeText).toString('base64').slice(0, 80) : lang + '-' + step);
   const send = payload => {
     if (req.method === 'GET' || freeText) {
       res.setHeader('Content-Type', payload.mime);
@@ -122,7 +122,7 @@ module.exports = async (req, res) => {
               contents: [{ parts: [{ text }] }],
               generationConfig: {
                 responseModalities: ['AUDIO'],
-                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Puck' } } }
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Charon' } } }
               }
             })
           }
