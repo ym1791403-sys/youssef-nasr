@@ -1808,7 +1808,13 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 .ynGill{position:absolute;right:44px;top:20px;width:16px;height:38px;border-right:3px solid rgba(224,242,254,.75);border-radius:50%;z-index:2}
 .ynTrail{position:fixed;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(125,211,252,.28) 60%,rgba(56,189,248,.08));border:1.5px solid rgba(186,230,253,.8);z-index:9997;animation:ynTrailUp 1.7s ease-out forwards}
 @keyframes ynTrailUp{0%{opacity:.95;transform:translate(0,0) scale(.6)}50%{opacity:.75;transform:translate(-14px,-46px) scale(1)}100%{opacity:0;transform:translate(8px,-96px) scale(1.25)}}
-@media(max-width:640px){#ynBubbleWrap{inset-inline-start:12px;bottom:max(86px,calc(76px + env(safe-area-inset-bottom)));width:80px;height:80px}#ynBubble{width:86px;height:68px}.ynEye{top:26px}.ynEye.a{right:20px}#ynMouth{top:37px;right:7px}.ynCheek{top:40px}.ynCheek.a{right:25px}.ynTail{left:-20px;width:28px;height:38px}.ynFin{left:32px}.ynGill{right:38px;top:16px;height:32px}#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 104px))}[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 104px))}#ynBubbleWrap.side-c{transform:translateY(-28vh)}#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 104px),-28vh)}[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 104px),-28vh)}}
+#ynNameBox{pointer-events:auto;position:absolute;bottom:96px;inset-inline-start:0;width:218px;display:none;gap:6px;background:rgba(8,47,73,.88);border:1.5px solid rgba(125,211,252,.75);border-radius:18px;padding:9px;box-shadow:0 16px 38px rgba(2,132,199,.45);backdrop-filter:blur(8px);z-index:5}
+#ynNameBox.show{display:flex}
+#ynNameInput{flex:1;min-width:0;border:0;outline:0;border-radius:12px;padding:9px 11px;font:inherit;font-size:15px;background:#f0f9ff;color:#082f49}
+#ynNameGo,#ynNameSkip{border:0;cursor:pointer;border-radius:12px;padding:0 12px;font:inherit;font-weight:700}
+#ynNameGo{background:linear-gradient(145deg,#38bdf8,#2563eb);color:#fff}
+#ynNameSkip{background:transparent;color:#bae6fd;padding:0 4px}
+@media(max-width:640px){#ynNameBox{bottom:84px;width:205px}#ynBubbleWrap{inset-inline-start:12px;bottom:max(86px,calc(76px + env(safe-area-inset-bottom)));width:80px;height:80px}#ynBubble{width:86px;height:68px}.ynEye{top:26px}.ynEye.a{right:20px}#ynMouth{top:37px;right:7px}.ynCheek{top:40px}.ynCheek.a{right:25px}.ynTail{left:-20px;width:28px;height:38px}.ynFin{left:32px}.ynGill{right:38px;top:16px;height:32px}#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 104px))}[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 104px))}#ynBubbleWrap.side-c{transform:translateY(-28vh)}#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 104px),-28vh)}[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 104px),-28vh)}}
 @media(prefers-reduced-motion:reduce){#ynBubble,#ynBubble.talking #ynMouth,#ynBubble.talking:after{animation:none}#ynBubbleWrap{transition:none}}
 </style>
 <div id="ynBubbleWrap">
@@ -1816,6 +1822,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   <span class="ynTail"></span><span class="ynFin"></span><span class="ynGill"></span><span class="ynDrop d1"></span><span class="ynDrop d2"></span><span class="ynDrop d3"></span><span class="ynCheek a"></span><span class="ynCheek b"></span><span class="ynEye a"></span><span class="ynEye b"></span><span id="ynMouth"></span>
   <span id="ynBadge" aria-hidden="true"><i></i></span>
  </button>
+ <div id="ynNameBox"><input id="ynNameInput" type="text" placeholder="اسمك ايه؟" autocomplete="name" maxlength="30"><button id="ynNameGo" type="button">يلا</button><button id="ynNameSkip" type="button">تخطي</button></div>
 </div>
 <script id="yn-water-bubble-script">
 (function(){
@@ -1832,6 +1839,8 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   {id:'contact',side:'',ar:'وصلنا لآخر الجولة، ودي أهم خطوة! يلا املا فورم طلب المشروع اللي قدامك دي، اكتب اسمك وتفاصيل فكرتك، ودوس إرسال، ويوسف هيرد عليك على طول. مستنيك تبدأ مشروعك معاه!',en:'We reached the end of the tour, and this is the most important step! Fill in the project form in front of you, write your name and your idea, hit send, and Youssef will reply right away. He is waiting to start your project with you!'}
  ];
  let current=0,touring=false,started=false,finished=false,token=0,applied=false,loops=0;
+ let visitorName='';try{visitorName=localStorage.getItem('ynVisitorName')||'';}catch(e){}
+ let nameAsked=false,nameResolve=null;
  const audio=new Audio();audio.preload='auto';
  const cache=new Map();
  const lang=()=>document.documentElement.lang==='en'?'en':'ar';
@@ -1902,8 +1911,78 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
    setTimeout(finish,Math.max(5000,text.length*95));
   });
  }
+ function stepText(i){
+  const base=steps[i][lang()];
+  if(!visitorName)return base;
+  if(lang()==='en'){
+   if(i===0)return 'Nice to meet you, '+visitorName+'! Welcome to Youssef Nasr\'s website. I am his playful fish bubble, and I will show you everything here, '+visitorName+'. Youssef builds websites and Telegram bots, from Fayoum. Let\'s start!';
+   const pre=['Look, '+visitorName+', ','Now, '+visitorName+', ','And here, '+visitorName+', '];
+   return pre[i%pre.length]+base.charAt(0).toLowerCase()+base.slice(1);
+  }
+  if(i===0)return 'اتشرفت بيك يا '+visitorName+'! نورت موقع يوسف نصر. أنا سمكة المية الفرفوشة بتاعته، وهوريك كل حاجة هنا يا '+visitorName+'. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!';
+  const pre=['بص يا '+visitorName+'، ','ودلوقتي يا '+visitorName+'، ','وهنا يا '+visitorName+'، '];
+  return pre[i%pre.length]+base;
+ }
+ async function speakText(text,my){
+  bubble.classList.add('talking');
+  try{
+   const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,420),lang:lang()})});
+   if(my!==token)return 'paused';
+   if(r.ok){
+    audio.src=URL.createObjectURL(await r.blob());
+    try{await audio.play();}catch(e){bubble.classList.remove('talking');return 'blocked';}
+    await new Promise(resolve=>{const end=()=>{cleanup();resolve();};const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};audio.addEventListener('ended',end);audio.addEventListener('pause',end);setTimeout(end,45000);});
+    bubble.classList.remove('talking');return my===token?'done':'paused';
+   }
+  }catch(e){}
+  const r2=await fallbackSpeak(text,my);
+  bubble.classList.remove('talking');return r2;
+ }
+ function cleanName(words){
+  let w=(words||'').replace(/^(أنا|انا|اسمي|إسمي|اسمى|my name is|i am|i'm)\s+/i,'').trim();
+  w=w.replace(/[^\p{L}\s'-]/gu,'').trim().split(/\s+/).slice(0,2).join(' ');
+  return w.length>=2?w.slice(0,30):'';
+ }
+ function listenName(){
+  return new Promise(resolve=>{
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!SR){resolve('');return;}
+   const rec=new SR();rec.lang=lang()==='en'?'en-US':'ar-EG';rec.interimResults=false;rec.maxAlternatives=1;
+   let done=false;const fin=v=>{if(!done){done=true;wrap.classList.remove('listening');resolve(v);}};
+   wrap.classList.add('listening');sparkles(6);
+   rec.onresult=ev=>fin(cleanName(ev.results[0][0].transcript));
+   rec.onerror=()=>fin('');rec.onend=()=>fin('');
+   try{rec.start();}catch(e){fin('');}
+   setTimeout(()=>{try{rec.stop();}catch(e){}fin('');},12000);
+  });
+ }
+ function typeName(){
+  return new Promise(resolve=>{
+   const box=document.getElementById('ynNameBox'),inp=document.getElementById('ynNameInput');
+   box.classList.add('show');nameResolve=v=>{box.classList.remove('show');resolve(v);};
+   setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},250);
+  });
+ }
+ async function askNameFlow(my){
+  if(visitorName||nameAsked)return 'done';
+  nameAsked=true;
+  const ask=lang()==='en'?"Hello hello! Welcome to Youssef Nasr's website! I am his playful fish bubble. Before we start, what is your name? Tell me, I am listening!":'أهلًا أهلًا! نورت موقع يوسف نصر! أنا سمكة المية الفرفوشة بتاعته. قبل ما نبدأ، اسمك ايه؟ قولي، أنا سامعاك!';
+  doFun(0);
+  const r=await speakText(ask,my);
+  if(r==='blocked'){nameAsked=false;return 'blocked';}
+  if(my!==token)return 'paused';
+  let name=await listenName();
+  if(my!==token)return 'paused';
+  if(!name)name=await typeName();
+  if(my!==token)return 'paused';
+  if(name){visitorName=name;try{localStorage.setItem('ynVisitorName',name);}catch(e){}
+   const f=document.getElementById('fName');if(f&&!f.value)f.value=name;
+   sparkles(10);doFun(3);}
+  return 'done';
+ }
  async function speakStep(i,my){
   const startedAt=Date.now();
+  if(visitorName){const rr=await speakText(stepText(i),my);const minMs2=Math.min(10000,Math.max(4200,stepText(i).length*52));const rem2=minMs2-(Date.now()-startedAt);if(rem2>0&&my===token)await wait(rem2);return rr;}
   bubble.classList.add('talking');
   const url=await fetchVoice(i);
   if(my!==token)return 'paused';
@@ -1933,6 +2012,11 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   if(touring)return;
   touring=true;started=true;finished=false;wrap.classList.remove('invite');wrap.classList.add('touring');
   const my=++token;
+  if(from===0){
+   const ar2=await askNameFlow(my);
+   if(ar2==='blocked'){touring=false;started=false;wrap.classList.remove('touring');wrap.className=' invite';current=0;sparkles(7);return;}
+   if(my!==token||!touring)return;
+  }
   for(let i=from;i<steps.length;i++){
    if(my!==token||!touring)break;
    current=i;
@@ -1960,6 +2044,10 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   if('speechSynthesis' in window)speechSynthesis.cancel();
   bubble.classList.remove('talking');
  }
+ document.getElementById('ynNameGo').addEventListener('click',e=>{e.stopPropagation();if(nameResolve)nameResolve(cleanName(document.getElementById('ynNameInput').value));});
+ document.getElementById('ynNameSkip').addEventListener('click',e=>{e.stopPropagation();if(nameResolve)nameResolve('');});
+ document.getElementById('ynNameInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&nameResolve)nameResolve(cleanName(e.target.value));});
+ document.getElementById('ynNameInput').addEventListener('pointerdown',e=>e.stopPropagation());
  bubble.addEventListener('click',e=>{
    e.stopPropagation();
    if(touring)pause();
