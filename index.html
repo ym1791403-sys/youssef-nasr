@@ -1768,7 +1768,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 .ynEye.a{left:22px}.ynEye.b{right:22px}
 #ynMouth{position:absolute;left:50%;top:40px;width:14px;height:7px;transform:translateX(-50%);border-bottom:3px solid #075985;border-radius:0 0 14px 14px;transition:.12s}
 #ynBubble.talking #ynMouth{height:11px;background:#075985;border:0;border-radius:50%;animation:ynTalk .24s ease-in-out infinite alternate}
-#ynBadge{position:absolute;inset-inline-end:-3px;bottom:-3px;width:23px;height:23px;border-radius:50%;background:#0284c7;border:2px solid rgba(224,242,254,.9);box-shadow:0 5px 14px rgba(2,132,199,.5);display:grid;place-items:center}
+#ynBadge{position:absolute;inset-inline-end:-3px;top:-3px;width:23px;height:23px;border-radius:50%;background:#0284c7;border:2px solid rgba(224,242,254,.9);box-shadow:0 5px 14px rgba(2,132,199,.5);display:grid;place-items:center}
 #ynBadge i{display:block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-inline-start:8px solid #fff;margin-inline-start:2px}
 #ynBubbleWrap.touring #ynBadge i{width:9px;height:10px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 3px,transparent 3px 6px,#fff 6px 9px)}
 @keyframes ynFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
@@ -1786,6 +1786,13 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 .ynSpark{position:absolute;pointer-events:none;font-size:15px;animation:ynSparkUp 1.25s ease-out forwards;z-index:2}
 @keyframes ynSparkUp{0%{opacity:0;transform:translateY(6px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-64px) scale(1.25) rotate(24deg)}}
 #project-request.ynGlow{box-shadow:0 0 0 3px rgba(56,189,248,.85),0 0 44px rgba(56,189,248,.55)!important;transition:box-shadow .4s}
+
+#ynMic{pointer-events:auto;position:absolute;inset-inline-end:-14px;bottom:-8px;width:34px;height:34px;border-radius:50%;border:2px solid rgba(224,242,254,.9);background:linear-gradient(145deg,#0ea5e9,#2563eb);color:#fff;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(14,165,233,.5);display:grid;place-items:center;z-index:3}
+#ynMic:active{transform:scale(.92)}
+#ynBubbleWrap.listening #ynMic{background:linear-gradient(145deg,#f43f5e,#e11d48);animation:ynMicPulse .8s ease-in-out infinite}
+#ynBubbleWrap.listening #ynBubble{animation:ynWiggle .8s ease-in-out infinite}
+#ynBubbleWrap.thinking #ynBubble{animation:ynDance 1s ease-in-out infinite}
+@keyframes ynMicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @media(max-width:640px){#ynBubbleWrap{inset-inline-start:12px;bottom:max(82px,calc(72px + env(safe-area-inset-bottom)));width:60px;height:60px}#ynBubble{width:56px;height:56px}.ynEye{top:23px}.ynEye.a{left:18px}.ynEye.b{right:18px}#ynMouth{top:34px}#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 84px))}[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 84px))}#ynBubbleWrap.side-c{transform:translateY(-28vh)}#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 84px),-28vh)}[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 84px),-28vh)}}
 @media(prefers-reduced-motion:reduce){#ynBubble,#ynBubble.talking #ynMouth,#ynBubble.talking:after{animation:none}#ynBubbleWrap{transition:none}}
 </style>
@@ -1794,6 +1801,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   <span class="ynEye a"></span><span class="ynEye b"></span><span id="ynMouth"></span>
   <span id="ynBadge" aria-hidden="true"><i></i></span>
  </button>
+ <button id="ynMic" type="button" aria-label="كلّم الفقاعة بصوتك">🎤</button>
 </div>
 <script id="yn-water-bubble-script">
 (function(){
@@ -1958,6 +1966,58 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  addEventListener('wheel',pause,{passive:true});
  addEventListener('touchmove',pause,{passive:true});
  new MutationObserver(()=>{if(touring){const c=current;pause();setTimeout(()=>tour(c),250);}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+ // --- Talk to the bubble: mic -> AI chat -> spoken playful reply ---
+ const micBtn=document.getElementById('ynMic');
+ const chatHistory=[];
+ let listening=false;
+ async function speakReply(text){
+  bubble.classList.add('talking');sparkles(6);
+  try{
+   const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,320),lang:lang()})});
+   if(r.ok){
+    const url=URL.createObjectURL(await r.blob());
+    audio.src=url;await audio.play();
+    await new Promise(resolve=>{const end=()=>{cleanup();resolve();};const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};audio.addEventListener('ended',end);audio.addEventListener('pause',end);setTimeout(end,45000);});
+    bubble.classList.remove('talking');return;
+   }
+  }catch(e){}
+  await fallbackSpeak(text,token);
+  bubble.classList.remove('talking');
+ }
+ async function askBubble(words){
+  wrap.classList.add('thinking');doFun(3);
+  try{
+   const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:words,lang:lang(),mode:'bubble',history:chatHistory})});
+   const d=r.ok?await r.json():null;
+   const reply=(d&&d.reply)||(lang()==='en'?"Haha, my brain made a bubble! Ask me again, or order your project from Youssef below!":"هههه دماغي عملت فقاعة! اسألني تاني، أو اطلب مشروعك من يوسف تحت على طول!");
+   chatHistory.push({role:'user',text:words},{role:'model',text:reply});
+   if(chatHistory.length>8)chatHistory.splice(0,chatHistory.length-8);
+   wrap.classList.remove('thinking');
+   await speakReply(reply);
+   if(/اطلب|فورم|مشروعك|order|form/i.test(reply))sparkles(9);
+  }catch(e){
+   wrap.classList.remove('thinking');
+   await speakReply(lang()==='en'?'Oops, I could not hear that well. Try again!':'أوبس، مسمعتش كويس. جرّب تاني!');
+  }
+ }
+ micBtn.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(listening)return;
+  pause();started=true;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){speakReply(lang()==='en'?'This browser cannot hear voice. Try Chrome, and I will chat with you!':'المتصفح ده مش بيسمع صوت. جرّب كروم، وهتكلم معاك على طول!');return;}
+  const rec=new SR();rec.lang=lang()==='en'?'en-US':'ar-EG';rec.interimResults=false;rec.maxAlternatives=1;
+  listening=true;wrap.classList.add('listening');sparkles(5);
+  rec.onresult=ev=>{
+   const words=ev.results[0][0].transcript.trim();
+   listening=false;wrap.classList.remove('listening');
+   if(words)askBubble(words);
+  };
+  rec.onerror=()=>{listening=false;wrap.classList.remove('listening');};
+  rec.onend=()=>{listening=false;wrap.classList.remove('listening');};
+  try{rec.start();}catch(err){listening=false;wrap.classList.remove('listening');}
+ });
  setInterval(()=>{if(!touring&&started)doFun(Math.floor(Math.random()*steps.length));},8000);
  fetchVoice(0);
  setTimeout(()=>{if(!started)tour(0);},800);

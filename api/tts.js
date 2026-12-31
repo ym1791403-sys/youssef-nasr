@@ -86,12 +86,14 @@ module.exports = async (req, res) => {
   }
   const lang = body && body.lang === 'en' ? 'en' : 'ar';
   const step = body && Number.isInteger(body.step) ? body.step : -1;
-  const text = TEXTS[lang][step];
+  const freeText = body && typeof body.text === 'string' ? body.text.trim().slice(0, 320) : '';
+  const text = freeText || TEXTS[lang][step];
   if (!text) return res.status(400).json({ error: 'step' });
+  if (freeText && rateLimited(ip + ':free')) return res.status(429).json({ error: 'rate' });
 
-  const cacheKey = lang + '-' + step;
+  const cacheKey = freeText ? lang + '-free-' + Buffer.from(freeText).toString('base64').slice(0, 80) : lang + '-' + step;
   const send = payload => {
-    if (req.method === 'GET') {
+    if (req.method === 'GET' || freeText) {
       res.setHeader('Content-Type', payload.mime);
       res.setHeader('Cache-Control', 'public, s-maxage=31536000, stale-while-revalidate=86400');
       return res.status(200).send(Buffer.from(payload.audio, 'base64'));
