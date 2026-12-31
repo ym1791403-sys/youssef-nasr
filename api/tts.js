@@ -38,6 +38,20 @@ function rateLimited(ip) {
   return arr.length > 40;
 }
 
+function downsample16k(pcm, sampleRate) {
+  if (sampleRate <= 16000) return { pcm, sampleRate };
+  const inSamples = Math.floor(pcm.length / 2);
+  const outSamples = Math.floor(inSamples * 16000 / sampleRate);
+  const out = Buffer.alloc(outSamples * 2);
+  for (let i = 0; i < outSamples; i++) {
+    const pos = i * sampleRate / 16000;
+    const a = Math.floor(pos), b = Math.min(a + 1, inSamples - 1), f = pos - a;
+    const v = Math.round(pcm.readInt16LE(a * 2) * (1 - f) + pcm.readInt16LE(b * 2) * f);
+    out.writeInt16LE(Math.max(-32768, Math.min(32767, v)), i * 2);
+  }
+  return { pcm: out, sampleRate: 16000 };
+}
+
 function pcmToWav(pcm, sampleRate) {
   const header = Buffer.alloc(44);
   header.write('RIFF', 0);
@@ -57,7 +71,7 @@ function pcmToWav(pcm, sampleRate) {
 }
 
 module.exports = async (req, res) => {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+  if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: 'method' });
   const key = process.env.GEMINI_API_KEY;
   if (!key) return res.status(503).json({ error: 'no_key' });
 
@@ -66,13 +80,25 @@ module.exports = async (req, res) => {
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
+  if (req.method === 'GET') {
+    const q = new URL(req.url, 'http://localhost').searchParams;
+    body = { step: Number(q.get('step')), lang: q.get('lang') };
+  }
   const lang = body && body.lang === 'en' ? 'en' : 'ar';
   const step = body && Number.isInteger(body.step) ? body.step : -1;
   const text = TEXTS[lang][step];
   if (!text) return res.status(400).json({ error: 'step' });
 
   const cacheKey = lang + '-' + step;
-  if (cache.has(cacheKey)) return res.status(200).json(cache.get(cacheKey));
+  const send = payload => {
+    if (req.method === 'GET') {
+      res.setHeader('Content-Type', payload.mime);
+      res.setHeader('Cache-Control', 'public, s-maxage=31536000, stale-while-revalidate=86400');
+      return res.status(200).send(Buffer.from(payload.audio, 'base64'));
+    }
+    return res.status(200).json(payload);
+  };
+  if (cache.has(cacheKey)) return send(cache.get(cacheKey));
 
   const style = lang === 'en'
     ? 'Say this in a warm, cheerful, friendly young voice, natural pace, like a cute tour guide: '
@@ -112,13 +138,14 @@ module.exports = async (req, res) => {
         let audio = inline.data, outMime = mime || 'audio/wav';
         if (/pcm|L16/i.test(mime) || !/^audio\/(wav|mpeg|mp3|ogg)/i.test(mime)) {
           const rateMatch = mime.match(/rate=(\d+)/);
-          const wav = pcmToWav(Buffer.from(inline.data, 'base64'), rateMatch ? Number(rateMatch[1]) : 24000);
+          const ds = downsample16k(Buffer.from(inline.data, 'base64'), rateMatch ? Number(rateMatch[1]) : 24000);
+          const wav = pcmToWav(ds.pcm, ds.sampleRate);
           audio = wav.toString('base64');
           outMime = 'audio/wav';
         }
         const payload = { audio, mime: outMime, model };
         cache.set(cacheKey, payload);
-        return res.status(200).json(payload);
+        return send(payload);
       } catch {
         lastStatus = -1;
       } finally {
