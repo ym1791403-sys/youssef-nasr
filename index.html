@@ -1750,615 +1750,74 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 }
 @media(max-width:380px){.hero-bg,.hero-scrim{height:auto!important}}
 </style>
-<!-- YN talking water bubble tour: no text card, voice only -->
-<style id="yn-water-bubble-style">
-#ynBubbleWrap{position:fixed;z-index:9998;inset-inline-start:18px;bottom:max(18px,env(safe-area-inset-bottom));width:92px;height:92px;pointer-events:none;transition:transform .85s cubic-bezier(.2,.9,.25,1.25)}
-#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 128px))}
-[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 128px))}
-#ynBubbleWrap.side-c{transform:translateY(-34vh)}
-#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 128px),-34vh)}
-[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 128px),-34vh)}
-#ynBubble{pointer-events:auto;position:relative;width:92px;height:92px;border:2px solid rgba(224,242,254,.9);border-radius:50%;cursor:pointer;background:radial-gradient(circle at 30% 20%,#fff 0 6%,#bae6fd 16%,#7dd3fc 38%,#38bdf8 62%,#0284c7 100%);box-shadow:inset -14px -16px 28px rgba(3,105,161,.45),inset 10px 12px 22px rgba(255,255,255,.55),inset 0 -6px 14px rgba(125,211,252,.8),0 18px 40px rgba(14,165,233,.55),0 0 26px rgba(56,189,248,.35);animation:ynFloat 2.6s ease-in-out infinite}
-#ynBubble.hop{animation:ynHop .78s cubic-bezier(.2,.8,.3,1.2)}
-#ynBubble:before{content:"";position:absolute;left:16px;top:11px;width:24px;height:14px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.15));transform:rotate(-30deg);filter:blur(.3px);z-index:2}
-#ynBubble:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(125,211,252,.0);pointer-events:none}
-#ynBubble.talking:after{border-color:rgba(125,211,252,.55);animation:ynRing 1.15s ease-out infinite}
-@keyframes ynRing{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.28);opacity:0}}
-.ynEye{position:absolute;top:36px;width:11px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 22%,#0c4a6e 26%,#082f49 100%);box-shadow:0 1px 3px rgba(8,47,73,.45);z-index:3}
-.ynEye.a{right:28px}.ynEye.b{left:28px}
-#ynMouth{position:absolute;left:50%;margin-left:-8px;top:52px;width:16px;height:10px;transform:none;border-bottom:4px solid #075985;border-radius:0 0 20px 20px;transition:.12s;z-index:3}
-#ynBubble.talking #ynMouth{height:14px;width:12px;margin-left:-6px;background:#075985;border:0;border-radius:50%;animation:ynTalk .24s ease-in-out infinite alternate}
-#ynBadge{position:absolute;inset-inline-end:-3px;top:-3px;width:23px;height:23px;border-radius:50%;background:#0284c7;border:2px solid rgba(224,242,254,.9);box-shadow:0 5px 14px rgba(2,132,199,.5);display:grid;place-items:center}
-#ynBadge i{display:block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-inline-start:8px solid #fff;margin-inline-start:2px}
-#ynBubbleWrap.touring #ynBadge i{width:9px;height:10px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 3px,transparent 3px 6px,#fff 6px 9px)}
-@keyframes ynFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-@keyframes ynHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-64px) scale(.94,1.08) rotate(-7deg)}68%{transform:translateY(4px) scale(1.12,.86)}100%{transform:translateY(0) scale(1)}}
-@keyframes ynTalk{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
 
-#ynBubble.spin{animation:ynSpin .85s cubic-bezier(.2,.8,.3,1.2)}
-#ynBubble.wiggle{animation:ynWiggle .8s ease-in-out}
-#ynBubble.dance{animation:ynDance 1s ease-in-out}
-#ynBubble.wink .ynEye.a{transform:scaleY(.12)}
-.ynEye{transition:transform .15s}
-@keyframes ynSpin{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(180deg) translateY(-46px) scale(1.06)}100%{transform:rotate(360deg) translateY(0)}}
-@keyframes ynWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) translateY(-16px)}45%{transform:rotate(12deg)}70%{transform:rotate(-9deg) translateY(-10px)}}
-@keyframes ynDance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-30px) rotate(-10deg) scale(.95,1.07)}50%{transform:translateY(3px) scale(1.13,.85)}75%{transform:translateY(-22px) rotate(10deg)}}
-.ynSpark{position:absolute;pointer-events:none;font-size:15px;animation:ynSparkUp 1.25s ease-out forwards;z-index:2}
-@keyframes ynSparkUp{0%{opacity:0;transform:translateY(6px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-64px) scale(1.25) rotate(24deg)}}
-#project-request.ynGlow,.ynGlow{box-shadow:0 0 0 3px rgba(56,189,248,.85),0 0 44px rgba(56,189,248,.55)!important;transition:box-shadow .4s;border-radius:18px}
-
-#ynBubbleWrap.listening #ynBubble{animation:ynWiggle .8s ease-in-out infinite}
-#ynBubbleWrap.thinking #ynBubble{animation:ynDance 1s ease-in-out infinite}
-@keyframes ynMicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-.ynCheek{position:absolute;top:54px;width:14px;height:9px;border-radius:50%;background:radial-gradient(ellipse,rgba(251,113,133,.75),rgba(251,113,133,0) 72%);z-index:2}
-.ynCheek.a{right:14px}.ynCheek.b{left:14px}
-.ynDrop{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(186,230,253,.25) 62%,rgba(125,211,252,.05));border:1px solid rgba(255,255,255,.55);z-index:1;animation:ynRise 3.2s ease-in-out infinite}
-.ynDrop.d1{width:11px;height:11px;left:15px;bottom:16px}
-.ynDrop.d2{width:7px;height:7px;right:17px;bottom:24px;animation-delay:1.1s}
-.ynDrop.d3{width:5px;height:5px;left:34px;bottom:9px;animation-delay:2s}
-@keyframes ynRise{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-#ynBubble.ynWelcome{animation:ynWelcome 1.5s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes ynWelcome{0%{transform:scale(.3) translateY(46px);opacity:0}45%{transform:scale(1.16) translateY(-26px) rotate(-7deg);opacity:1}65%{transform:scale(.94,1.08) translateY(3px) rotate(6deg)}82%{transform:scale(1.06) translateY(-13px) rotate(-4deg)}100%{transform:scale(1) translateY(0) rotate(0)}}
-#ynBubbleWrap.invite #ynBadge{animation:ynMicPulse .75s ease-in-out infinite}
-#ynBubbleWrap.invite #ynBubble{box-shadow:inset -14px -16px 28px rgba(3,105,161,.45),inset 10px 12px 22px rgba(255,255,255,.55),0 18px 44px rgba(14,165,233,.7),0 0 0 0 rgba(56,189,248,.65);animation:ynInvite 1.15s ease-in-out infinite}
-@keyframes ynInvite{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-11px) scale(1.06)}}
-.ynTrail{position:fixed;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(125,211,252,.28) 60%,rgba(56,189,248,.08));border:1.5px solid rgba(186,230,253,.8);z-index:9997;animation:ynTrailUp 1.7s ease-out forwards}
-@keyframes ynTrailUp{0%{opacity:.95;transform:translate(0,0) scale(.6)}50%{opacity:.75;transform:translate(-14px,-46px) scale(1)}100%{opacity:0;transform:translate(8px,-96px) scale(1.25)}}
-#ynNameBox{pointer-events:auto;position:absolute;bottom:96px;inset-inline-start:0;width:218px;display:none;gap:6px;background:rgba(8,47,73,.88);border:1.5px solid rgba(125,211,252,.75);border-radius:18px;padding:9px;box-shadow:0 16px 38px rgba(2,132,199,.45);backdrop-filter:blur(8px);z-index:5}
-#ynNameBox.show{display:flex}
-#ynNameInput{flex:1;min-width:0;border:0;outline:0;border-radius:12px;padding:9px 11px;font:inherit;font-size:15px;background:#f0f9ff;color:#082f49}
-#ynNameGo,#ynNameSkip{border:0;cursor:pointer;border-radius:12px;padding:0 12px;font:inherit;font-weight:700}
-#ynNameGo{background:linear-gradient(145deg,#38bdf8,#2563eb);color:#fff}
-#ynNameSkip{background:transparent;color:#bae6fd;padding:0 4px}
-@media(max-width:640px){#ynNameBox{bottom:84px;width:205px}#ynBubbleWrap{inset-inline-start:12px;bottom:max(86px,calc(76px + env(safe-area-inset-bottom)));width:80px;height:80px}#ynBubble{width:80px;height:80px}.ynEye{top:31px}.ynEye.a{right:24px}.ynEye.b{left:24px}#ynMouth{top:45px}.ynCheek{top:47px}.ynCheek.a{right:11px}.ynCheek.b{left:11px}#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 104px))}[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 104px))}#ynBubbleWrap.side-c{transform:translateY(-28vh)}#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 104px),-28vh)}[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 104px),-28vh)}}
-@media(prefers-reduced-motion:reduce){#ynBubble,#ynBubble.talking #ynMouth,#ynBubble.talking:after{animation:none}#ynBubbleWrap{transition:none}}
+<!-- Milo (ميلو) AI guide bubble -->
+<style id="milo-style">
+#miloWrap{position:fixed;bottom:18px;inset-inline-end:18px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:'IBM Plex Sans Arabic',sans-serif}
+#miloWrap.travel{inset-inline-end:auto;bottom:auto;left:var(--mx);top:var(--my);transition:left .9s cubic-bezier(.4,1.4,.4,1),top .9s cubic-bezier(.4,1.4,.4,1)}
+#miloBubble{width:86px;height:86px;border:0;background:none;cursor:pointer;padding:0;filter:drop-shadow(0 10px 24px rgba(56,189,248,.45));animation:miloFloat 3.2s ease-in-out infinite}
+#miloBubble svg{width:100%;height:100%;overflow:visible}
+.milo-eye{transform-origin:center;animation:miloBlink 4.4s infinite}
+.milo-mouth{transform-origin:50px 62px;transition:transform .12s}
+#miloBubble.talking .milo-mouth{animation:miloTalk .28s ease-in-out infinite alternate}
+#miloBubble.laugh{animation:miloLaugh .45s ease-in-out 2}
+#miloBubble.listening{filter:drop-shadow(0 0 22px rgba(56,189,248,.95))}
+@keyframes miloFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes miloBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes miloTalk{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
+@keyframes miloLaugh{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) translateY(-5px)}75%{transform:rotate(7deg)}}
+#miloPanel{display:none;width:min(330px,calc(100vw - 28px));background:rgba(12,13,18,.94);border:1px solid rgba(56,189,248,.35);border-radius:20px;padding:14px;color:#f4f4f5;box-shadow:0 18px 50px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+#miloPanel.open{display:block}
+.milo-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.milo-head b{font-size:16px}.milo-head small{color:#a1a1aa}
+.milo-tools{margin-inline-start:auto;display:flex;gap:4px}
+.milo-tools button{background:rgba(255,255,255,.07);color:#f4f4f5;border:1px solid rgba(255,255,255,.14);border-radius:10px;width:32px;height:32px;cursor:pointer;font-size:14px}
+#miloSubs{min-height:44px;line-height:1.75;font-size:14.5px;background:rgba(56,189,248,.09);border-radius:14px;padding:10px 12px}
+#miloStart{width:100%;margin-top:10px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;border:0;border-radius:14px;padding:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.milo-row{display:flex;gap:7px;margin-top:10px}
+#miloInput{flex:1;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#fff;padding:10px 12px;font-family:inherit;font-size:14px}
+.milo-row button{background:rgba(56,189,248,.18);color:#fff;border:1px solid rgba(56,189,248,.45);border-radius:12px;padding:0 14px;cursor:pointer;font-family:inherit;font-weight:700}
+#miloMic.on{background:#dc2626;border-color:#dc2626}
+#miloRestore{position:fixed;bottom:18px;inset-inline-end:18px;z-index:9990;background:rgba(12,13,18,.92);color:#7dd3fc;border:1px solid rgba(56,189,248,.5);border-radius:999px;padding:9px 16px;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700}
+.milo-hl{outline:3px solid rgba(56,189,248,.9)!important;outline-offset:5px;border-radius:18px;transition:outline-color .4s}
+@media(max-width:699px){#miloBubble{width:72px;height:72px}#miloWrap{bottom:86px;inset-inline-end:12px}#miloRestore{bottom:86px}}
+@media(prefers-reduced-motion:reduce){#miloBubble,.milo-eye,#miloBubble.talking .milo-mouth,#miloBubble.laugh{animation:none!important}#miloWrap.travel{transition:none}}
 </style>
-<div id="ynBubbleWrap">
- <button id="ynBubble" type="button" aria-label="فقاعة المية: دوس عشان تبدأ أو توقف الجولة الصوتية">
-  <span class="ynDrop d1"></span><span class="ynDrop d2"></span><span class="ynDrop d3"></span><span class="ynCheek a"></span><span class="ynCheek b"></span><span class="ynEye a"></span><span class="ynEye b"></span><span id="ynMouth"></span>
-  <span id="ynBadge" aria-hidden="true"><i></i></span>
+<div id="miloWrap">
+ <div id="miloPanel" role="dialog" aria-label="ميلو مرشد الموقع">
+  <div class="milo-head"><b>ميلو</b><small>مرشدك في موقع يوسف</small>
+   <div class="milo-tools">
+    <button id="miloMute" type="button" aria-label="كتم الصوت">🔊</button>
+    <button id="miloMin" type="button" aria-label="تصغير">—</button>
+    <button id="miloClose" type="button" aria-label="إغلاق ميلو">✕</button>
+   </div>
+  </div>
+  <div id="miloSubs" aria-live="polite">أهلًا بيك! أنا ميلو، دوس ابدأ وأنا أعرّفك على يوسف وشغله.</div>
+  <button id="miloStart" type="button">ابدأ مع ميلو</button>
+  <div class="milo-row">
+   <button id="miloMic" type="button" aria-label="اتكلم مع ميلو">🎤</button>
+   <input id="miloInput" type="text" maxlength="400" placeholder="اكتب لميلو… وريني لقمة" aria-label="اكتب لميلو">
+   <button id="miloSend" type="button">يلا</button>
+  </div>
+ </div>
+ <button id="miloBubble" type="button" aria-label="ميلو، مرشد الموقع">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <defs><radialGradient id="miloG" cx="35%" cy="28%" r="80%">
+    <stop offset="0%" stop-color="#e0f2fe"/><stop offset="45%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#2563eb"/>
+   </radialGradient></defs>
+   <circle cx="50" cy="52" r="42" fill="url(#miloG)" opacity=".95"/>
+   <ellipse cx="34" cy="30" rx="13" ry="8" fill="#fff" opacity=".75" transform="rotate(-24 34 30)"/>
+   <circle cx="16" cy="18" r="5" fill="#bae6fd" opacity=".8"/><circle cx="86" cy="24" r="4" fill="#bae6fd" opacity=".7"/>
+   <g class="milo-eye"><circle cx="37" cy="50" r="5.2" fill="#0c1222"/><circle cx="38.8" cy="48.2" r="1.7" fill="#fff"/></g>
+   <g class="milo-eye"><circle cx="63" cy="50" r="5.2" fill="#0c1222"/><circle cx="64.8" cy="48.2" r="1.7" fill="#fff"/></g>
+   <ellipse cx="27" cy="62" rx="6" ry="3.6" fill="#fda4af" opacity=".85"/>
+   <ellipse cx="73" cy="62" rx="6" ry="3.6" fill="#fda4af" opacity=".85"/>
+   <path class="milo-mouth" d="M40 63 Q50 73 60 63 Q50 67 40 63Z" fill="#0c3a5e"/>
+  </svg>
  </button>
- <div id="ynNameBox"><input id="ynNameInput" type="text" placeholder="اسمك ايه؟" autocomplete="name" maxlength="30"><button id="ynNameGo" type="button">يلا</button><button id="ynNameSkip" type="button">تخطي</button></div>
 </div>
-<script id="yn-water-bubble-script">
-(function(){
- const wrap=document.getElementById('ynBubbleWrap'),bubble=document.getElementById('ynBubble');
- const steps=[
-  {id:'hero',side:'',ar:'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فرفوش، فقاعة المية بتاعة يوسف، وهاخدك في جولة حلوة أوريك كل حاجة هنا. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!',en:"Hello hello! Welcome to Youssef Nasr's website! I am Farfosh, Youssef's water bubble, and I will take you on a fun tour of everything here. Youssef builds websites and Telegram bots, from Fayoum, and you will love his work. Let's start!"},
-  {id:'about',side:'side-b',ar:'ده يوسف. بيحب البرمجة من تانية ثانوي، ودلوقتي في أولى حاسبات ومعلومات بجامعة وادي النيل. هنا هتلاقي نبذة عنه، وأرقام سريعة عن شغله.',en:'This is Youssef. He has loved programming since secondary school, and now studies Computers and Information at Nile Valley University. Here is a quick intro and numbers about his work.'},
-  {id:'journey',side:'side-c',ar:'دي رحلة يوسف، خطوة خطوة. من أول سطر كود كتبه، لأول مشاريع نشرها، لحد شركته أوبسيك كود، وشغل العملاء، والهاكثون.',en:"This is Youssef's journey, step by step: his first line of code, his first published projects, his company OPSYQCOD, client work, and the hackathon."},
-  {id:'services',side:'side-d',ar:'دي خدمات يوسف، اختار اللي يناسبك! مواقع شركات، ومتاجر إلكترونية، ولوحات تحكم وأنظمة، وبوتات تيليجرام، وكمان نشر ومتابعة بعد التسليم. لو عندك فكرة مشروع، كمّل معايا للآخر وهوصّلك لطلب المشروع على طول.',en:"These are Youssef's services, pick what fits you! Business websites, online stores, dashboards and systems, Telegram bots, plus publishing and follow-up after delivery. If you have a project idea, stay with me till the end and I will take you straight to the order form."},
-  {id:'projects',side:'side-b',ar:'وهنا الشغل الحقيقي، حداشر مشروع منشور! تقدر تبحث وتفلتر، وتدوس على أي مشروع تشوف صوره وتفاصيله ولينكه. ومشروعك إنت ممكن يكون المشروع اللي جاي هنا!',en:'Here is the real work: eleven published projects! Search, filter, and open any project to see its screenshots, details, and link. And your project could be the next one here!'},
-  {id:'experience',side:'side-c',ar:'الجزء ده عن خبرة يوسف. تأسيس أوبسيك كود، ومشروع بايت فورس في الهاكثون، وهواوي، ودراسته في حاسبات ومعلومات.',en:"This section is Youssef's experience: founding OPSYQCOD, the ByteForce hackathon project, Huawei ICT, and his Computer Science studies."},
-  {id:'steps',side:'side-d',ar:'دي طريقة الشغل مع يوسف. بنبدأ بالنقاش والتخطيط، وبعدين التصميم والبرمجة، لحد النشر والتسليم. كل خطوة واضحة من البداية.',en:'This is how working with Youssef goes: discussion and planning, then design and development, then publishing and delivery. Every step is clear from the start.'},
-  {id:'faq',side:'side-b',ar:'هنا إجابات سريعة على الأسئلة اللي بتتكرر قبل بداية أي مشروع، عشان تبقى عارف كل حاجة قبل ما تكلّم يوسف.',en:'Here are quick answers to common questions before starting a project, so everything is clear before you contact Youssef.'},
-  {id:'contact',side:'',ar:'وصلنا لآخر الجولة، ودي أهم خطوة! يلا املا فورم طلب المشروع اللي قدامك دي، اكتب اسمك وتفاصيل فكرتك، ودوس إرسال، ويوسف هيرد عليك على طول. مستنيك تبدأ مشروعك معاه!',en:'We reached the end of the tour, and this is the most important step! Fill in the project form in front of you, write your name and your idea, hit send, and Youssef will reply right away. He is waiting to start your project with you!'}
- ];
- let current=0,touring=false,started=false,finished=false,token=0,applied=false,loops=0;
- let visitorName='';try{visitorName=localStorage.getItem('ynVisitorName')||'';}catch(e){}
- let nameAsked=false,nameResolve=null,holdTour=false,boxMode='name',commandBusy=false;
- const audio=new Audio();audio.preload='auto';
- const cache=new Map();
- const lang=()=>document.documentElement.lang==='en'?'en':'ar';
- const funMoves=['hop','spin','wiggle','dance','hop','wink','spin','dance','wiggle'];
- function sparkles(n){
-  const icons=['💙','✨','🫧','💧','⭐'];
-  for(let j=0;j<(n||5);j++){
-   const sp=document.createElement('span');sp.className='ynSpark';sp.textContent=icons[j%icons.length];
-   sp.style.insetInlineStart=(6+Math.random()*46)+'px';sp.style.bottom=(38+Math.random()*22)+'px';
-   sp.style.animationDelay=(j*90)+'ms';wrap.appendChild(sp);setTimeout(()=>sp.remove(),1700);
-  }
- }
- function doFun(i){
-  bubble.classList.remove('hop','spin','wiggle','dance','wink');void bubble.offsetWidth;
-  bubble.classList.add(funMoves[i%funMoves.length]);
-  sparkles(i===steps.length-1?9:5);
-  setTimeout(()=>bubble.classList.remove('wink'),900);
- }
- function goApply(){
-  const form=document.getElementById('project-request');
-  if(form){form.scrollIntoView({behavior:'smooth',block:'center'});form.classList.add('ynGlow');sparkles(9);
-   setTimeout(()=>{const f=document.getElementById('fName');if(f)f.focus({preventScroll:true});},850);
-   setTimeout(()=>form.classList.remove('ynGlow'),7000);}
- }
- const wait=ms=>new Promise(r=>setTimeout(r,ms));
- function fetchVoice(i){
-  const k=lang()+'-'+i;
-  if(cache.has(k))return cache.get(k);
-  const p=fetch('/api/tts?step='+i+'&lang='+lang()+'&v=5')
-   .then(r=>r.ok?r.blob():null)
-   .then(b=>b?URL.createObjectURL(b):null)
-   .catch(()=>null)
-   .then(url=>{if(!url)cache.delete(k);return url;});
-  cache.set(k,p);return p;
- }
- // ONE voice only: every line comes from the server voice (Charon, adult
- // male). There is NO device-voice fallback anymore: that was the
- // bug, because each device picks its own voice (woman on one, child on
- // another) whenever the server voice was unavailable, so the bubble kept
- // changing person. If the server voice cannot be fetched right now the
- // bubble stays silent for that line and retries on the next step/loop.
- const textVoiceCache=new Map();
- async function fetchTextVoice(text){
-  const k=lang()+'|'+text;
-  if(textVoiceCache.has(k))return textVoiceCache.get(k);
-  for(let attempt=0;attempt<3;attempt++){
-   try{
-    const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,420),lang:lang()})});
-    if(r.ok){
-     const url=URL.createObjectURL(await r.blob());
-     textVoiceCache.set(k,url);
-     return url;
-    }
-   }catch(e){}
-   if(attempt<2)await wait(attempt===0?2500:6000);
-  }
-  return null;
- }
- async function playVoiceUrl(url,my){
-  audio.src=url;
-  try{await audio.play();}catch(e){return 'blocked';}
-  await new Promise(resolve=>{const end=()=>{cleanup();resolve();};const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};audio.addEventListener('ended',end);audio.addEventListener('pause',end);setTimeout(end,45000);});
-  return my===token?'done':'paused';
- }
- function fallbackSpeak(text,my){
-  // Silent pace only (see ONE voice note above): never speak with a device
-  // voice. The tour keeps moving and the server voice is retried next step.
-  return new Promise(resolve=>{
-   setTimeout(()=>resolve(my===token?'done':'paused'),Math.min(9000,Math.max(2600,text.length*55)));
-  });
- }
- function stepText(i){
-  const base=steps[i][lang()];
-  if(!visitorName)return base;
-  if(lang()==='en'){
-   if(i===0)return 'Nice to meet you, '+visitorName+'! Welcome to Youssef Nasr\'s website. I am Farfosh, Youssef\'s water bubble, and I will show you everything here, '+visitorName+'. Youssef builds websites and Telegram bots, from Fayoum. And if you want to see anything, tap me and tell me, and I will do it right away! Let\'s start!';
-   const pre=['Look, '+visitorName+', ','Now, '+visitorName+', ','And here, '+visitorName+', '];
-   return pre[i%pre.length]+base.charAt(0).toLowerCase()+base.slice(1);
-  }
-  if(i===0)return 'اتشرفت بيك يا '+visitorName+'! نورت موقع يوسف نصر. أنا فرفوش، فقاعة المية بتاعة يوسف، وهوريك كل حاجة هنا يا '+visitorName+'. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. ولو عايز تشوف أي حاجة، دوس عليا وقولي، وأنا أنفذ على طول! يلا بينا نبدأ!';
-  const pre=['بص يا '+visitorName+'، ','ودلوقتي يا '+visitorName+'، ','وهنا يا '+visitorName+'، '];
-  return pre[i%pre.length]+base;
- }
- async function speakText(text,my){
-  bubble.classList.add('talking');
-  const url=await fetchTextVoice(text);
-  if(my!==token){bubble.classList.remove('talking');return 'paused';}
-  if(url){
-   const r=await playVoiceUrl(url,my);
-   bubble.classList.remove('talking');
-   return r;
-  }
-  const r2=await fallbackSpeak(text,my);
-  bubble.classList.remove('talking');return r2;
- }
- function cleanName(words){
-  let w=(words||'').replace(/^(أنا|انا|اسمي|إسمي|اسمى|my name is|i am|i'm)\s+/i,'').trim();
-  w=w.replace(/[^\p{L}\s'-]/gu,'').trim().split(/\s+/).slice(0,2).join(' ');
-  return w.length>=2?w.slice(0,30):'';
- }
- function listenName(){
-  return new Promise(resolve=>{
-   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-   if(!SR){resolve('');return;}
-   const rec=new SR();rec.lang=lang()==='en'?'en-US':'ar-EG';rec.interimResults=false;rec.maxAlternatives=1;
-   let done=false;const fin=v=>{if(!done){done=true;wrap.classList.remove('listening');resolve(v);}};
-   wrap.classList.add('listening');sparkles(6);
-   rec.onresult=ev=>fin(cleanName(ev.results[0][0].transcript));
-   rec.onerror=()=>fin('');rec.onend=()=>fin('');
-   try{rec.start();}catch(e){fin('');}
-   setTimeout(()=>{try{rec.stop();}catch(e){}fin('');},7000);
-  });
- }
- function typeName(){
-  return new Promise(resolve=>{
-   const box=document.getElementById('ynNameBox'),inp=document.getElementById('ynNameInput');
-   boxMode='name';inp.value='';inp.placeholder=lang()==='en'?'Your name?':'اسمك ايه؟';
-   document.getElementById('ynNameSkip').textContent=lang()==='en'?'Skip':'تخطي';
-   box.classList.add('show');let done=false;nameResolve=v=>{if(done)return;done=true;box.classList.remove('show');resolve(v);};
-   setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},250);
-   // Never block the tour waiting for a tap: auto-continue on its own.
-   setTimeout(()=>{if(nameResolve)nameResolve(cleanName(inp.value));},7000);
-  });
- }
- async function askNameFlow(my){
-  if(visitorName||nameAsked)return 'done';
-  nameAsked=true;
-  const ask=lang()==='en'?"Hello hello! Welcome to Youssef Nasr's website! I am Farfosh, Youssef's water bubble. Before we start, introduce yourself! What is your name? Tell me, I am listening!":'أهلًا أهلًا! نورت موقع يوسف نصر! أنا فرفوش، فقاعة المية بتاعة يوسف. قبل ما نبدأ، عرفني بنفسك! اسمك ايه؟ قولي، أنا سامعك!';
-  doFun(0);
-  const r=await speakText(ask,my);
-  if(r==='blocked'){nameAsked=false;return 'done';} // keep moving on its own; ask again next loop once sound is unlocked
-  if(my!==token)return 'paused';
-  let name=await listenName();
-  if(my!==token)return 'paused';
-  if(!name)name=await typeName();
-  if(my!==token)return 'paused';
-  if(name){visitorName=name;try{localStorage.setItem('ynVisitorName',name);}catch(e){}
-   const f=document.getElementById('fName');if(f&&!f.value)f.value=name;
-   sparkles(10);doFun(3);}
-  return 'done';
- }
- async function speakStep(i,my){
-  const startedAt=Date.now();
-  if(visitorName&&i===0){const rr=await speakText(stepText(i),my);const minMs2=Math.min(10000,Math.max(4200,stepText(i).length*52));const rem2=minMs2-(Date.now()-startedAt);if(rem2>0&&my===token)await wait(rem2);return rr;}
-  bubble.classList.add('talking');
-  const url=await fetchVoice(i);
-  if(my!==token)return 'paused';
-  if(url){
-   audio.src=url;
-   try{await audio.play();}
-   catch(e){const minMs0=Math.min(10000,Math.max(4200,steps[i][lang()].length*52));const rem0=minMs0-(Date.now()-startedAt);if(rem0>0&&my===token)await wait(rem0);bubble.classList.remove('talking');return 'done';}
-   if(i+1<steps.length)fetchVoice(i+1);
-   await new Promise(resolve=>{
-     const end=()=>{cleanup();resolve();};
-     const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};
-     audio.addEventListener('ended',end);audio.addEventListener('pause',end);
-     setTimeout(end,45000);
-   });
-  }else{
-   await wait(3000);
-   const url2=my===token?await fetchVoice(i):null;
-   if(url2&&my===token){
-    audio.src=url2;
-    try{await audio.play();
-     await new Promise(resolve=>{const end=()=>{cleanup();resolve();};const cleanup=()=>{audio.removeEventListener('ended',end);audio.removeEventListener('pause',end);};audio.addEventListener('ended',end);audio.addEventListener('pause',end);setTimeout(end,45000);});
-    }catch(e){}
-   }else{
-    await fallbackSpeak(steps[i][lang()],my);
-   }
-  }
-  // Keep a calm tour pace even if voice playback ends early.
-  const minMs=Math.min(10000,Math.max(4200,steps[i][lang()].length*52));
-  const remain=minMs-(Date.now()-startedAt);
-  if(remain>0&&my===token)await wait(remain);
-  bubble.classList.remove('talking');
-  return my===token?'done':'paused';
- }
- async function tour(from){
-  if(touring)return;
-  touring=true;started=true;finished=false;wrap.classList.remove('invite');wrap.classList.add('touring');
-  const my=++token;
-  if(from===0){
-   await askNameFlow(my);
-   if(my!==token||!touring)return;
-  }
-  for(let i=from;i<steps.length;i++){
-   if(my!==token||!touring)break;
-   current=i;
-   wrap.className='touring '+steps[i].side;
-   doFun(i);
-   const el=document.getElementById(steps[i].id);
-   if(el&&i>0)el.scrollIntoView({behavior:'smooth',block:'start'});
-   await wait(i===0?350:1050);
-   if(my!==token||!touring)break;
-   // Fully automatic: even if the browser blocks sound before the first
-   // interaction, the bubble keeps moving and explaining step by step,
-   // retrying the voice at every step. No tap needed to continue.
-   await speakStep(i,my);
-   if(my!==token||!touring)break;
-   await wait(550);
-  }
-  if(my===token){touring=false;finished=true;wrap.classList.remove('touring');wrap.className='';bubble.classList.remove('talking');loops++;if(loops===1)goApply();setTimeout(()=>{if(!touring&&started&&!holdTour)tour(0);},4000);}
- }
- function pause(){
-  if(!touring)return;
-  token++;touring=false;wrap.classList.remove('touring');
-  try{audio.pause();}catch(e){}
-  bubble.classList.remove('talking');
- }
- document.getElementById('ynNameGo').addEventListener('click',e=>{e.stopPropagation();const v=document.getElementById('ynNameInput').value;if(boxMode==='command'){if(window.__ynCommand)window.__ynCommand(v);}else if(nameResolve)nameResolve(cleanName(v));});
- document.getElementById('ynNameSkip').addEventListener('click',e=>{e.stopPropagation();if(boxMode==='command'){document.getElementById('ynNameBox').classList.remove('show');boxMode='name';holdTour=false;applied=false;tour(current);}else if(nameResolve)nameResolve('');});
- document.getElementById('ynNameInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key!=='Enter')return;if(boxMode==='command'){if(window.__ynCommand)window.__ynCommand(e.target.value);}else if(nameResolve)nameResolve(cleanName(e.target.value));});
- document.getElementById('ynNameInput').addEventListener('pointerdown',e=>e.stopPropagation());
- bubble.addEventListener('click',e=>{
-   e.stopPropagation();
-   if(window.__ynListen)window.__ynListen();
- });
- // Welcome on entry: try right away; if the browser needs interaction,
- // the visitor's first tap/click/keypress anywhere starts it.
- const firstTouch=()=>{
-   // The tour already runs automatically; the visitor's first
-   // interaction anywhere also unlocks sound for the next steps.
-   if(!started&&!touring)tour(current);
- };
- addEventListener('pointerdown',firstTouch);
- addEventListener('touchstart',firstTouch,{passive:true});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)firstTouch();});
- addEventListener('keydown',e=>{
-   firstTouch();
- });
- // Manual scrolling pauses the tour so the visitor stays in control.
- new MutationObserver(()=>{if(touring){const c=current;pause();setTimeout(()=>tour(c),250);}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-
- // --- Full control: tell the bubble what to do and it does it ---
- // Tap the bubble, speak (or type) a command: open a project like LOKMA,
- // go to any section, filter/search projects, open FAQ/chat/form, fill the
- // order form, switch language, start the tour, and more. Anything the
- // local parser does not catch goes to the AI, which can also return an
- // action the bubble then executes on the site.
- const micBtn=document.getElementById('ynMic');
- const chatHistory=[];
- let listening=false,commandRec=null;
- const PROJECTS=[
-  {slug:'opsyqcod',name:'OPSYQCOD',url:'https://opsyqcod.online',aliases:['اوبسيك كود','اوبسيك','opsyqcod','شركه يوسف','شركته'],ar:'ده موقع شركة يوسف، أوبسيك كود. فيه خدمات المواقع والمتاجر والأنظمة وبوتات تيليجرام، وشغله المنشور وطريقة التواصل معاه. دوس زيارة الموقع الرسمي لو عايز تدخله نفسه.',en:"This is Youssef's company, OPSYQCOD: websites, stores, systems and Telegram bots, his published work and how to reach him."},
-  {slug:'byteforce',name:'ByteForce',url:'https://fixora-ai-omega.vercel.app',aliases:['بايت فورس','byteforce','فيكسورا','fixora','تشخيص اعطال','صيانه الاجهزه'],ar:'ده بايت فورس، منصة تشخيص أعطال وحجز صيانة في مراكز معتمدة في الفيوم، فيها أدلة إصلاح وتتبع طلب وشات مع المركز ومساعد ذكي بالعربي والإنجليزي، ودخل بيها هاكثون صناع المستقبل الرقمي.',en:'This is ByteForce: fault diagnosis and repair booking at approved centers in Fayoum, with repair guides, request tracking, center chat and a smart assistant. Youssef entered it in a hackathon.'},
-  {slug:'chicshop',name:'Chic Shop Galena',url:'https://shopgalena.vercel.app',aliases:['شيك شوب','جالينا','galena','chic shop','اكسسوارات'],ar:'ده شيك شوب جالينا، متجر إكسسوارات كامل: منتجات وسلة وطلبات وكوبونات وتتبع طلب وتقييمات وصفحة إدارة للمنتجات والطلبات.',en:'This is Chic Shop Galena, a full accessories store: products, cart, orders, coupons, order tracking, reviews and an admin page.'},
-  {slug:'lokma',name:'LOKMA',url:'https://lokma-two.vercel.app',aliases:['لقمه','lokma','مطابخ منزليه','منصه اكل','مشروع الاكل'],ar:'أيوه، دخلتك لقمة! دي منصة أكل للمطابخ المنزلية، يوسف هو اللي برمجها من الأول للآخر: العملاء يشوفوا المطابخ والأطباق ويطلبوا، وكل مطبخ يدير قائمته وطلباته، وبتتثبت على الموبايل كتطبيق ويب.',en:'Here is LOKMA! A home-cooked food platform Youssef programmed end to end: customers browse kitchens and dishes and order, each kitchen manages its menu and orders, and it installs on mobile as a web app.'},
-  {slug:'kayan',name:'Kayan City',url:'https://kayan-weld.vercel.app',aliases:['كيان سيتي','كيان','kayan','عقارات','شقق ومحلات'],ar:'ده كيان سيتي، موقع عقارات لعرض الشقق والمحلات بالصور والفيديو، مع حجز معاينة ولوحة إدارة كاملة للوحدات والطلبات وبيانات حية.',en:'This is Kayan City, a real-estate site showing apartments and shops with photos and video, viewing bookings, a full admin panel and live data.'},
-  {slug:'athar',name:'ATHAR Academy',url:'https://atharacademy.vercel.app',aliases:['اثر اكاديمي','اثر','athar','اكاديميه كورسات'],ar:'ده أثر أكاديمي، موقع أكاديمية كورسات بكروت كورسات واضحة وحجز حصة تجريبية مجانية وتصميم سريع على الموبايل.',en:'This is ATHAR Academy, a courses academy site with clear course cards and free trial lesson booking.'},
-  {slug:'kunooz',name:'Kunooz Makkah',url:'https://kunoozmakkah.vercel.app',aliases:['كنوز مكه','كنوز','kunooz','منتجات طبيعيه'],ar:'ده كنوز مكة، متجر منتجات طبيعية بتصنيفات واضحة وطريقة طلب بسيطة من الموبايل.',en:'This is Kunooz Makkah, a natural products store with clear categories and simple mobile ordering.'},
-  {slug:'jooprep',name:'JooPrep',url:'https://jooprep.vercel.app',aliases:['جو بريب','jooprep','استعداد للامتحانات','مذاكره الطلبه'],ar:'ده جو بريب، موقع يساعد الطلبة يستعدوا للامتحانات ويراجعوا دروسهم بشكل منظم.',en:'This is JooPrep, a site that helps students prepare for exams and review their lessons.'},
-  {slug:'sanab',name:'SANAB',url:'https://sanab-delta.vercel.app',aliases:['ساناب','sanab','زراعه ذكيه','مشروع الزراعه'],ar:'ده ساناب، موقع مشروع زراعة ذكية بيشرح ازاي التقنية تساعد المزارعين.',en:'This is SANAB, a smart agriculture project site showing how technology helps farmers.'},
-  {slug:'ahlam',name:'Ahlam Store',url:'https://ahlam-store.vercel.app',aliases:['احلام ستور','احلام','ahlam'],ar:'ده أحلام ستور، متجر إلكتروني بمنتجات بصور واضحة وطلب سهل من الموبايل أو الكمبيوتر.',en:'This is Ahlam Store, an online store with clear product photos and easy ordering.'},
-  {slug:'alideab',name:'Ali Deab Law',url:'https://ali-deab.vercel.app',aliases:['علي دياب','alideab','ali deab','مكتب محاماه','المحامي'],ar:'ده موقع مكتب علي دياب للمحاماة، بيعرض خدمات المكتب وبيانات التواصل بتصميم رسمي ومرتب.',en:'This is the Ali Deab law firm website, showing its services and contact details.'}
- ];
- const SECTIONS=[
-  {id:'hero',aliases:['اول الموقع','البدايه','الرئيسيه','home'],ar:'رجعتك لأول الموقع. ده يوسف نصر، مطور مواقع وبوتات تيليجرام من الفيوم.',en:'Back to the top. This is Youssef Nasr, web and Telegram bot developer from Fayoum.'},
-  {id:'about',aliases:['نبذه','عن يوسف','مين يوسف','عرفني بيوسف','about'],ar:'دي نبذة عن يوسف. بيحب البرمجة من تانية ثانوي، وفي أولى حاسبات ومعلومات بجامعة وادي النيل، وعنده حداشر مشروع منشور.',en:'This is about Youssef: programming since secondary school, Computers and Information at Nile Valley University, eleven published projects.'},
-  {id:'journey',aliases:['رحله','رحلته','قصته','journey'],ar:'دي رحلة يوسف خطوة خطوة، من أول سطر كود لشركته وشغل العملاء والهاكثون.',en:"This is Youssef's journey, from his first line of code to his company, client work and the hackathon."},
-  {id:'services',aliases:['خدمات','خدمه','بيقدم ايه','services'],ar:'دي خدمات يوسف: مواقع شركات، متاجر إلكترونية، لوحات تحكم وأنظمة، بوتات تيليجرام، ونشر ومتابعة بعد التسليم. اختار اللي يناسبك وقولي أطلب مشروع عشان أوصلك للفورم.',en:"These are Youssef's services: business websites, online stores, dashboards and systems, Telegram bots, publishing and follow-up."},
-  {id:'projects',aliases:['مشاريع','شغله','اعماله','projects','كل الشغل'],ar:'دي مشاريع يوسف، حداشر مشروع منشور. قولي اسم أي مشروع زي لقمة أو كيان وأنا أدخلك عليه وأشرحهولك.',en:'These are Youssef\u2019s eleven published projects. Tell me any project name, like LOKMA or Kayan, and I will open and explain it.'},
-  {id:'experience',aliases:['خبره','خبرته','experience'],ar:'دي خبرة يوسف: تأسيس أوبسيك كود، بايت فورس في الهاكثون، هواوي، ودراسته في حاسبات ومعلومات.',en:"This is Youssef's experience: OPSYQCOD, ByteForce at the hackathon, Huawei ICT, and his studies."},
-  {id:'steps',aliases:['اليه العمل','طريقه الشغل','ازاي بيشتغل','خطوات الشغل','process'],ar:'دي آلية العمل مع يوسف: نقاش وتخطيط، تصميم، برمجة، وبعدين نشر وتسليم ومتابعة.',en:'This is how working with Youssef goes: planning, design, development, then publishing, delivery and follow-up.'},
-  {id:'faq',aliases:['اسئله شائعه','اسئله','faq'],ar:'دي الأسئلة الشائعة قبل بداية أي مشروع. اسألني عن السعر أو المدة وأنا أفتحلك إجابتها.',en:'These are the common questions before starting a project. Ask me about price or timing and I will open the answer.'},
-  {id:'contact',aliases:['تواصل','اتصل بيوسف','contact'],ar:'ده جزء التواصل. تقدر تكلم يوسف واتساب أو تملا فورم طلب المشروع، وقولي أفتح واتساب لو عايز.',en:'This is the contact section. Message Youssef on WhatsApp or fill the project form.'}
- ];
- function norm(t){
-  return String(t||'').toLowerCase()
-   .replace(/[\u064B-\u0652\u0640]/g,'')
-   .replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
-   .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-   .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
- }
- function has(t,arr){return arr.some(a=>t.includes(norm(a)));}
- function glowEl(el){if(!el)return;el.classList.add('ynGlow');setTimeout(()=>el.classList.remove('ynGlow'),4500);}
- function goSection(id){
-  const detail=document.getElementById('pDetail');
-  const scroll=()=>{const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});glowEl(el);}};
-  if(detail&&detail.classList.contains('open')){location.hash='projects';setTimeout(scroll,350);}
-  else scroll();
- }
- function openProject(p){
-  holdTour=true;pause();
-  if(location.hash!=='#project/'+p.slug)location.hash='project/'+p.slug;
-  else{const d=document.getElementById('pDetail');if(d&&!d.classList.contains('open'))location.hash='project/'+p.slug;}
-  wrap.className='side-b';doFun(4);sparkles(9);
-  setTimeout(()=>{scrollTo({top:0,behavior:'smooth'});glowEl(document.getElementById('dImg'));},120);
-  return (visitorName&&lang()!=='en'?'بص يا '+visitorName+'، ':'')+p[lang()];
- }
- function execAction(action){
-  const parts=String(action||'').split(':');const kind=parts[0],arg=parts.slice(1).join(':');
-  const en=lang()==='en';
-  if(kind==='open_project'){const p=PROJECTS.find(x=>x.slug===arg);if(p)return openProject(p);}
-  if(kind==='visit_project'){const p=PROJECTS.find(x=>x.slug===arg)||PROJECTS.find(x=>location.hash==='#project/'+x.slug);
-   if(p){const w=open(p.url,'_blank');if(w)return en?'Opening the official '+p.name+' site in a new tab.':'بفتحلك موقع '+p.name+' الرسمي في تاب جديد.';
-    openProject(p);setTimeout(()=>glowEl(document.getElementById('dVisit')),400);
-    return en?'Here is '+p.name+'. Tap Visit the official site to enter it.':'ده '+p.name+'، دوس زيارة الموقع الرسمي عشان تدخله نفسه.';}}
-  if(kind==='go_section'){const s=SECTIONS.find(x=>x.id===arg);if(s){holdTour=true;pause();goSection(s.id);doFun(2);return s[lang()];}}
-  if(kind==='go_form'){holdTour=true;pause();goSection('contact');setTimeout(goApply,450);
-   return en?'Here is the project form. Write your name and your idea, or tell me them and I will fill it for you.':'دي فورم طلب المشروع. اكتب اسمك وفكرتك، أو قولهوملي وأنا أملاهالك، وبعدين دوس إرسال ويوسف هيرد عليك.';}
-  if(kind==='tour'){holdTour=false;applied=false;setTimeout(()=>tour(0),60);return '';}
-  if(kind==='stop'){holdTour=true;pause();return en?'Okay, I will be quiet. Tap me whenever you need me.':'حاضر، هسكت. دوس عليا في أي وقت تحتاجني.';}
-  if(kind==='filter'){holdTour=true;pause();goSection('projects');
-   setTimeout(()=>{const b=document.querySelector('#filters button[data-f="'+arg+'"]');if(b)b.click();},380);
-   const names={all:en?'all eleven projects':'كل المشاريع الحداشر',platform:en?'platforms and systems':'المنصات والأنظمة',store:en?'the stores':'المتاجر',site:en?'business and education sites':'مواقع الأعمال والتعليم'};
-   return (en?'Showing you ':'بوريك ')+(names[arg]||names.all)+'.';}
-  if(kind==='search'){holdTour=true;pause();goSection('projects');
-   const inp=document.getElementById('pSearch');if(inp){inp.value=arg;inp.dispatchEvent(new Event('input',{bubbles:true}));}
-   const n=document.querySelectorAll('.pcard:not(.hide)').length;
-   return en?('I searched for '+arg+' and found '+n+' project'+(n===1?'':'s')+'.'):('دورت على '+arg+' ولقيت '+n+' مشروع قدامك.');}
-  if(kind==='faq'){holdTour=true;pause();goSection('faq');
-   const items=document.querySelectorAll('.faqitem');const it=items[+arg];
-   if(it){setTimeout(()=>{if(!it.classList.contains('open'))it.querySelector('button').click();it.scrollIntoView({behavior:'smooth',block:'center'});glowEl(it);},420);
-    const ans=it.querySelector('.ans');if(ans)return ans.textContent.trim().slice(0,280);}}
-  if(kind==='open_whatsapp'){const w=open('https://wa.me/201095046646','_blank');
-   return w?(en?'Opening WhatsApp so you can talk to Youssef.':'بفتحلك واتساب عشان تكلم يوسف على طول.'):(en?'Tap the WhatsApp card in the contact section.':'دوس كارت واتساب في جزء التواصل.');}
-  if(kind==='open_linkedin'){open('https://www.linkedin.com/in/youssef-nasr-a09212442/','_blank');return en?'Opening Youssef on LinkedIn.':'بفتحلك لينكدإن يوسف.';}
-  if(kind==='open_github'){open('https://github.com/ym1791403-sys','_blank');return en?'Opening Youssef on GitHub.':'بفتحلك جيت هاب يوسف.';}
-  if(kind==='open_chat'){const b=document.getElementById('ynChatBtn'),c=document.getElementById('ynChat');
-   if(b&&c&&!c.classList.contains('open'))b.click();
-   return en?'I opened the chat with Youssef\u2019s assistant.':'فتحتلك الشات مع مساعد يوسف، اسأله أي حاجة.';}
-  if(kind==='close_chat'){const b=document.getElementById('ynChatClose');if(b)b.click();return en?'Chat closed.':'قفلت الشات.';}
-  if(kind==='lang'){const want=arg==='en'?'en':'ar';
-   if(lang()!==want){const b=document.getElementById('langBtn');if(b)b.click();}
-   return want==='en'?'Done! The site is in English now. Tap me and tell me what to show you.':'تمام! الموقع بقى بالعربي. دوس عليا وقولي أوريك ايه.';}
-  if(kind==='back'){holdTour=true;pause();
-   if(location.hash.startsWith('#project/')){location.hash='projects';setTimeout(()=>goSection('projects'),300);
-    return en?'Back to all projects. Tell me another project name.':'رجعتك لكل المشاريع. قولي اسم مشروع تاني أدخلك عليه.';}
-   scrollTo({top:0,behavior:'smooth'});return en?'Back to the top.':'رجعتك لأول الموقع.';}
-  if(kind==='next_project'||kind==='prev_project'){
-   const cur=PROJECTS.findIndex(x=>location.hash==='#project/'+x.slug);
-   const i=cur<0?0:(cur+(kind==='next_project'?1:PROJECTS.length-1))%PROJECTS.length;
-   return openProject(PROJECTS[i]);}
-  if(kind==='photo'){const f=document.querySelector('#dGal figure[data-src$="-'+(arg==='m'?'m':'d')+'"]');
-   if(f){f.click();return arg==='m'?(en?'Here is the mobile view.':'دي صورة المشروع على الموبايل.'):(en?'Here is the desktop view.':'دي صورة المشروع على الكمبيوتر.');}
-   return en?'Open a project first, then ask me for its photos.':'افتح مشروع الأول وقولي أوريك صوره.';}
-  if(kind==='scroll'){holdTour=true;pause();
-   if(arg==='down')scrollBy({top:innerHeight*.8,behavior:'smooth'});
-   else if(arg==='up')scrollBy({top:-innerHeight*.8,behavior:'smooth'});
-   else if(arg==='bottom')scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
-   else scrollTo({top:0,behavior:'smooth'});
-   return en?'Done!':'حاضر، عملتها!';}
-  if(kind==='legal'){const b=document.querySelector('[data-legal="'+arg+'"]');if(b)b.click();
-   return arg==='privacy'?(en?'Here is the privacy policy.':'دي سياسة الخصوصية.'):(en?'Here are the terms of use.':'دي شروط الاستخدام.');}
-  if(kind==='menu'){const b=document.getElementById('menuBtn');if(b)b.click();return en?'Menu open.':'فتحتلك القائمة.';}
-  if(kind==='fill'){const eq=arg.indexOf('=');if(eq>0){const id=arg.slice(0,eq),val=arg.slice(eq+1);
-    const f=document.getElementById(id);if(f){f.value=val;goSection('contact');setTimeout(()=>{glowEl(document.getElementById('project-request'));f.focus({preventScroll:true});},500);
-     return en?'Filled it in the form for you.':'كتبتها في الفورم، بص عليها وكمل الباقي.';}}}
-  if(kind==='send'){const name=(document.getElementById('fName')||{}).value||'',msg=(document.getElementById('fMsg')||{}).value||'';
-   if(name.trim()&&msg.trim()){document.getElementById('sendBtn').click();
-    return en?'Opening WhatsApp with your message ready to send to Youssef.':'بفتح واتساب ورسالتك جاهزة، دوس إرسال هناك ويوسف هيرد عليك.';}
-   goSection('contact');setTimeout(goApply,450);
-   return en?'Write your name and project details first, or tell me them.':'اكتب اسمك وتفاصيل مشروعك الأول، أو قولهوملي وأنا أكتبهم.';}
-  if(kind==='help'){return en?'Tell me things like: show me LOKMA, go to services, take me on a tour, show the stores, open WhatsApp, or order a project. I control the whole site!':'قولي حاجات زي: وريني لقمة، ادخل على الخدمات، خدني جولة، وريني المتاجر، افتح واتساب، أو اطلب مشروع. أنا بتحكم في الموقع كله!';}
-  return null;
- }
- function parseCommand(words){
-  const raw=String(words||'').trim();const t=norm(raw);if(!t)return null;
-  const en=lang()==='en';
-  // Tour / stop first: "خدني جولة في الموقع"
-  if(has(t,['جوله','فرجني على الموقع','فرجني الموقع','عرفني على الموقع','وريني الموقع كله','tour','show me around','take me on a tour']))return 'tour';
-  if(has(t,['اسكت','وقف الكلام','اقف','بس كده','stop talking','be quiet']))return 'stop';
-  if(has(t,['تقدر تعمل ايه','بتعمل ايه','ساعدني','الاوامر','what can you do','help me']))return 'help';
-  // Fill the order form by voice
-  let m=raw.match(/(?:اسمي|انا اسمي|my name is)\s+(.+)/i);
-  if(m&&has(t,['اكتب','املى','سجل','اسمي']))return 'fill:fName='+cleanName(m[1]);
-  m=raw.match(/(?:رقمي|تليفوني|رقم الواتساب|my number is|my phone is)\s*[:]?([0-9٠-٩\s+-]{7,})/i);
-  if(m)return 'fill:fPhone='+norm(m[1]).replace(/\s/g,'');
-  m=raw.match(/(?:ايميلي|بريدي|my email is)\s*[:]?(\S+@\S+)/i);
-  if(m)return 'fill:fEmail='+m[1];
-  m=raw.match(/(?:رسالتي|تفاصيل مشروعي|مشروعي عباره عن|عايز اعمل|عاوز اعمل|i want to build|my project is)\s*[:]?(.{4,})/i);
-  if(m&&has(t,['اكتب','رسالتي','تفاصيل','عباره']))return 'fill:fMsg='+m[1].trim().slice(0,300);
-  if(has(t,['ابعت الرساله','ارسل الرساله','ابعت الطلب','ارسل الطلب','send the form','send it']))return 'send';
-  // Order a project / make me something -> form
-  if(has(t,['اطلب مشروع','طلب مشروع','ابعت مشروعي','عايز مشروع','عاوز مشروع','اعملي موقع','اعملي متجر','اعملي بوت','اعملي نظام','اعمل لي موقع','اعمل لي متجر','order a project','i want a website','i want a store','build me']))return 'go_form';
-  if(has(t,['فورم','نموذج الطلب','form']))return 'go_form';
-  // External / chat / language
-  if(has(t,['واتساب','whatsapp']))return 'open_whatsapp';
-  if(has(t,['لينكد','linkedin']))return 'open_linkedin';
-  if(has(t,['جيت هاب','github']))return 'open_github';
-  if(has(t,['اقفل الشات','close the chat']))return 'close_chat';
-  if(has(t,['افتح الشات','كلم المساعد','open the chat','open chat']))return 'open_chat';
-  if(has(t,['انجليزي','english'])&&has(t,['حول','خلي','افتح','english','انجليزي']))return 'lang:en';
-  if(has(t,['بالعربي','arabic'])&&has(t,['حول','خلي','رجع','arabic','بالعربي']))return 'lang:ar';
-  if(has(t,['خصوصيه','privacy']))return 'legal:privacy';
-  if(has(t,['شروط الاستخدام','terms']))return 'legal:terms';
-  if(has(t,['القائمه','المنيو','menu']))return 'menu';
-  // Project navigation
-  if(has(t,['المشروع اللي بعده','المشروع التالي','next project']))return 'next_project';
-  if(has(t,['المشروع اللي قبله','المشروع السابق','previous project']))return 'prev_project';
-  if(has(t,['صوره الموبايل','شكل الموبايل','mobile view','mobile photo']))return 'photo:m';
-  if(has(t,['صوره الكمبيوتر','شكل الكمبيوتر','desktop view','desktop photo']))return 'photo:d';
-  if(has(t,['ارجع','رجوع','go back','back to projects']))return 'back';
-  // A named project: "ادخل على لقمة" / "وريني مشروع لقمة" / "كلمني عن كيان"
-  let best=null,bestLen=0;
-  PROJECTS.forEach(p=>p.aliases.forEach(a=>{const na=norm(a);if(na&&t.includes(na)&&na.length>bestLen){best=p;bestLen=na.length;}}));
-  if(best){
-   if(has(t,['الموقع الرسمي','موقعه نفسه','افتح موقعه','زور موقعه','visit','official site']))return 'visit_project:'+best.slug;
-   return 'open_project:'+best.slug;
-  }
-  if(has(t,['الموقع الرسمي','visit the site','official site']))return 'visit_project:';
-  // Search / filter projects
-  m=raw.match(/(?:ابحث عن|دور على|دور علي|search for)\s+(.+)/i);
-  if(m)return 'search:'+m[1].trim().slice(0,40);
-  if(has(t,['متاجر','المتاجر','stores','shops'])&&has(t,['وريني','شوف','فلتر','اعرض','show','متاجر']))return 'filter:store';
-  if(has(t,['منصات','انظمه','platforms','systems']))return 'filter:platform';
-  if(has(t,['مواقع اعمال','مواقع تعليم','business sites']))return 'filter:site';
-  if(has(t,['كل المشاريع','الكل','all projects']))return 'filter:all';
-  // FAQ answers
-  if(has(t,['بكام','السعر','تكلفه','price','cost']))return 'faq:2';
-  if(has(t,['بياخد وقت','المده','قد ايه وقت','how long']))return 'faq:1';
-  if(has(t,['عن بعد','remote'])&&has(t,['بيشتغل','تشتغل','عن بعد','remote']))return 'faq:0';
-  if(has(t,['بعد التسليم','متابعه بعد','after delivery']))return 'faq:4';
-  // Go to a section: "ادخل على جزء الخدمات"
-  let bs=null,bl=0;
-  SECTIONS.forEach(s=>s.aliases.forEach(a=>{const na=norm(a);if(na&&t.includes(na)&&na.length>bl){bs=s;bl=na.length;}}));
-  if(bs)return 'go_section:'+bs.id;
-  if(has(t,['انزل تحت','انزل','scroll down']))return 'scroll:down';
-  if(has(t,['اطلع فوق','اطلع','scroll up']))return 'scroll:up';
-  if(has(t,['اخر الموقع','نهايه الموقع','bottom']))return 'scroll:bottom';
-  return null;
- }
- async function speakReply(text){
-  if(!text)return;
-  bubble.classList.add('talking');sparkles(6);
-  const url=await fetchTextVoice(text.slice(0,320));
-  if(url)await playVoiceUrl(url,token);
-  else await fallbackSpeak(text,token);
-  bubble.classList.remove('talking');
- }
- async function askBubble(words){
-  wrap.classList.add('thinking');doFun(3);
-  try{
-   const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:words,lang:lang(),mode:'bubble',history:chatHistory})});
-   const d=r.ok?await r.json():null;
-   const reply=(d&&d.reply)||(lang()==='en'?"Haha, my brain made a bubble! Tell me: show me LOKMA, go to services, or take me on a tour!":"هههه دماغي عملت فقاعة! قولي: وريني لقمة، ادخل على الخدمات، أو خدني جولة!");
-   chatHistory.push({role:'user',text:words},{role:'model',text:reply});
-   if(chatHistory.length>8)chatHistory.splice(0,chatHistory.length-8);
-   wrap.classList.remove('thinking');
-   let spoken=reply;
-   if(d&&d.action){const done=execAction(d.action);if(done&&d.action.startsWith('open_project'))spoken=done;}
-   await speakReply(spoken);
-   sparkles(9);
-  }catch(e){
-   wrap.classList.remove('thinking');
-   await speakReply(lang()==='en'?'Oops, I could not hear that well. Try again!':'أوبس، مسمعتش كويس. جرّب تاني!');
-  }
- }
- async function handleCommand(words){
-  const w=String(words||'').trim();if(!w||commandBusy)return;
-  commandBusy=true;
-  const box=document.getElementById('ynNameBox');box.classList.remove('show');boxMode='name';
-  pause();holdTour=true;started=true;
-  try{
-   const action=parseCommand(w);
-   if(action){
-    const spoken=execAction(action);
-    if(spoken)await speakReply(spoken);
-   }else{
-    await askBubble(w);
-   }
-  }finally{commandBusy=false;}
- }
- function showCommandBox(){
-  boxMode='command';
-  const box=document.getElementById('ynNameBox'),inp=document.getElementById('ynNameInput');
-  inp.value='';inp.placeholder=lang()==='en'?'Tell me: show me LOKMA…':'قولي: وريني لقمة…';
-  document.getElementById('ynNameSkip').textContent=lang()==='en'?'Tour':'جولة';
-  document.getElementById('ynNameGo').textContent=lang()==='en'?'Go':'يلا';
-  box.classList.add('show');
- }
- function listenCommand(){
-  if(listening||commandBusy)return;
-  pause();holdTour=true;started=true;finished=false;
-  showCommandBox();doFun(1);sparkles(6);
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){
-   const inp=document.getElementById('ynNameInput');
-   inp.placeholder=lang()==='en'?'Type: show me LOKMA':'اكتب: وريني لقمة';
-   setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},200);
-   return;
-  }
-  const rec=new SR();commandRec=rec;
-  rec.lang=lang()==='en'?'en-US':'ar-EG';rec.interimResults=true;rec.maxAlternatives=1;
-  listening=true;wrap.classList.add('listening');
-  let finalText='';
-  rec.onresult=ev=>{
-   let interim='';
-   for(let i=ev.resultIndex;i<ev.results.length;i++){
-    if(ev.results[i].isFinal)finalText+=ev.results[i][0].transcript;
-    else interim+=ev.results[i][0].transcript;
-   }
-   const inp=document.getElementById('ynNameInput');
-   inp.value=(finalText||interim).trim();
-   if(finalText.trim()){try{rec.stop();}catch(e){}}
-  };
-  rec.onerror=()=>{listening=false;wrap.classList.remove('listening');};
-  rec.onend=()=>{
-   listening=false;wrap.classList.remove('listening');
-   if(finalText.trim())handleCommand(finalText.trim());
-  };
-  try{rec.start();}catch(err){listening=false;wrap.classList.remove('listening');}
-  setTimeout(()=>{if(listening){try{rec.stop();}catch(e){}}},10000);
- }
- window.__ynCommand=handleCommand;
- window.__ynListen=listenCommand;
- window.ynBubbleControl={command:handleCommand,listen:listenCommand,exec:execAction,
-  tour:()=>{holdTour=false;tour(0);},parse:parseCommand};
- setInterval(()=>{if(!touring&&started)doFun(Math.floor(Math.random()*steps.length));},8000);
- function trailBubble(){
-  const r=bubble.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  const b=document.createElement('span');b.className='ynTrail';
-  const sz=7+Math.random()*13;b.style.width=sz+'px';b.style.height=sz+'px';
-  b.style.left=(r.left+Math.random()*22)+'px';b.style.top=(r.top+r.height*.45+Math.random()*18)+'px';
-  document.body.appendChild(b);setTimeout(()=>b.remove(),1750);
- }
- setInterval(()=>{if(touring){trailBubble();if(Math.random()<.6)setTimeout(trailBubble,160);}},340);
- fetchVoice(0);
- bubble.classList.add('ynWelcome');sparkles(9);
- setTimeout(()=>bubble.classList.remove('ynWelcome'),1600);
- setTimeout(()=>{if(!started)tour(0);},650);
-})();
-</script>
+<button id="miloRestore" type="button" hidden>ميلو</button>
+<script src="milo-knowledge.js"></script>
+<script src="milo.js"></script>
 </body>
 </html>
