@@ -74,7 +74,8 @@ module.exports = async (req, res) => {
             systemInstruction: { parts: [{ text: FACTS + (lang === 'en'
               ? '\nReply in English.'
               : '\nReply in simple Egyptian Arabic (عامية مصرية بسيطة).') + (bubbleMode
-              ? '\nYou ARE the playful water bubble on the site, speaking out loud to a visitor. Be extra funny and cheerful, joke and laugh naturally (write a short هههه or haha sometimes), keep replies VERY SHORT for speaking (1-2 sentences, under 180 characters, NEVER write any URL, link, domain or phone number, no lists), help the visitor, answer about Youssef, and warmly encourage them to order a project from Youssef and fill the project form when it fits. Never be pushy or rude.'
+              ? '\nYou ARE the playful water bubble on the site, speaking out loud to a visitor, and you CONTROL the whole site. Be extra funny and cheerful, joke and laugh naturally (write a short هههه or haha sometimes), keep replies VERY SHORT for speaking (1-2 sentences, under 180 characters, NEVER write any URL, link, domain or phone number, no lists), help the visitor, answer about Youssef, and warmly encourage them to order a project from Youssef and fill the project form when it fits. Never be pushy or rude.' +
+                '\nSITE CONTROL: when the visitor asks you to show, open, enter or go to anything, or to do something on the site, end your reply with exactly one hidden tag [[ACTION:...]] and the site will execute it. Allowed actions: open_project:opsyqcod|byteforce|chicshop|lokma|kayan|athar|kunooz|jooprep|sanab|ahlam|alideab (LOKMA=لقمة food, kayan=real estate, chicshop=accessories store, byteforce=repair), visit_project:<same slug>, go_section:hero|about|journey|services|projects|experience|steps|faq|contact, go_form (order a project), tour (take me on a tour), stop, filter:all|platform|store|site, faq:0|1|2|3|4 (0 remote,1 duration,2 price,3 store/bot,4 after delivery), open_whatsapp, open_linkedin, open_github, open_chat, close_chat, lang:en, lang:ar, back, next_project, prev_project, scroll:down|up|top|bottom, help. Example: visitor says ادخل على مشروع الاكل -> reply briefly then [[ACTION:open_project:lokma]]. Only add a tag when they actually ask for an action; never mention the tag.'
               : '') }] },
             contents,
             generationConfig: { temperature: 0.9, maxOutputTokens: bubbleMode ? 220 : 700 }
@@ -86,7 +87,16 @@ module.exports = async (req, res) => {
       const reply = (((data.candidates || [])[0] || {}).content || {}).parts
         ?.map(p => p.text || '').join('').trim();
       if (!reply) { lastStatus = 200; lastModel = model; continue; }
-      return res.status(200).json({ reply: reply.slice(0, 2000), model });
+      let action = null;
+      let cleanReply = reply;
+      if (bubbleMode) {
+        const m = reply.match(/\[\[ACTION:([a-z_]+(?::[a-z0-9_-]+)?)\]\]/i);
+        const allowed = /^(open_project|visit_project):(opsyqcod|byteforce|chicshop|lokma|kayan|athar|kunooz|jooprep|sanab|ahlam|alideab)$|^go_section:(hero|about|journey|services|projects|experience|steps|faq|contact)$|^filter:(all|platform|store|site)$|^faq:[0-4]$|^lang:(en|ar)$|^scroll:(down|up|top|bottom)$|^(go_form|tour|stop|open_whatsapp|open_linkedin|open_github|open_chat|close_chat|back|next_project|prev_project|help)$/;
+        if (m && allowed.test(m[1].toLowerCase())) action = m[1].toLowerCase();
+        cleanReply = reply.replace(/\[\[ACTION:[^\]]*\]\]/gi, '').trim();
+        if (!cleanReply) cleanReply = lang === 'en' ? 'Done! Here you go!' : 'حاضر، عملتها على طول!';
+      }
+      return res.status(200).json({ reply: cleanReply.slice(0, 2000), model, action });
     } catch {
       lastStatus = -1; lastModel = model;
     } finally {

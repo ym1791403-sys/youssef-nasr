@@ -1785,7 +1785,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 @keyframes ynDance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-30px) rotate(-10deg) scale(.95,1.07)}50%{transform:translateY(3px) scale(1.13,.85)}75%{transform:translateY(-22px) rotate(10deg)}}
 .ynSpark{position:absolute;pointer-events:none;font-size:15px;animation:ynSparkUp 1.25s ease-out forwards;z-index:2}
 @keyframes ynSparkUp{0%{opacity:0;transform:translateY(6px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-64px) scale(1.25) rotate(24deg)}}
-#project-request.ynGlow{box-shadow:0 0 0 3px rgba(56,189,248,.85),0 0 44px rgba(56,189,248,.55)!important;transition:box-shadow .4s}
+#project-request.ynGlow,.ynGlow{box-shadow:0 0 0 3px rgba(56,189,248,.85),0 0 44px rgba(56,189,248,.55)!important;transition:box-shadow .4s;border-radius:18px}
 
 #ynBubbleWrap.listening #ynBubble{animation:ynWiggle .8s ease-in-out infinite}
 #ynBubbleWrap.thinking #ynBubble{animation:ynDance 1s ease-in-out infinite}
@@ -1836,7 +1836,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  ];
  let current=0,touring=false,started=false,finished=false,token=0,applied=false,loops=0;
  let visitorName='';try{visitorName=localStorage.getItem('ynVisitorName')||'';}catch(e){}
- let nameAsked=false,nameResolve=null;
+ let nameAsked=false,nameResolve=null,holdTour=false,boxMode='name',commandBusy=false;
  const audio=new Audio();audio.preload='auto';
  const cache=new Map();
  const lang=()=>document.documentElement.lang==='en'?'en':'ar';
@@ -1912,11 +1912,11 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   const base=steps[i][lang()];
   if(!visitorName)return base;
   if(lang()==='en'){
-   if(i===0)return 'Nice to meet you, '+visitorName+'! Welcome to Youssef Nasr\'s website. I am his playful water bubble, and I will show you everything here, '+visitorName+'. Youssef builds websites and Telegram bots, from Fayoum. Let\'s start!';
+   if(i===0)return 'Nice to meet you, '+visitorName+'! Welcome to Youssef Nasr\'s website. I am his playful water bubble, and I will show you everything here, '+visitorName+'. Youssef builds websites and Telegram bots, from Fayoum. And if you want to see anything, tap me and tell me, and I will do it right away! Let\'s start!';
    const pre=['Look, '+visitorName+', ','Now, '+visitorName+', ','And here, '+visitorName+', '];
    return pre[i%pre.length]+base.charAt(0).toLowerCase()+base.slice(1);
   }
-  if(i===0)return 'اتشرفت بيك يا '+visitorName+'! نورت موقع يوسف نصر. أنا فقاعة المية الفرفوشة بتاعته، وهوريك كل حاجة هنا يا '+visitorName+'. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. يلا بينا نبدأ!';
+  if(i===0)return 'اتشرفت بيك يا '+visitorName+'! نورت موقع يوسف نصر. أنا فقاعة المية الفرفوشة بتاعته، وهوريك كل حاجة هنا يا '+visitorName+'. يوسف مطوّر مواقع وبوتات تيليجرام من الفيوم، وشغله هيعجبك. ولو عايز تشوف أي حاجة، دوس عليا وقولي، وأنا أنفذ على طول! يلا بينا نبدأ!';
   const pre=['بص يا '+visitorName+'، ','ودلوقتي يا '+visitorName+'، ','وهنا يا '+visitorName+'، '];
   return pre[i%pre.length]+base;
  }
@@ -1956,6 +1956,8 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  function typeName(){
   return new Promise(resolve=>{
    const box=document.getElementById('ynNameBox'),inp=document.getElementById('ynNameInput');
+   boxMode='name';inp.value='';inp.placeholder=lang()==='en'?'Your name?':'اسمك ايه؟';
+   document.getElementById('ynNameSkip').textContent=lang()==='en'?'Skip':'تخطي';
    box.classList.add('show');let done=false;nameResolve=v=>{if(done)return;done=true;box.classList.remove('show');resolve(v);};
    setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},250);
    // Never block the tour waiting for a tap: auto-continue on its own.
@@ -2031,7 +2033,7 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
    if(my!==token||!touring)break;
    await wait(550);
   }
-  if(my===token){touring=false;finished=true;wrap.classList.remove('touring');wrap.className='';bubble.classList.remove('talking');loops++;if(loops===1)goApply();setTimeout(()=>{if(!touring&&started)tour(0);},4000);}
+  if(my===token){touring=false;finished=true;wrap.classList.remove('touring');wrap.className='';bubble.classList.remove('talking');loops++;if(loops===1)goApply();setTimeout(()=>{if(!touring&&started&&!holdTour)tour(0);},4000);}
  }
  function pause(){
   if(!touring)return;
@@ -2040,15 +2042,13 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   if('speechSynthesis' in window)speechSynthesis.cancel();
   bubble.classList.remove('talking');
  }
- document.getElementById('ynNameGo').addEventListener('click',e=>{e.stopPropagation();if(nameResolve)nameResolve(cleanName(document.getElementById('ynNameInput').value));});
- document.getElementById('ynNameSkip').addEventListener('click',e=>{e.stopPropagation();if(nameResolve)nameResolve('');});
- document.getElementById('ynNameInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&nameResolve)nameResolve(cleanName(e.target.value));});
+ document.getElementById('ynNameGo').addEventListener('click',e=>{e.stopPropagation();const v=document.getElementById('ynNameInput').value;if(boxMode==='command'){if(window.__ynCommand)window.__ynCommand(v);}else if(nameResolve)nameResolve(cleanName(v));});
+ document.getElementById('ynNameSkip').addEventListener('click',e=>{e.stopPropagation();if(boxMode==='command'){document.getElementById('ynNameBox').classList.remove('show');boxMode='name';holdTour=false;applied=false;tour(current);}else if(nameResolve)nameResolve('');});
+ document.getElementById('ynNameInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key!=='Enter')return;if(boxMode==='command'){if(window.__ynCommand)window.__ynCommand(e.target.value);}else if(nameResolve)nameResolve(cleanName(e.target.value));});
  document.getElementById('ynNameInput').addEventListener('pointerdown',e=>e.stopPropagation());
  bubble.addEventListener('click',e=>{
    e.stopPropagation();
-   if(touring)pause();
-   else if(finished&&!applied){applied=true;doFun(steps.length-1);goApply();}
-   else{applied=false;tour(finished?0:current);}
+   if(window.__ynListen)window.__ynListen();
  });
  // Welcome on entry: try right away; if the browser needs interaction,
  // the visitor's first tap/click/keypress anywhere starts it.
@@ -2066,11 +2066,197 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  // Manual scrolling pauses the tour so the visitor stays in control.
  new MutationObserver(()=>{if(touring){const c=current;pause();setTimeout(()=>tour(c),250);}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
- // --- Talk to the bubble: mic -> AI chat -> spoken playful reply ---
+ // --- Full control: tell the bubble what to do and it does it ---
+ // Tap the bubble, speak (or type) a command: open a project like LOKMA,
+ // go to any section, filter/search projects, open FAQ/chat/form, fill the
+ // order form, switch language, start the tour, and more. Anything the
+ // local parser does not catch goes to the AI, which can also return an
+ // action the bubble then executes on the site.
  const micBtn=document.getElementById('ynMic');
  const chatHistory=[];
- let listening=false;
+ let listening=false,commandRec=null;
+ const PROJECTS=[
+  {slug:'opsyqcod',name:'OPSYQCOD',url:'https://opsyqcod.online',aliases:['اوبسيك كود','اوبسيك','opsyqcod','شركه يوسف','شركته'],ar:'ده موقع شركة يوسف، أوبسيك كود. فيه خدمات المواقع والمتاجر والأنظمة وبوتات تيليجرام، وشغله المنشور وطريقة التواصل معاه. دوس زيارة الموقع الرسمي لو عايز تدخله نفسه.',en:"This is Youssef's company, OPSYQCOD: websites, stores, systems and Telegram bots, his published work and how to reach him."},
+  {slug:'byteforce',name:'ByteForce',url:'https://fixora-ai-omega.vercel.app',aliases:['بايت فورس','byteforce','فيكسورا','fixora','تشخيص اعطال','صيانه الاجهزه'],ar:'ده بايت فورس، منصة تشخيص أعطال وحجز صيانة في مراكز معتمدة في الفيوم، فيها أدلة إصلاح وتتبع طلب وشات مع المركز ومساعد ذكي بالعربي والإنجليزي، ودخل بيها هاكثون صناع المستقبل الرقمي.',en:'This is ByteForce: fault diagnosis and repair booking at approved centers in Fayoum, with repair guides, request tracking, center chat and a smart assistant. Youssef entered it in a hackathon.'},
+  {slug:'chicshop',name:'Chic Shop Galena',url:'https://shopgalena.vercel.app',aliases:['شيك شوب','جالينا','galena','chic shop','اكسسوارات'],ar:'ده شيك شوب جالينا، متجر إكسسوارات كامل: منتجات وسلة وطلبات وكوبونات وتتبع طلب وتقييمات وصفحة إدارة للمنتجات والطلبات.',en:'This is Chic Shop Galena, a full accessories store: products, cart, orders, coupons, order tracking, reviews and an admin page.'},
+  {slug:'lokma',name:'LOKMA',url:'https://lokma-two.vercel.app',aliases:['لقمه','lokma','مطابخ منزليه','منصه اكل','مشروع الاكل'],ar:'أيوه، دخلتك لقمة! دي منصة أكل للمطابخ المنزلية، يوسف هو اللي برمجها من الأول للآخر: العملاء يشوفوا المطابخ والأطباق ويطلبوا، وكل مطبخ يدير قائمته وطلباته، وبتتثبت على الموبايل كتطبيق ويب.',en:'Here is LOKMA! A home-cooked food platform Youssef programmed end to end: customers browse kitchens and dishes and order, each kitchen manages its menu and orders, and it installs on mobile as a web app.'},
+  {slug:'kayan',name:'Kayan City',url:'https://kayan-weld.vercel.app',aliases:['كيان سيتي','كيان','kayan','عقارات','شقق ومحلات'],ar:'ده كيان سيتي، موقع عقارات لعرض الشقق والمحلات بالصور والفيديو، مع حجز معاينة ولوحة إدارة كاملة للوحدات والطلبات وبيانات حية.',en:'This is Kayan City, a real-estate site showing apartments and shops with photos and video, viewing bookings, a full admin panel and live data.'},
+  {slug:'athar',name:'ATHAR Academy',url:'https://atharacademy.vercel.app',aliases:['اثر اكاديمي','اثر','athar','اكاديميه كورسات'],ar:'ده أثر أكاديمي، موقع أكاديمية كورسات بكروت كورسات واضحة وحجز حصة تجريبية مجانية وتصميم سريع على الموبايل.',en:'This is ATHAR Academy, a courses academy site with clear course cards and free trial lesson booking.'},
+  {slug:'kunooz',name:'Kunooz Makkah',url:'https://kunoozmakkah.vercel.app',aliases:['كنوز مكه','كنوز','kunooz','منتجات طبيعيه'],ar:'ده كنوز مكة، متجر منتجات طبيعية بتصنيفات واضحة وطريقة طلب بسيطة من الموبايل.',en:'This is Kunooz Makkah, a natural products store with clear categories and simple mobile ordering.'},
+  {slug:'jooprep',name:'JooPrep',url:'https://jooprep.vercel.app',aliases:['جو بريب','jooprep','استعداد للامتحانات','مذاكره الطلبه'],ar:'ده جو بريب، موقع يساعد الطلبة يستعدوا للامتحانات ويراجعوا دروسهم بشكل منظم.',en:'This is JooPrep, a site that helps students prepare for exams and review their lessons.'},
+  {slug:'sanab',name:'SANAB',url:'https://sanab-delta.vercel.app',aliases:['ساناب','sanab','زراعه ذكيه','مشروع الزراعه'],ar:'ده ساناب، موقع مشروع زراعة ذكية بيشرح ازاي التقنية تساعد المزارعين.',en:'This is SANAB, a smart agriculture project site showing how technology helps farmers.'},
+  {slug:'ahlam',name:'Ahlam Store',url:'https://ahlam-store.vercel.app',aliases:['احلام ستور','احلام','ahlam'],ar:'ده أحلام ستور، متجر إلكتروني بمنتجات بصور واضحة وطلب سهل من الموبايل أو الكمبيوتر.',en:'This is Ahlam Store, an online store with clear product photos and easy ordering.'},
+  {slug:'alideab',name:'Ali Deab Law',url:'https://ali-deab.vercel.app',aliases:['علي دياب','alideab','ali deab','مكتب محاماه','المحامي'],ar:'ده موقع مكتب علي دياب للمحاماة، بيعرض خدمات المكتب وبيانات التواصل بتصميم رسمي ومرتب.',en:'This is the Ali Deab law firm website, showing its services and contact details.'}
+ ];
+ const SECTIONS=[
+  {id:'hero',aliases:['اول الموقع','البدايه','الرئيسيه','home'],ar:'رجعتك لأول الموقع. ده يوسف نصر، مطور مواقع وبوتات تيليجرام من الفيوم.',en:'Back to the top. This is Youssef Nasr, web and Telegram bot developer from Fayoum.'},
+  {id:'about',aliases:['نبذه','عن يوسف','مين يوسف','عرفني بيوسف','about'],ar:'دي نبذة عن يوسف. بيحب البرمجة من تانية ثانوي، وفي أولى حاسبات ومعلومات بجامعة وادي النيل، وعنده حداشر مشروع منشور.',en:'This is about Youssef: programming since secondary school, Computers and Information at Nile Valley University, eleven published projects.'},
+  {id:'journey',aliases:['رحله','رحلته','قصته','journey'],ar:'دي رحلة يوسف خطوة خطوة، من أول سطر كود لشركته وشغل العملاء والهاكثون.',en:"This is Youssef's journey, from his first line of code to his company, client work and the hackathon."},
+  {id:'services',aliases:['خدمات','خدمه','بيقدم ايه','services'],ar:'دي خدمات يوسف: مواقع شركات، متاجر إلكترونية، لوحات تحكم وأنظمة، بوتات تيليجرام، ونشر ومتابعة بعد التسليم. اختار اللي يناسبك وقولي أطلب مشروع عشان أوصلك للفورم.',en:"These are Youssef's services: business websites, online stores, dashboards and systems, Telegram bots, publishing and follow-up."},
+  {id:'projects',aliases:['مشاريع','شغله','اعماله','projects','كل الشغل'],ar:'دي مشاريع يوسف، حداشر مشروع منشور. قولي اسم أي مشروع زي لقمة أو كيان وأنا أدخلك عليه وأشرحهولك.',en:'These are Youssef\u2019s eleven published projects. Tell me any project name, like LOKMA or Kayan, and I will open and explain it.'},
+  {id:'experience',aliases:['خبره','خبرته','experience'],ar:'دي خبرة يوسف: تأسيس أوبسيك كود، بايت فورس في الهاكثون، هواوي، ودراسته في حاسبات ومعلومات.',en:"This is Youssef's experience: OPSYQCOD, ByteForce at the hackathon, Huawei ICT, and his studies."},
+  {id:'steps',aliases:['اليه العمل','طريقه الشغل','ازاي بيشتغل','خطوات الشغل','process'],ar:'دي آلية العمل مع يوسف: نقاش وتخطيط، تصميم، برمجة، وبعدين نشر وتسليم ومتابعة.',en:'This is how working with Youssef goes: planning, design, development, then publishing, delivery and follow-up.'},
+  {id:'faq',aliases:['اسئله شائعه','اسئله','faq'],ar:'دي الأسئلة الشائعة قبل بداية أي مشروع. اسألني عن السعر أو المدة وأنا أفتحلك إجابتها.',en:'These are the common questions before starting a project. Ask me about price or timing and I will open the answer.'},
+  {id:'contact',aliases:['تواصل','اتصل بيوسف','contact'],ar:'ده جزء التواصل. تقدر تكلم يوسف واتساب أو تملا فورم طلب المشروع، وقولي أفتح واتساب لو عايز.',en:'This is the contact section. Message Youssef on WhatsApp or fill the project form.'}
+ ];
+ function norm(t){
+  return String(t||'').toLowerCase()
+   .replace(/[\u064B-\u0652\u0640]/g,'')
+   .replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+   .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+   .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+ }
+ function has(t,arr){return arr.some(a=>t.includes(norm(a)));}
+ function glowEl(el){if(!el)return;el.classList.add('ynGlow');setTimeout(()=>el.classList.remove('ynGlow'),4500);}
+ function goSection(id){
+  const detail=document.getElementById('pDetail');
+  const scroll=()=>{const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});glowEl(el);}};
+  if(detail&&detail.classList.contains('open')){location.hash='projects';setTimeout(scroll,350);}
+  else scroll();
+ }
+ function openProject(p){
+  holdTour=true;pause();
+  if(location.hash!=='#project/'+p.slug)location.hash='project/'+p.slug;
+  else{const d=document.getElementById('pDetail');if(d&&!d.classList.contains('open'))location.hash='project/'+p.slug;}
+  wrap.className='side-b';doFun(4);sparkles(9);
+  setTimeout(()=>{scrollTo({top:0,behavior:'smooth'});glowEl(document.getElementById('dImg'));},120);
+  return (visitorName&&lang()!=='en'?'بص يا '+visitorName+'، ':'')+p[lang()];
+ }
+ function execAction(action){
+  const parts=String(action||'').split(':');const kind=parts[0],arg=parts.slice(1).join(':');
+  const en=lang()==='en';
+  if(kind==='open_project'){const p=PROJECTS.find(x=>x.slug===arg);if(p)return openProject(p);}
+  if(kind==='visit_project'){const p=PROJECTS.find(x=>x.slug===arg)||PROJECTS.find(x=>location.hash==='#project/'+x.slug);
+   if(p){const w=open(p.url,'_blank');if(w)return en?'Opening the official '+p.name+' site in a new tab.':'بفتحلك موقع '+p.name+' الرسمي في تاب جديد.';
+    openProject(p);setTimeout(()=>glowEl(document.getElementById('dVisit')),400);
+    return en?'Here is '+p.name+'. Tap Visit the official site to enter it.':'ده '+p.name+'، دوس زيارة الموقع الرسمي عشان تدخله نفسه.';}}
+  if(kind==='go_section'){const s=SECTIONS.find(x=>x.id===arg);if(s){holdTour=true;pause();goSection(s.id);doFun(2);return s[lang()];}}
+  if(kind==='go_form'){holdTour=true;pause();goSection('contact');setTimeout(goApply,450);
+   return en?'Here is the project form. Write your name and your idea, or tell me them and I will fill it for you.':'دي فورم طلب المشروع. اكتب اسمك وفكرتك، أو قولهوملي وأنا أملاهالك، وبعدين دوس إرسال ويوسف هيرد عليك.';}
+  if(kind==='tour'){holdTour=false;applied=false;setTimeout(()=>tour(0),60);return '';}
+  if(kind==='stop'){holdTour=true;pause();return en?'Okay, I will be quiet. Tap me whenever you need me.':'حاضر، هسكت. دوس عليا في أي وقت تحتاجني.';}
+  if(kind==='filter'){holdTour=true;pause();goSection('projects');
+   setTimeout(()=>{const b=document.querySelector('#filters button[data-f="'+arg+'"]');if(b)b.click();},380);
+   const names={all:en?'all eleven projects':'كل المشاريع الحداشر',platform:en?'platforms and systems':'المنصات والأنظمة',store:en?'the stores':'المتاجر',site:en?'business and education sites':'مواقع الأعمال والتعليم'};
+   return (en?'Showing you ':'بوريك ')+(names[arg]||names.all)+'.';}
+  if(kind==='search'){holdTour=true;pause();goSection('projects');
+   const inp=document.getElementById('pSearch');if(inp){inp.value=arg;inp.dispatchEvent(new Event('input',{bubbles:true}));}
+   const n=document.querySelectorAll('.pcard:not(.hide)').length;
+   return en?('I searched for '+arg+' and found '+n+' project'+(n===1?'':'s')+'.'):('دورت على '+arg+' ولقيت '+n+' مشروع قدامك.');}
+  if(kind==='faq'){holdTour=true;pause();goSection('faq');
+   const items=document.querySelectorAll('.faqitem');const it=items[+arg];
+   if(it){setTimeout(()=>{if(!it.classList.contains('open'))it.querySelector('button').click();it.scrollIntoView({behavior:'smooth',block:'center'});glowEl(it);},420);
+    const ans=it.querySelector('.ans');if(ans)return ans.textContent.trim().slice(0,280);}}
+  if(kind==='open_whatsapp'){const w=open('https://wa.me/201095046646','_blank');
+   return w?(en?'Opening WhatsApp so you can talk to Youssef.':'بفتحلك واتساب عشان تكلم يوسف على طول.'):(en?'Tap the WhatsApp card in the contact section.':'دوس كارت واتساب في جزء التواصل.');}
+  if(kind==='open_linkedin'){open('https://www.linkedin.com/in/youssef-nasr-a09212442/','_blank');return en?'Opening Youssef on LinkedIn.':'بفتحلك لينكدإن يوسف.';}
+  if(kind==='open_github'){open('https://github.com/ym1791403-sys','_blank');return en?'Opening Youssef on GitHub.':'بفتحلك جيت هاب يوسف.';}
+  if(kind==='open_chat'){const b=document.getElementById('ynChatBtn'),c=document.getElementById('ynChat');
+   if(b&&c&&!c.classList.contains('open'))b.click();
+   return en?'I opened the chat with Youssef\u2019s assistant.':'فتحتلك الشات مع مساعد يوسف، اسأله أي حاجة.';}
+  if(kind==='close_chat'){const b=document.getElementById('ynChatClose');if(b)b.click();return en?'Chat closed.':'قفلت الشات.';}
+  if(kind==='lang'){const want=arg==='en'?'en':'ar';
+   if(lang()!==want){const b=document.getElementById('langBtn');if(b)b.click();}
+   return want==='en'?'Done! The site is in English now. Tap me and tell me what to show you.':'تمام! الموقع بقى بالعربي. دوس عليا وقولي أوريك ايه.';}
+  if(kind==='back'){holdTour=true;pause();
+   if(location.hash.startsWith('#project/')){location.hash='projects';setTimeout(()=>goSection('projects'),300);
+    return en?'Back to all projects. Tell me another project name.':'رجعتك لكل المشاريع. قولي اسم مشروع تاني أدخلك عليه.';}
+   scrollTo({top:0,behavior:'smooth'});return en?'Back to the top.':'رجعتك لأول الموقع.';}
+  if(kind==='next_project'||kind==='prev_project'){
+   const cur=PROJECTS.findIndex(x=>location.hash==='#project/'+x.slug);
+   const i=cur<0?0:(cur+(kind==='next_project'?1:PROJECTS.length-1))%PROJECTS.length;
+   return openProject(PROJECTS[i]);}
+  if(kind==='photo'){const f=document.querySelector('#dGal figure[data-src$="-'+(arg==='m'?'m':'d')+'"]');
+   if(f){f.click();return arg==='m'?(en?'Here is the mobile view.':'دي صورة المشروع على الموبايل.'):(en?'Here is the desktop view.':'دي صورة المشروع على الكمبيوتر.');}
+   return en?'Open a project first, then ask me for its photos.':'افتح مشروع الأول وقولي أوريك صوره.';}
+  if(kind==='scroll'){holdTour=true;pause();
+   if(arg==='down')scrollBy({top:innerHeight*.8,behavior:'smooth'});
+   else if(arg==='up')scrollBy({top:-innerHeight*.8,behavior:'smooth'});
+   else if(arg==='bottom')scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
+   else scrollTo({top:0,behavior:'smooth'});
+   return en?'Done!':'حاضر، عملتها!';}
+  if(kind==='legal'){const b=document.querySelector('[data-legal="'+arg+'"]');if(b)b.click();
+   return arg==='privacy'?(en?'Here is the privacy policy.':'دي سياسة الخصوصية.'):(en?'Here are the terms of use.':'دي شروط الاستخدام.');}
+  if(kind==='menu'){const b=document.getElementById('menuBtn');if(b)b.click();return en?'Menu open.':'فتحتلك القائمة.';}
+  if(kind==='fill'){const eq=arg.indexOf('=');if(eq>0){const id=arg.slice(0,eq),val=arg.slice(eq+1);
+    const f=document.getElementById(id);if(f){f.value=val;goSection('contact');setTimeout(()=>{glowEl(document.getElementById('project-request'));f.focus({preventScroll:true});},500);
+     return en?'Filled it in the form for you.':'كتبتها في الفورم، بص عليها وكمل الباقي.';}}}
+  if(kind==='send'){const name=(document.getElementById('fName')||{}).value||'',msg=(document.getElementById('fMsg')||{}).value||'';
+   if(name.trim()&&msg.trim()){document.getElementById('sendBtn').click();
+    return en?'Opening WhatsApp with your message ready to send to Youssef.':'بفتح واتساب ورسالتك جاهزة، دوس إرسال هناك ويوسف هيرد عليك.';}
+   goSection('contact');setTimeout(goApply,450);
+   return en?'Write your name and project details first, or tell me them.':'اكتب اسمك وتفاصيل مشروعك الأول، أو قولهوملي وأنا أكتبهم.';}
+  if(kind==='help'){return en?'Tell me things like: show me LOKMA, go to services, take me on a tour, show the stores, open WhatsApp, or order a project. I control the whole site!':'قولي حاجات زي: وريني لقمة، ادخل على الخدمات، خدني جولة، وريني المتاجر، افتح واتساب، أو اطلب مشروع. أنا بتحكم في الموقع كله!';}
+  return null;
+ }
+ function parseCommand(words){
+  const raw=String(words||'').trim();const t=norm(raw);if(!t)return null;
+  const en=lang()==='en';
+  // Tour / stop first: "خدني جولة في الموقع"
+  if(has(t,['جوله','فرجني على الموقع','فرجني الموقع','عرفني على الموقع','وريني الموقع كله','tour','show me around','take me on a tour']))return 'tour';
+  if(has(t,['اسكت','وقف الكلام','اقف','بس كده','stop talking','be quiet']))return 'stop';
+  if(has(t,['تقدر تعمل ايه','بتعمل ايه','ساعدني','الاوامر','what can you do','help me']))return 'help';
+  // Fill the order form by voice
+  let m=raw.match(/(?:اسمي|انا اسمي|my name is)\s+(.+)/i);
+  if(m&&has(t,['اكتب','املى','سجل','اسمي']))return 'fill:fName='+cleanName(m[1]);
+  m=raw.match(/(?:رقمي|تليفوني|رقم الواتساب|my number is|my phone is)\s*[:]?([0-9٠-٩\s+-]{7,})/i);
+  if(m)return 'fill:fPhone='+norm(m[1]).replace(/\s/g,'');
+  m=raw.match(/(?:ايميلي|بريدي|my email is)\s*[:]?(\S+@\S+)/i);
+  if(m)return 'fill:fEmail='+m[1];
+  m=raw.match(/(?:رسالتي|تفاصيل مشروعي|مشروعي عباره عن|عايز اعمل|عاوز اعمل|i want to build|my project is)\s*[:]?(.{4,})/i);
+  if(m&&has(t,['اكتب','رسالتي','تفاصيل','عباره']))return 'fill:fMsg='+m[1].trim().slice(0,300);
+  if(has(t,['ابعت الرساله','ارسل الرساله','ابعت الطلب','ارسل الطلب','send the form','send it']))return 'send';
+  // Order a project / make me something -> form
+  if(has(t,['اطلب مشروع','طلب مشروع','ابعت مشروعي','عايز مشروع','عاوز مشروع','اعملي موقع','اعملي متجر','اعملي بوت','اعملي نظام','اعمل لي موقع','اعمل لي متجر','order a project','i want a website','i want a store','build me']))return 'go_form';
+  if(has(t,['فورم','نموذج الطلب','form']))return 'go_form';
+  // External / chat / language
+  if(has(t,['واتساب','whatsapp']))return 'open_whatsapp';
+  if(has(t,['لينكد','linkedin']))return 'open_linkedin';
+  if(has(t,['جيت هاب','github']))return 'open_github';
+  if(has(t,['اقفل الشات','close the chat']))return 'close_chat';
+  if(has(t,['افتح الشات','كلم المساعد','open the chat','open chat']))return 'open_chat';
+  if(has(t,['انجليزي','english'])&&has(t,['حول','خلي','افتح','english','انجليزي']))return 'lang:en';
+  if(has(t,['بالعربي','arabic'])&&has(t,['حول','خلي','رجع','arabic','بالعربي']))return 'lang:ar';
+  if(has(t,['خصوصيه','privacy']))return 'legal:privacy';
+  if(has(t,['شروط الاستخدام','terms']))return 'legal:terms';
+  if(has(t,['القائمه','المنيو','menu']))return 'menu';
+  // Project navigation
+  if(has(t,['المشروع اللي بعده','المشروع التالي','next project']))return 'next_project';
+  if(has(t,['المشروع اللي قبله','المشروع السابق','previous project']))return 'prev_project';
+  if(has(t,['صوره الموبايل','شكل الموبايل','mobile view','mobile photo']))return 'photo:m';
+  if(has(t,['صوره الكمبيوتر','شكل الكمبيوتر','desktop view','desktop photo']))return 'photo:d';
+  if(has(t,['ارجع','رجوع','go back','back to projects']))return 'back';
+  // A named project: "ادخل على لقمة" / "وريني مشروع لقمة" / "كلمني عن كيان"
+  let best=null,bestLen=0;
+  PROJECTS.forEach(p=>p.aliases.forEach(a=>{const na=norm(a);if(na&&t.includes(na)&&na.length>bestLen){best=p;bestLen=na.length;}}));
+  if(best){
+   if(has(t,['الموقع الرسمي','موقعه نفسه','افتح موقعه','زور موقعه','visit','official site']))return 'visit_project:'+best.slug;
+   return 'open_project:'+best.slug;
+  }
+  if(has(t,['الموقع الرسمي','visit the site','official site']))return 'visit_project:';
+  // Search / filter projects
+  m=raw.match(/(?:ابحث عن|دور على|دور علي|search for)\s+(.+)/i);
+  if(m)return 'search:'+m[1].trim().slice(0,40);
+  if(has(t,['متاجر','المتاجر','stores','shops'])&&has(t,['وريني','شوف','فلتر','اعرض','show','متاجر']))return 'filter:store';
+  if(has(t,['منصات','انظمه','platforms','systems']))return 'filter:platform';
+  if(has(t,['مواقع اعمال','مواقع تعليم','business sites']))return 'filter:site';
+  if(has(t,['كل المشاريع','الكل','all projects']))return 'filter:all';
+  // FAQ answers
+  if(has(t,['بكام','السعر','تكلفه','price','cost']))return 'faq:2';
+  if(has(t,['بياخد وقت','المده','قد ايه وقت','how long']))return 'faq:1';
+  if(has(t,['عن بعد','remote'])&&has(t,['بيشتغل','تشتغل','عن بعد','remote']))return 'faq:0';
+  if(has(t,['بعد التسليم','متابعه بعد','after delivery']))return 'faq:4';
+  // Go to a section: "ادخل على جزء الخدمات"
+  let bs=null,bl=0;
+  SECTIONS.forEach(s=>s.aliases.forEach(a=>{const na=norm(a);if(na&&t.includes(na)&&na.length>bl){bs=s;bl=na.length;}}));
+  if(bs)return 'go_section:'+bs.id;
+  if(has(t,['انزل تحت','انزل','scroll down']))return 'scroll:down';
+  if(has(t,['اطلع فوق','اطلع','scroll up']))return 'scroll:up';
+  if(has(t,['اخر الموقع','نهايه الموقع','bottom']))return 'scroll:bottom';
+  return null;
+ }
  async function speakReply(text){
+  if(!text)return;
   bubble.classList.add('talking');sparkles(6);
   try{
    const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,320),lang:lang()})});
@@ -2089,34 +2275,79 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
   try{
    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:words,lang:lang(),mode:'bubble',history:chatHistory})});
    const d=r.ok?await r.json():null;
-   const reply=(d&&d.reply)||(lang()==='en'?"Haha, my brain made a bubble! Ask me again, or order your project from Youssef below!":"هههه دماغي عملت فقاعة! اسألني تاني، أو اطلب مشروعك من يوسف تحت على طول!");
+   const reply=(d&&d.reply)||(lang()==='en'?"Haha, my brain made a bubble! Tell me: show me LOKMA, go to services, or take me on a tour!":"هههه دماغي عملت فقاعة! قولي: وريني لقمة، ادخل على الخدمات، أو خدني جولة!");
    chatHistory.push({role:'user',text:words},{role:'model',text:reply});
    if(chatHistory.length>8)chatHistory.splice(0,chatHistory.length-8);
    wrap.classList.remove('thinking');
-   await speakReply(reply);
-   if(/اطلب|فورم|مشروعك|order|form/i.test(reply))sparkles(9);
+   let spoken=reply;
+   if(d&&d.action){const done=execAction(d.action);if(done&&d.action.startsWith('open_project'))spoken=done;}
+   await speakReply(spoken);
+   sparkles(9);
   }catch(e){
    wrap.classList.remove('thinking');
    await speakReply(lang()==='en'?'Oops, I could not hear that well. Try again!':'أوبس، مسمعتش كويس. جرّب تاني!');
   }
  }
- if(micBtn)micBtn.addEventListener('click',e=>{
-  e.stopPropagation();
-  if(listening)return;
-  pause();started=true;
+ async function handleCommand(words){
+  const w=String(words||'').trim();if(!w||commandBusy)return;
+  commandBusy=true;
+  const box=document.getElementById('ynNameBox');box.classList.remove('show');boxMode='name';
+  pause();holdTour=true;started=true;
+  try{
+   const action=parseCommand(w);
+   if(action){
+    const spoken=execAction(action);
+    if(spoken)await speakReply(spoken);
+   }else{
+    await askBubble(w);
+   }
+  }finally{commandBusy=false;}
+ }
+ function showCommandBox(){
+  boxMode='command';
+  const box=document.getElementById('ynNameBox'),inp=document.getElementById('ynNameInput');
+  inp.value='';inp.placeholder=lang()==='en'?'Tell me: show me LOKMA…':'قولي: وريني لقمة…';
+  document.getElementById('ynNameSkip').textContent=lang()==='en'?'Tour':'جولة';
+  document.getElementById('ynNameGo').textContent=lang()==='en'?'Go':'يلا';
+  box.classList.add('show');
+ }
+ function listenCommand(){
+  if(listening||commandBusy)return;
+  pause();holdTour=true;started=true;finished=false;
+  showCommandBox();doFun(1);sparkles(6);
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){speakReply(lang()==='en'?'This browser cannot hear voice. Try Chrome, and I will chat with you!':'المتصفح ده مش بيسمع صوت. جرّب كروم، وهتكلم معاك على طول!');return;}
-  const rec=new SR();rec.lang=lang()==='en'?'en-US':'ar-EG';rec.interimResults=false;rec.maxAlternatives=1;
-  listening=true;wrap.classList.add('listening');sparkles(5);
+  if(!SR){
+   const inp=document.getElementById('ynNameInput');
+   inp.placeholder=lang()==='en'?'Type: show me LOKMA':'اكتب: وريني لقمة';
+   setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},200);
+   return;
+  }
+  const rec=new SR();commandRec=rec;
+  rec.lang=lang()==='en'?'en-US':'ar-EG';rec.interimResults=true;rec.maxAlternatives=1;
+  listening=true;wrap.classList.add('listening');
+  let finalText='';
   rec.onresult=ev=>{
-   const words=ev.results[0][0].transcript.trim();
-   listening=false;wrap.classList.remove('listening');
-   if(words)askBubble(words);
+   let interim='';
+   for(let i=ev.resultIndex;i<ev.results.length;i++){
+    if(ev.results[i].isFinal)finalText+=ev.results[i][0].transcript;
+    else interim+=ev.results[i][0].transcript;
+   }
+   const inp=document.getElementById('ynNameInput');
+   inp.value=(finalText||interim).trim();
+   if(finalText.trim()){try{rec.stop();}catch(e){}}
   };
   rec.onerror=()=>{listening=false;wrap.classList.remove('listening');};
-  rec.onend=()=>{listening=false;wrap.classList.remove('listening');};
+  rec.onend=()=>{
+   listening=false;wrap.classList.remove('listening');
+   if(finalText.trim())handleCommand(finalText.trim());
+  };
   try{rec.start();}catch(err){listening=false;wrap.classList.remove('listening');}
- });
+  setTimeout(()=>{if(listening){try{rec.stop();}catch(e){}}},10000);
+ }
+ window.__ynCommand=handleCommand;
+ window.__ynListen=listenCommand;
+ window.ynBubbleControl={command:handleCommand,listen:listenCommand,exec:execAction,
+  tour:()=>{holdTour=false;tour(0);},parse:parseCommand};
  setInterval(()=>{if(!touring&&started)doFun(Math.floor(Math.random()*steps.length));},8000);
  function trailBubble(){
   const r=bubble.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
