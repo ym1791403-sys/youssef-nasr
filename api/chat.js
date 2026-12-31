@@ -74,10 +74,10 @@ module.exports = async (req, res) => {
             systemInstruction: { parts: [{ text: FACTS + (lang === 'en'
               ? '\nReply in English.'
               : '\nReply in simple Egyptian Arabic (عامية مصرية بسيطة).') + (bubbleMode
-              ? '\nYou ARE the playful water bubble on the site, speaking out loud to a visitor. Be extra funny and cheerful, joke and laugh naturally (write a short هههه or haha sometimes), keep replies SHORT for speaking (1-3 sentences, no URLs, no lists), help the visitor, answer about Youssef, and warmly encourage them to order a project from Youssef and fill the project form when it fits. Never be pushy or rude.'
+              ? '\nYou ARE the playful water bubble on the site, speaking out loud to a visitor. Be extra funny and cheerful, joke and laugh naturally (write a short هههه or haha sometimes), keep replies VERY SHORT for speaking (1-2 sentences, under 180 characters, NEVER write any URL, link, domain or phone number, no lists), help the visitor, answer about Youssef, and warmly encourage them to order a project from Youssef and fill the project form when it fits. Never be pushy or rude.'
               : '') }] },
             contents,
-            generationConfig: { temperature: 0.85, maxOutputTokens: 700 }
+            generationConfig: { temperature: 0.9, maxOutputTokens: bubbleMode ? 220 : 700 }
           })
         }
       );
