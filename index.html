@@ -406,7 +406,7 @@ h2 span{color:var(--cyan)}
 <a href="#about">نبذة</a><a href="#services">خدماتي</a><a href="#projects">مشاريعي</a><a href="#steps">آلية العمل</a><a href="#faq">أسئلة شائعة</a><a href="#contact">تواصل</a>
 </div>
 <div class="navacts"><button class="langbtn" id="langBtn" type="button" aria-label="English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langLabel">English</span></button>
-<a class="order" href="https://wa.me/201095046646" target="_blank" rel="noopener">اطلب مشروعك</a>
+<a class="order" href="#project-request">اطلب مشروعك</a>
 <button class="menubtn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navDrawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </nav>
 <div class="navdrawer" id="navDrawer" hidden>
@@ -560,7 +560,7 @@ h2 span{color:var(--cyan)}
 </a>
 </div>
 </div>
-<div class="formcard reveal">
+<div class="formcard reveal" id="project-request">
 <h3>ابعتلي تفاصيل مشروعك</h3>
 <div class="ferr" id="ferr">اكتب اسمك وتفاصيل المشروع الأول عشان أقدر أرد عليك.</div>
 <div class="frow">
@@ -1740,12 +1740,12 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 .reveal.in{transform:none!important}
 .bigfoot{animation:footshine 14s linear infinite!important}
 .card,.pcard,.step,.faqitem,.expcard,.jitem,.fact,.ccard,.formcard{backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
-/* phone: whole hero image visible, nothing eaten */
+/* phone: hero image a bit taller */
 @media(max-width:768px){
  #ynBg{opacity:.10!important}
- .hero-bg{height:auto!important;aspect-ratio:1600/1035;width:100%}
- .hero-bg img{width:100%;height:100%;object-fit:contain!important;object-position:center!important}
- .hero-scrim{height:auto!important;aspect-ratio:1600/1035;background:linear-gradient(180deg,rgba(5,5,7,.18) 0%,transparent 30%,transparent 72%,rgba(5,5,7,.55) 100%)!important}
+ .hero-bg{height:auto!important;aspect-ratio:1600/1200;width:100%}
+ .hero-bg img{width:100%;height:100%;object-fit:cover!important;object-position:50% 18%!important}
+ .hero-scrim{height:auto!important;aspect-ratio:1600/1200;background:linear-gradient(180deg,rgba(5,5,7,.18) 0%,transparent 30%,transparent 72%,rgba(5,5,7,.55) 100%)!important}
  .hero-wrap{margin-top:-14px}
 }
 @media(max-width:380px){.hero-bg,.hero-scrim{height:auto!important}}
