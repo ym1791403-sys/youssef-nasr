@@ -1805,14 +1805,10 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
  function fetchVoice(i){
   const k=lang()+'-'+i;
   if(cache.has(k))return cache.get(k);
-  const p=fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({step:i,lang:lang()})})
-   .then(r=>r.ok?r.json():null)
-   .then(d=>{
-     if(!d||!d.audio)return null;
-     const bin=atob(d.audio),bytes=new Uint8Array(bin.length);
-     for(let j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
-     return URL.createObjectURL(new Blob([bytes],{type:d.mime||'audio/wav'}));
-   }).catch(()=>null);
+  const p=fetch('/api/tts?step='+i+'&lang='+lang())
+   .then(r=>r.ok?r.blob():null)
+   .then(b=>b?URL.createObjectURL(b):null)
+   .catch(()=>null);
   cache.set(k,p);return p;
  }
  function bestVoice(){
