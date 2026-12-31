@@ -1750,5 +1750,105 @@ section.reveal .eyebrow,section.reveal h2,.techhead .eyebrow,.techhead h2{transf
 }
 @media(max-width:380px){.hero-bg,.hero-scrim{height:auto!important}}
 </style>
+<!-- YN talking water bubble -->
+<style id="yn-water-bubble-style">
+#ynBubbleWrap{position:fixed;z-index:9998;inset-inline-start:18px;bottom:max(18px,env(safe-area-inset-bottom));width:72px;height:72px;pointer-events:none;transition:transform .75s cubic-bezier(.2,.9,.25,1.25)}
+#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 108px))}
+[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 108px))}
+#ynBubbleWrap.side-c{transform:translateY(-34vh)}
+#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 108px),-34vh)}
+[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 108px),-34vh)}
+#ynBubble{pointer-events:auto;position:relative;width:66px;height:66px;border:1px solid rgba(186,230,253,.75);border-radius:58% 42% 55% 45%/48% 58% 42% 52%;cursor:pointer;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.95) 0 7%,rgba(186,230,253,.72) 18%,rgba(56,189,248,.48) 48%,rgba(37,99,235,.58) 100%);box-shadow:inset -10px -12px 22px rgba(2,132,199,.35),inset 8px 10px 18px rgba(255,255,255,.38),0 14px 34px rgba(14,165,233,.35);backdrop-filter:blur(3px);animation:ynFloat 2.6s ease-in-out infinite}
+#ynBubble.hop{animation:ynHop .72s cubic-bezier(.2,.8,.3,1.2)}
+#ynBubble:before{content:"";position:absolute;left:15px;top:10px;width:17px;height:10px;border-radius:50%;background:rgba(255,255,255,.9);transform:rotate(-28deg);filter:blur(.4px)}
+.ynEye{position:absolute;top:27px;width:6px;height:8px;border-radius:50%;background:#082f49;box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+.ynEye.a{left:22px}.ynEye.b{right:22px}
+#ynMouth{position:absolute;left:50%;top:40px;width:14px;height:7px;transform:translateX(-50%);border-bottom:3px solid #075985;border-radius:0 0 14px 14px;transition:.12s}
+#ynBubble.talking #ynMouth{height:11px;background:#075985;border:0;border-radius:50%;animation:ynTalk .22s ease-in-out infinite alternate}
+@keyframes ynFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes ynHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-58px) scale(.94,1.08) rotate(-7deg)}68%{transform:translateY(4px) scale(1.12,.86)}100%{transform:translateY(0) scale(1)}}
+@keyframes ynTalk{from{transform:translateX(-50%) scaleY(.45)}to{transform:translateX(-50%) scaleY(1.15)}}
+#ynSpeech{pointer-events:auto;position:absolute;bottom:78px;inset-inline-start:4px;width:min(318px,calc(100vw - 104px));padding:14px 15px 12px;border:1px solid rgba(125,211,252,.38);border-radius:20px 20px 20px 6px;background:rgba(5,12,20,.92);color:#f0f9ff;box-shadow:0 18px 45px rgba(0,0,0,.48);backdrop-filter:blur(14px);font-size:15px;line-height:1.75;transition:opacity .25s,transform .25s}
+#ynBubbleWrap.side-b #ynSpeech,#ynBubbleWrap.side-d #ynSpeech{inset-inline-start:auto;inset-inline-end:4px;border-radius:20px 20px 6px 20px}
+#ynSpeech.hide{opacity:0;transform:translateY(8px);pointer-events:none}
+#ynSpeech b{display:block;color:#7dd3fc;font-size:14px;margin-bottom:2px}
+#ynSpeechText{min-height:52px}
+.ynSpeechBtns{display:flex;gap:7px;margin-top:9px}
+.ynSpeechBtns button{border:1px solid rgba(125,211,252,.35);background:rgba(56,189,248,.12);color:#e0f2fe;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+.ynSpeechBtns button:hover{background:rgba(56,189,248,.24)}
+#ynBubbleProgress{height:3px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:10px;overflow:hidden}
+#ynBubbleProgress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .5s}
+@media(max-width:640px){#ynBubbleWrap{inset-inline-start:12px;bottom:max(82px,calc(72px + env(safe-area-inset-bottom)));width:60px;height:60px}#ynBubble{width:56px;height:56px}.ynEye{top:23px}.ynEye.a{left:18px}.ynEye.b{right:18px}#ynMouth{top:34px}#ynSpeech{bottom:66px;width:min(262px,calc(100vw - 84px));font-size:13.5px;line-height:1.6;padding:11px 12px 9px}#ynBubbleWrap.side-b{transform:translateX(calc(-100vw + 84px))}[dir=ltr] #ynBubbleWrap.side-b{transform:translateX(calc(100vw - 84px))}#ynBubbleWrap.side-c{transform:translateY(-28vh)}#ynBubbleWrap.side-d{transform:translate(calc(-100vw + 84px),-28vh)}[dir=ltr] #ynBubbleWrap.side-d{transform:translate(calc(100vw - 84px),-28vh)}}
+@media(prefers-reduced-motion:reduce){#ynBubble,#ynBubble.talking #ynMouth{animation:none}#ynBubbleWrap{transition:none}}
+</style>
+<div id="ynBubbleWrap" aria-live="polite">
+ <div id="ynSpeech">
+  <b id="ynSpeechTitle">أهلًا بيك</b>
+  <div id="ynSpeechText"></div>
+  <div class="ynSpeechBtns">
+   <button id="ynBubbleSound" type="button">🔊 شغّل الصوت</button>
+   <button id="ynBubbleNext" type="button">التالي ←</button>
+   <button id="ynBubbleClose" type="button">اقفل</button>
+  </div>
+  <div id="ynBubbleProgress"><i></i></div>
+ </div>
+ <button id="ynBubble" type="button" aria-label="فقاعة تشرح الموقع">
+  <span class="ynEye a"></span><span class="ynEye b"></span><span id="ynMouth"></span>
+ </button>
+</div>
+<script id="yn-water-bubble-script">
+(function(){
+ const wrap=document.getElementById('ynBubbleWrap'),bubble=document.getElementById('ynBubble'),speech=document.getElementById('ynSpeech'),title=document.getElementById('ynSpeechTitle'),text=document.getElementById('ynSpeechText'),soundBtn=document.getElementById('ynBubbleSound'),nextBtn=document.getElementById('ynBubbleNext'),closeBtn=document.getElementById('ynBubbleClose'),bar=document.querySelector('#ynBubbleProgress i');
+ const steps=[
+  {id:'hero',side:'',ar:['أهلًا بيك عند يوسف نصر','أنا فقاعة المية بتاعة يوسف! هو مطور Full Stack من الفيوم، بيبني مواقع وبوتات تيليجرام، ودي صفحته. كمّل نزول وأنا هتنطط معاك وأشرحلك كل جزء.'],en:['Welcome to Youssef Nasr','I am Youssef’s water bubble! He is a Full Stack Developer from Fayoum who builds websites and Telegram bots. Keep scrolling and I will hop along and explain every part.']},
+  {id:'about',side:'side-b',ar:['مين يوسف؟','يوسف بيحب البرمجة من تانية ثانوي، ودلوقتي في أولى حاسبات ومعلومات بجامعة وادي النيل. هنا هتلاقي نبذة عنه وأرقام سريعة عن شغله.'],en:['Who is Youssef?','Youssef has loved programming since secondary school and now studies Computers and Information at Nile Valley University. This part introduces him and his work.']},
+  {id:'journey',side:'side-c',ar:['رحلة يوسف','هنا ماشيين مع يوسف خطوة خطوة: من أول سطر كود، لأول مشاريع منشورة، لشركته OPSYQCOD وشغل العملاء والهاكثون.'],en:['Youssef’s journey','Follow Youssef step by step: first code, first published projects, OPSYQCOD, client work, and the hackathon.']},
+  {id:'services',side:'side-d',ar:['خدمات يوسف','دي الخدمات اللي يقدر يعملها لك: مواقع شركات، متاجر إلكترونية، لوحات تحكم وأنظمة، بوتات تيليجرام، ونشر ومتابعة بعد التسليم.'],en:['Youssef’s services','Here are his services: business websites, online stores, dashboards and systems, Telegram bots, publishing, and follow-up.']},
+  {id:'projects',side:'side-b',ar:['مشاريع حقيقية','هنا 11 مشروع حقيقي منشور. تقدر تبحث وتفلتر حسب النوع، وتدوس على أي مشروع تشوف صوره وتفاصيله ولينكه.'],en:['Real projects','Here are 11 real published projects. Search or filter them, then open any project for screenshots, details, and its link.']},
+  {id:'experience',side:'side-c',ar:['خبرة يوسف','الجزء ده بيجمع خبرته: تأسيس OPSYQCOD، مشروع ByteForce في الهاكثون، Huawei ICT، ودراسته في حاسبات ومعلومات.'],en:['Experience','This section covers OPSYQCOD, ByteForce at the hackathon, Huawei ICT, and his Computer Science studies.']},
+  {id:'steps',side:'side-d',ar:['هنشتغل إزاي؟','دي آلية الشغل من أول النقاش والتخطيط، للتصميم والبرمجة، لحد النشر والتسليم. كل خطوة واضحة من البداية.'],en:['How we work','This is the process: discussion and planning, design, development, then publishing and delivery.']},
+  {id:'faq',side:'side-b',ar:['قبل ما نبدأ','هنا إجابات سريعة على الأسئلة اللي بتتكرر قبل بداية أي مشروع، عشان تبقى عارف كل حاجة قبل ما تكلّم يوسف.'],en:['Before we start','Quick answers to common questions before starting a project, so everything is clear before you contact Youssef.']},
+  {id:'contact',side:'',ar:['يلا نبدأ مشروعك','وصلنا للآخر! هنا تقدر تتواصل مع يوسف أو تبعت تفاصيل مشروعك في الفورم، وهو هيرد عليك. وأنا هفضل هنا لو عايز ترجع لأي جزء.'],en:['Let’s start your project','We made it! Contact Youssef here or send your project details in the form, and he will reply. I will stay here if you revisit any section.']}
+ ];
+ let current=-1,sound=false,closed=false,typeTimer=null,talkTimer=null,hideTimer=null,scrollTick=false;
+ const lang=()=>document.documentElement.lang==='en'?'en':'ar';
+ function speak(words){
+  if(!sound||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(words);u.lang=lang()==='en'?'en-US':'ar-EG';u.rate=.96;u.pitch=1.12;
+  const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang()));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+ }
+ function show(i,force){
+  if(closed||i<0||i>=steps.length||(!force&&i===current))return;
+  current=i;const step=steps[i],copy=step[lang()];
+  wrap.className=step.side;
+  bubble.classList.remove('hop');void bubble.offsetWidth;bubble.classList.add('hop','talking');
+  speech.classList.remove('hide');title.textContent=copy[0];text.textContent='';
+  bar.style.width=((i+1)/steps.length*100)+'%';
+  nextBtn.textContent=i===steps.length-1?(lang()==='en'?'Back to top ↑':'ارجع لفوق ↑'):(lang()==='en'?'Next →':'التالي ←');
+  soundBtn.textContent=sound?(lang()==='en'?'🔇 Mute':'🔇 اقفل الصوت'):(lang()==='en'?'🔊 Turn sound on':'🔊 شغّل الصوت');
+  closeBtn.textContent=lang()==='en'?'Close':'اقفل';
+  clearInterval(typeTimer);clearTimeout(talkTimer);clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(!sound)speech.classList.add('hide');},9000);
+  let n=0;const words=copy[1];
+  typeTimer=setInterval(()=>{n+=2;text.textContent=words.slice(0,n);if(n>=words.length){clearInterval(typeTimer);talkTimer=setTimeout(()=>bubble.classList.remove('talking'),500);}},24);
+  speak(words);
+ }
+ function currentSection(){
+  if(closed)return;
+  const probe=innerHeight*.48;let best=0,bestDist=Infinity;
+  steps.forEach((step,i)=>{const el=document.getElementById(step.id);if(!el)return;const r=el.getBoundingClientRect();const d=r.top<=probe&&r.bottom>=probe?0:Math.min(Math.abs(r.top-probe),Math.abs(r.bottom-probe));if(d<bestDist){bestDist=d;best=i;}});
+  show(best,false);
+ }
+ addEventListener('scroll',()=>{if(scrollTick)return;scrollTick=true;requestAnimationFrame(()=>{scrollTick=false;currentSection();});},{passive:true});
+ addEventListener('resize',currentSection);
+ bubble.addEventListener('click',()=>{if(closed){closed=false;speech.classList.remove('hide');show(current<0?0:current,true);}else show(current,true);});
+ closeBtn.addEventListener('click',()=>{closed=true;speech.classList.add('hide');bubble.classList.remove('talking');if('speechSynthesis' in window)speechSynthesis.cancel();});
+ soundBtn.addEventListener('click',()=>{sound=!sound;if(!sound&&'speechSynthesis' in window)speechSynthesis.cancel();show(current<0?0:current,true);});
+ nextBtn.addEventListener('click',()=>{const next=current>=steps.length-1?0:current+1;const el=document.getElementById(steps[next].id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>show(next,true),650);});
+ new MutationObserver(()=>{if(current>=0&&!closed)show(current,true);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ setTimeout(()=>{currentSection();if(current<0)show(0,true);},750);
+})();
+</script>
 </body>
 </html>
