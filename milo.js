@@ -29,25 +29,65 @@
     localStorage.setItem('miloVoiceName', voice.name);
   }
   if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  // Natural voice from /api/tts; falls back to the browser voice sentence by sentence.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, source = null, turn = 0;
+  function hush() {
+    turn++;
+    if (source) { try { source.stop(); } catch (e) {} source = null; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  }
+  async function cloudSpeak(text, mine) {
+    if (!ctx || text.length > 320) return false;
+    try {
+      const c = new AbortController(), timer = setTimeout(() => c.abort(), 9000);
+      const r = await fetch('/api/tts', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+      if (!r.ok) { clearTimeout(timer); return false; }
+      const buf = await ctx.decodeAudioData(await r.arrayBuffer());
+      clearTimeout(timer);
+      if (mine !== turn) return true;
+      await new Promise(end => { source = ctx.createBufferSource(); source.buffer = buf; source.connect(ctx.destination); source.onended = end; source.start(); });
+      return true;
+    } catch (e) { return false; }
+  }
+  async function browserSpeak(text, mine) {
+    if (!('speechSynthesis' in window)) return;
+    for (const part of (text.match(/[^.!?؟،]+[.!?؟،]*/g) || [text])) {
+      if (mine !== turn) return;
+      await new Promise(done => {
+        const u = new SpeechSynthesisUtterance(part);
+        u.lang = 'ar-EG'; if (voice) u.voice = voice; u.rate = 0.95;
+        u.onend = done; u.onerror = done;
+        setTimeout(done, 4000 + part.length * 150);
+        speechSynthesis.speak(u);
+      });
+    }
+  }
   function speak(text) {
     subs.textContent = text;
     history.push({ role: 'assistant', text }); if (history.length > 16) history.shift();
     bubble.classList.add('talking');
     if (/ههه|ضحك/.test(text)) { bubble.classList.add('laugh'); setTimeout(() => bubble.classList.remove('laugh'), 900); }
     return new Promise(done => {
-      if (muted || !('speechSynthesis' in window)) {
+      if (off) { bubble.classList.remove('talking'); done(); return; }
+      if (muted) {
         setTimeout(() => { bubble.classList.remove('talking'); done(); }, reduced ? 400 : Math.min(6000, 900 + text.length * 45));
         return;
       }
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ar-EG'; if (voice) u.voice = voice; u.rate = 1; u.pitch = 0.95;
-      let finished = false;
-      const end = () => { if (!finished) { finished = true; bubble.classList.remove('talking'); done(); } };
-      u.onend = end; u.onerror = end;
-      setTimeout(end, Math.min(20000, 3000 + text.length * 110));
-      speechSynthesis.speak(u);
+      hush();
+      const mine = turn;
+      cloudSpeak(text, mine)
+        .then(ok => ok || browserSpeak(text, mine))
+        .then(() => { if (mine === turn) bubble.classList.remove('talking'); done(); });
     });
+  }
+
+  /* ---------- on/off light ---------- */
+  let on = false, off = false;
+  function setPower(v) {
+    on = v; off = !v;
+    bubble.classList.toggle('on', v); bubble.classList.toggle('off', !v);
+    bubble.setAttribute('aria-pressed', String(v));
   }
 
   /* ---------- speech in ---------- */
@@ -72,7 +112,8 @@
     rec.onend = () => {
       listening = false; micBtn.classList.remove('on'); bubble.classList.remove('listening');
       const t = input.value.trim(); input.value = '';
-      if (t) handle(t);
+      if (off) return;
+      if (t) handle(t); else if (!busy && !touring) setPower(false);
     };
     try { rec.start(); } catch (e) { listening = false; }
     setTimeout(() => { if (listening) { try { rec.stop(); } catch (e) {} } }, 12000);
@@ -80,7 +121,7 @@
 
   /* ---------- movement / highlight ---------- */
   function moveNear(el) {
-    if (!el || reduced || innerWidth < 700) { wrap.classList.remove('travel'); return; }
+    if (!el || reduced) { wrap.classList.remove('travel'); return; }
     const r = el.getBoundingClientRect();
     const x = Math.max(8, Math.min(innerWidth - 130, r.left - 118));
     const y = Math.max(70, Math.min(innerHeight - 150, r.top + 30));
@@ -164,7 +205,7 @@
       await speak('خلصت الجولة' + (visitorName ? ' يا ' + visitorName : '') + '. تحب تعرف ايه تاني، ولا نطلب مشروع من يوسف؟');
     }
   }
-  function stopTour() { touring = false; clearTimeout(tourTimer); if ('speechSynthesis' in window) speechSynthesis.cancel(); bubble.classList.remove('talking'); }
+  function stopTour() { touring = false; clearTimeout(tourTimer); hush(); bubble.classList.remove('talking'); }
 
   /* ---------- name extraction ---------- */
   const NOT_NAME = /^(خدني|وريني|فرجني|عايز|عاوز|محتاج|ايوه|أيوه|ايوة|أيوة|لا|لأ|جولة|جوله|يلا|ابدأ|ابدا|مين|ايه|إيه|افتح|قولي|قولى|سلام|السلام|اهلا|أهلا|هاي|مرحبا|ازيك|إزيك|صباح|مساء|شكرا|تمام|ماشي|مش|اطلب|كلمني)$/;
@@ -225,7 +266,7 @@
     }
     return false;
   }
-  function listenSoon() { if (SR && !muted) setTimeout(listen, 350); }
+  function listenSoon() { if (SR && !muted) setTimeout(() => { if (on && !listening && !touring) listen(); }, 350); }
   async function startLead(prefillRequest) {
     lead = { name: visitorName || '', contact: '', request: prefillRequest || '' };
     actions.fillContactForm(lead);
@@ -301,7 +342,7 @@
       const reply = result.reply || spoken;
       if (reply) await speak(reply);
       if (result.leadOffer) { /* visitor can say اطلب */ }
-    } finally { busy = false; }
+    } finally { busy = false; listenSoon(); }
   }
 
   /* ---------- first visit flow ---------- */
@@ -325,10 +366,24 @@
   function syncMute() { muteBtn.textContent = muted ? '🔇' : '🔊'; muteBtn.setAttribute('aria-label', muted ? 'تشغيل الصوت' : 'كتم الصوت'); }
   syncMute();
   startBtn.addEventListener('click', begin);
+  // Playful wiggle on every touch.
+  bubble.addEventListener('pointerdown', () => {
+    if (reduced || !bubble.animate) return;
+    const x = (px, deg) => ({ transform: 'translateX(' + px + 'px) rotate(' + deg + 'deg)' });
+    bubble.animate([x(0,0), x(-34,-18), x(32,16), x(-24,-12), x(20,10), x(-10,-5), x(0,0)], { duration: 900, easing: 'ease-in-out' });
+    bubble.classList.add('laugh'); setTimeout(() => bubble.classList.remove('laugh'), 900);
+  });
   bubble.addEventListener('click', () => {
     panel.classList.add('open');
+    if (AC) { ctx = ctx || new AC(); ctx.resume(); }
+    if (on) { // second tap: switch off
+      setPower(false); stopTour();
+      if (rec && listening) { try { rec.abort(); } catch (e) {} }
+      return;
+    }
+    setPower(true);
     if (!started) { begin(); return; }
-    stopTour(); listen();
+    listen();
   });
   micBtn.addEventListener('click', () => { if (!started) begin(); else listen(); });
   sendBtn.addEventListener('click', () => { const t = input.value.trim(); input.value = ''; if (!started) { begin(); } else handle(t); });
@@ -350,5 +405,20 @@
   const syncText = () => { wrap.classList.toggle('need-text', needText()); wrap.classList.toggle('no-sr', !SR); };
   syncText();
   if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', syncText);
+  function hop() {
+    if (reduced || off || document.hidden || wrap.hidden || busy || listening || touring ||
+        bubble.classList.contains('talking') || wrap.classList.contains('need-text') ||
+        /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return;
+    const side = Math.random() < 0.5 ? 8 : innerWidth - 100;
+    wrap.classList.add('travel');
+    wrap.style.setProperty('--mx', side + 'px');
+    wrap.style.setProperty('--my', Math.round(90 + Math.random() * Math.max(0, innerHeight - 240)) + 'px');
+    const svg = bubble.querySelector('svg');
+    if (svg.animate) svg.animate([
+      { transform: 'scale(1,1)' }, { transform: 'scale(1.25,.75)', offset: .15 },
+      { transform: 'scale(.82,1.22)', offset: .5 }, { transform: 'scale(1.2,.8)', offset: .85 }, { transform: 'scale(1,1)' }
+    ], { duration: 1000, easing: 'ease-in-out' });
+  }
+  setInterval(hop, 4500);
   window.Milo = { handle, startTour, stopTour, actions, begin };
 })();
